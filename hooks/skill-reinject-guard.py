@@ -17,6 +17,7 @@ Revert: remove the PreToolUse "Skill" block from ~/.claude/settings.json
 (backup: ~/.claude/settings.json.bak-contextdiet-20260802).
 """
 import _hookout; _hookout.exit_if_product(); import json
+import hashlib
 import os
 import sys
 
@@ -32,6 +33,15 @@ def main() -> None:
     try:
         payload = json.load(sys.stdin) or {}
     except Exception:
+        return
+    if payload.get("hook_event_name") == "SessionStart":
+        if payload.get("source") == "compact":
+            sid = _hookout.sid_of(payload) or os.environ.get("CLAUDE_SESSION_ID") or "nosession"
+            tag = hashlib.sha1(f"skill:awesomeharness\x00{sid}".encode()).hexdigest()[:20]
+            try:
+                os.unlink(os.path.join(_hookout.STATE_DIR, tag))
+            except FileNotFoundError:
+                pass
         return
     name = str((payload.get("tool_input") or {}).get("skill") or "").strip().lower()
     if name not in BIG_SESSION_SKILLS:

@@ -1,20 +1,6 @@
 #!/usr/bin/env python3
-"""harness-coach — weekly, propose-only harness self-improvement pass.
-
-Reads the last 7 days of Claude Code session transcripts, mines them with
-DETERMINISTIC metrics (no model — the logs are ~1GB/week, far too big to feed
-raw), then hands a small DIGEST to GPT-5.5 (via `codex exec`) which returns a
-ranked, propose-only report: where we waste tokens, where code came out weak,
-and concrete suggested diffs to CLAUDE.md / hooks / skills.
-
-It NEVER edits the harness. It writes one markdown report to
-  ~/Downloads/harness-coach/YYYY-MM-DD.md
-and posts a macOS notification. Ro reads it and decides what to apply.
-
-Design: deterministic pre-filter (cheap, bounded CPU) → one model call over a
-capped digest. Same trick as precompact-handoff. Fail-safe: any stage error
-leaves no half-written report (temp + atomic rename).
-
+"""harness-coach — propose-only weekly report from deterministic session metrics.
+Writes ~/Downloads/harness-coach/YYYY-MM-DD.md atomically; never edits the harness.
 Run: python3 harness-coach.py [--days 7] [--deep 30] [--no-model]
 """
 import argparse
@@ -30,7 +16,7 @@ from pathlib import Path
 
 PROJECTS = Path.home() / ".claude" / "projects"
 OUTDIR = Path.home() / "Downloads" / "harness-coach"
-OVERSIZE = 2048          # a tool_result over this many chars is "bloat"
+OVERSIZE = 2048          # result length threshold; usefulness unassessed
 REREAD_N = 3             # same file Read >= this many times in a session = churn
 DIGEST_CAP = 45000       # hard cap on chars handed to the model
 MODEL_TIMEOUT = 900      # codex exec can be slow; weekly batch, generous
@@ -72,19 +58,14 @@ def prior_findings() -> str:
         return ""
 
 
-def token_proxy(nbytes: int) -> int:
-    """Rough token estimate. ~4 chars/token; transcripts are ~1/4 real text."""
-    return nbytes // 4
-
-
 def mine_session(path: Path) -> dict:
-    """Deep per-session metrics. Streams lines; tolerant of junk."""
+    """Deep per-session metrics and bounded, call-linked error evidence."""
     tools = Counter()
     reads = Counter()          # file_path -> times Read
     toolres_bytes = 0
     oversize_hits = 0
-    errors = 0
-    text_bytes = 0
+    errors = keyword_mentions = 0
+    calls, error_signatures, error_examples = {}, Counter(), defaultdict(list)
     for ln in path.read_text(errors="replace").splitlines():
         try:
             obj = json.loads(ln)
@@ -92,19 +73,15 @@ def mine_session(path: Path) -> dict:
             continue
         msg = obj.get("message") or obj
         content = msg.get("content")
-        if isinstance(content, str):
-            text_bytes += len(content)
-            continue
         if not isinstance(content, list):
             continue
         for it in content:
             if not isinstance(it, dict):
                 continue
             t = it.get("type")
-            if t == "text":
-                text_bytes += len(it.get("text", ""))
-            elif t == "tool_use":
+            if t == "tool_use":
                 name = it.get("name", "?")
+                calls[it.get("id")] = name
                 tools[name] += 1
                 if name == "Read":
                     fp = (it.get("input") or {}).get("file_path", "")
@@ -118,9 +95,18 @@ def mine_session(path: Path) -> dict:
                 toolres_bytes += len(c)
                 if len(c) > OVERSIZE:
                     oversize_hits += 1
-                if it.get("is_error") or re.search(
-                    r"\b(error|failed|command not found|traceback|exception)\b", c, re.I):
+                if it.get("is_error") is True:
                     errors += 1
+                    tool_id = it.get("tool_use_id")
+                    name = calls.get(tool_id, "?")
+                    first = next((line.strip() for line in c.splitlines() if line.strip()), "")
+                    signature = (name, " ".join(first.split()).casefold())
+                    error_signatures[signature] += 1
+                    if len(error_examples[signature]) < 3:
+                        error_examples[signature].append({"transcript_path": str(path),
+                            "tool_use_id": tool_id, "tool_name": name, "excerpt": c[:200]})
+                elif re.search(r"\b(error|failed|command not found|traceback|exception)\b", c, re.I):
+                    keyword_mentions += 1
     rereads = {fp: n for fp, n in reads.items() if n >= REREAD_N}
     return {
         "tools": tools,
@@ -129,7 +115,8 @@ def mine_session(path: Path) -> dict:
         "toolres_bytes": toolres_bytes,
         "oversize_hits": oversize_hits,
         "errors": errors,
-        "text_bytes": text_bytes,
+        "keyword_mentions": keyword_mentions,
+        "error_signatures": error_signatures, "error_examples": error_examples,
     }
 
 
@@ -139,7 +126,6 @@ def build_digest(days: int, deep: int) -> str:
     if not files:
         return ""
 
-    # Phase A — cheap byte-level stats over ALL files (fast).
     per_project = defaultdict(lambda: {"sessions": 0, "bytes": 0})
     sized = []
     for p in files:
@@ -151,53 +137,60 @@ def build_digest(days: int, deep: int) -> str:
     total_bytes = sum(b for b, _ in sized)
     sized.sort(reverse=True)
 
-    # Phase B — deep-parse only the top-N biggest sessions (bounded CPU).
     agg_tools = Counter()
-    agg_oversize = agg_errors = agg_toolres = 0
+    agg_oversize = agg_errors = agg_keywords = agg_toolres = 0
+    error_signatures, error_examples = Counter(), defaultdict(list)
     reread_rows, offender_rows = [], []
     for b, p in sized[:deep]:
         m = mine_session(p)
         agg_tools.update(m["tools"])
         agg_oversize += m["oversize_hits"]
         agg_errors += m["errors"]
+        agg_keywords += m["keyword_mentions"]
+        error_signatures.update(m["error_signatures"])
+        for signature, examples in m["error_examples"].items():
+            error_examples[signature].extend(examples[:3 - len(error_examples[signature])])
         agg_toolres += m["toolres_bytes"]
         if m["rereads"]:
             worst = sorted(m["rereads"].items(), key=lambda kv: -kv[1])[:3]
             reread_rows.append((p.parent.name, sum(m["rereads"].values()), worst))
-        offender_rows.append((p.parent.name, token_proxy(b), m["tool_calls"],
-                              m["oversize_hits"], m["errors"]))
+        offender_rows.append((p.parent.name, b // 4, m["tool_calls"],
+                              m["oversize_hits"], m["errors"], m["keyword_mentions"]))
     reread_rows.sort(key=lambda r: -r[1])
     offender_rows.sort(key=lambda r: -r[1])
 
     L = []
     L.append(f"# session digest — last {days} days")
     L.append(f"- total sessions: {len(files)}")
-    L.append(f"- total volume: {total_bytes/1e6:.0f} MB (~{token_proxy(total_bytes):,} token-proxy)")
+    L.append(f"- total volume: {total_bytes/1e6:.0f} MB ({total_bytes // 4:,} serialized transcript bytes / 4; not billed tokens)")
     L.append(f"- deep-parsed: top {min(deep,len(files))} biggest sessions\n")
 
     L.append("## volume by project")
     for proj, d in sorted(per_project.items(), key=lambda kv: -kv[1]["bytes"])[:15]:
         L.append(f"- {proj}: {d['sessions']} sessions, {d['bytes']/1e6:.0f} MB")
 
-    L.append("\n## tool-call mix (deep sample)")
+    L.append(f"\n## tool-call mix (top-{min(deep, len(files))} sample)")
     for name, n in agg_tools.most_common(15):
         L.append(f"- {name}: {n}")
-    L.append(f"\n- oversized tool_results (>{OVERSIZE} chars): {agg_oversize}")
+    L.append(f"\n- results >{OVERSIZE} chars; usefulness unassessed: {agg_oversize}")
     L.append(f"- tool_result bytes (deep sample): {agg_toolres/1e6:.1f} MB")
-    L.append(f"- error/failure signals: {agg_errors}")
+    L.append(f"- explicit tool errors: {agg_errors}")
+    L.append(f"- keyword-only mentions: {agg_keywords}")
+    L.append("\n## repeated explicit tool errors (top-N sample; up to 3 examples each)")
+    for signature, n in error_signatures.most_common():
+        if n >= 2:
+            L.append(f"- {signature[0]}: {signature[1]} ({n} explicit tool errors)")
+            L.extend("  - " + json.dumps(example) for example in error_examples[signature])
 
     L.append("\n## worst file re-read churn (same file Read many times in one session)")
     for proj, tot, worst in reread_rows[:12]:
         w = ", ".join(f"{Path(fp).name}×{n}" for fp, n in worst)
         L.append(f"- {proj}: {tot} redundant reads — {w}")
 
-    L.append("\n## biggest sessions (token proxy / tool calls / bloat / errors)")
-    for proj, tok, calls, over, err in offender_rows[:12]:
-        L.append(f"- {proj}: ~{tok:,} tok, {calls} calls, {over} bloated results, {err} errors")
+    L.append("\n## biggest sessions (serialized transcript bytes / 4; not billed tokens)")
+    for proj, size, calls, over, err, keywords in offender_rows[:12]:
+        L.append(f"- {proj}: {size:,} bytes / 4, {calls} calls, {over} results >2048 chars; usefulness unassessed, {err} explicit tool errors, {keywords} keyword-only mentions")
 
-    # harness-usage telemetry (from harness-usage-telemetry.py PostToolUse hook):
-    # per-session evidence of whether harness features are actually USED —
-    # subagent spawns, orientation-file reads, graphify runs.
     try:
         usage = Path.home() / ".claude" / "hooks" / "state" / "harness-usage.jsonl"
         if usage.exists():
@@ -206,17 +199,19 @@ def build_digest(days: int, deep: int) -> str:
             for ln in usage.read_text(errors="replace").splitlines():
                 try:
                     o = json.loads(ln)
+                    if dt.datetime.fromisoformat(o["ts"]).timestamp() < cutoff:
+                        continue
                 except Exception:
                     continue
                 ev[o.get("event", "?")] += 1
                 sess.add(o.get("session", "?"))
             if ev:
-                L.append("\n## harness-usage telemetry (are harness features being used?)")
+                L.append("\n## harness-usage telemetry (whole-window; all events within reporting window)")
                 L.append(f"- sessions with any signal: {len(sess)}")
                 for name, n in ev.most_common():
                     L.append(f"- {name}: {n}")
     except Exception as e:
-        L.append(f"\n## harness-usage telemetry (are harness features being used?)\n(UNAVAILABLE: {type(e).__name__}: {e})")
+        L.append(f"\n## harness-usage telemetry (whole-window)\n(UNAVAILABLE: {type(e).__name__}: {e})")
 
     return "\n".join(L)[:DIGEST_CAP]
 

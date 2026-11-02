@@ -50,6 +50,12 @@
         ]
       },
       {
+        "matcher": "compact",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/skill-reinject-guard.py\"", "timeout": 5}
+        ]
+      },
+      {
         "matcher": "clear",
         "hooks": [
           {"type": "command", "command": "python3 \"$HOME/.claude/hooks/clear-resume.py\""}
@@ -93,6 +99,10 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{"type": "command", "command": "python3 \"$HOME/.claude/hooks/token-discipline.py\""}]
+      },
       {
         "hooks": [
           {"type": "command", "command": "python3 \"$HOME/.claude/hooks/harness-usage-telemetry.py\"", "timeout": 5},

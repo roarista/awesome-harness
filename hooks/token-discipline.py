@@ -42,6 +42,12 @@ def _resp_len(resp) -> int:
 def main() -> None:
     raw = sys.stdin.read()
     data = json.loads(raw) if raw.strip() else {}
+    if data.get("tool_name") == "Bash":
+        if (_resp_len(data.get("tool_response", data.get("tool_result", {}))) > BIG
+                and _hookout.once("token-discipline:bash-output", _hookout.sid_of(data))):
+            _hookout.inject("PostToolUse", "Large shell output. Scope next output with rg or ranges; "
+                            "save full logs to a file and return exit status, relevant failures, and the artifact path.")
+        return
     if data.get("tool_name") != "Read":
         return
     ti = data.get("tool_input", {}) or {}
