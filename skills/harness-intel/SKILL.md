@@ -37,6 +37,7 @@ North star: get Ro out of the loop while keeping quality.
 
 **Sub-mode A1 — Repetition-mine (toil -> skill/hook).**
 1. Corpus: `~/.claude/projects/-Users-rodrigoarista/*.jsonl` + the live repos' project dirs, last ~2-4 weeks.
+   Skip machine probe sessions (desktop-app Chrome checks: first queued prompt starts "Call mcp__claude-in-chrome__tabs_context_mcp once"; mostly `projects/-/`) before applying any file cap.
 2. Signal: repeated instructions (recurrence = hook/skill candidate), recurring manual sequences, repeated corrections (-> enforcement hook, the behavioral-gap pattern).
 3. Classify: already covered by an existing skill/hook (list first, don't re-propose) vs new. Cite turns.
 4. Rank by loop-exit value = (frequency) x (mechanizable) - (slop risk).
@@ -45,7 +46,7 @@ North star: get Ro out of the loop while keeping quality.
 - **Read prior reports first** — the 4 most recent `~/Downloads/HARNESS_SCOUT_*.md`; tag findings `[NEW]` or `[REPEAT n + STATUS]`; don't re-propose an unlabelled prior finding.
 - **GitHub, last 30 days:** `gh search repos --sort=updated 'claude code agent harness'` etc, README-only, no clone/execution, <=5 repos per area (harness/agent eng, agent memory/context, token reduction, prompt eng, notable-this-week).
 - **AI-lab frameworks:** what Anthropic/OpenAI/Cognition published recently, OSS liftable.
-- **Creators:** route to `youtube-research`/`ytintel` per the PRIMARY/SECONDARY/ADJACENT channel list (Jaymin West, IndyDevDan, Simon Scrapes, etc — full list in prior HARNESS_SCOUT reports; refresh from Ro's @yummapp subs occasionally).
+- **Creators:** route to `youtube-research`/`ytintel` per the PRIMARY/SECONDARY/ADJACENT channel list (Jaymin West `@jaymin-west`, IndyDevDan, Simon Scrapes, etc — full list in prior HARNESS_SCOUT reports; refresh from Ro's @yummapp subs occasionally).
 - **Newsletters:** Gmail MCP search `from:(morningbrew OR "the rundown") newer_than:7d`.
 - **Notion idea inbox:** `📥 Video Inbox` DB, Status=New, grouped by Project.
 - Reuse `deep-research` (or, if the Vividlist symlink is broken, note that and do a bounded direct web fan-out) for heavy web fan-out+verify+synthesis.
@@ -57,6 +58,3 @@ North star: get Ro out of the loop while keeping quality.
 
 **When NOT to run SCOUT:** mid-implementation of an unrelated task; as an auto-applier; to chase one tool Ro already decided on.
 
-## Former description (moved from frontmatter, context diet U8)
-
-Recurring harness intelligence pass, proposal-only, two modes. (A) AUDIT — map one repo's harness (CLAUDE.md, front-door docs, mulch, STATE, agent specs) against the REAL codebase and produce a fidelity/behavioral drift report. (B) SCOUT — mine Ro's recent transcripts for repeated toil to automate, and research external ideas (GitHub, AI-lab frameworks, YouTube creators, newsletters) worth stealing. Use when Ro says "audit the harness", "scout the harness", "what should we steal", "what am I repeating that should be a skill", "check <repo> for drift", or on a periodic improvement sweep. NEVER edits the live tree — output is always a report Ro reviews.

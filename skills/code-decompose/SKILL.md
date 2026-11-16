@@ -44,6 +44,7 @@ UNIT <n>: <one-line title>
              no invented APIs; CHANGE covers only the residual gap.
   CHANGE   — exactly what to write/modify. Precise enough that there is one correct interpretation.
   GOAL     — the outcome this unit produces and why (so the coder resolves ambiguity correctly).
+  OUT-OF-SCOPE — what the coder must NOT touch or add (files, features, refactors); Claude 5 over-delivers.
   VERIFY   — the concrete check that proves this unit is done: the command to run, the test,
              the expected output, or the file state to inspect. Defined BEFORE execution.
   AFTER    — blocking edges (`after: U1, U2`); units form a DAG. Dispatch the frontier
@@ -91,16 +92,6 @@ Auditor returns: PASS / FAIL + specific findings tied to spec lines. On FAIL, th
      It only keeps the scaffold if it beat the prior one (fewer iterations) — promote-on-beat. Recall re-injects it next time. If you skip the env vars, nothing is recorded (that is the only failure mode; there is no manual fallback command).
 3. Close per the `compact-prep` skill (THE PROCEDURE step 7) — commit → record → update state → push.
 
-## Why this beats one big prompt
-
-- The decomposer surfaces a **compact understanding** (what exists, what changes, why) to you and the orchestrator — so you grasp the change without dumping the whole codebase into the main context. Understanding is preserved; the token cost of every line is not (the orchestration tax stays low).
-- The heavy code-reading lives in a disposable subagent, so the orchestrator's context stays clean across a long session.
-- The verifier is defined before the code, so "done" is objective.
-- The auditor grades against a written spec, not a guess, so it catches real inconsistencies.
-- The expensive model thinks once (decompose); cheap models do the volume (execute). That is the token-efficiency win.
 
 See `~/.claude/projects/-Users-rodrigoarista/memory/global_orchestration_rules.md` for model routing, the loop framework, and the mechanical-gate principle.
 
-## Former description (moved from frontmatter, context diet U8)
-
-Ro's standard coding workflow — decompose a code change maximally before writing it, so cheap models can execute reliably. Use whenever you (or a subagent) are about to write or change code beyond a one-line edit: features, refactors, bug fixes, new modules, pipeline stages. The orchestrator stays context-light and delegates: a decomposer subagent reads the code and returns compact unit specs (CONTEXT/CHANGE/GOAL/VERIFY), cheap coder subagents execute one unit each, auditor subagents check each unit against its own spec. Activates on "build", "implement", "add this feature", "refactor", "write the code for", "change X to do Y". Skip only for truly trivial single-line edits.

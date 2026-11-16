@@ -60,6 +60,3 @@ After `/clear`, the `clear-resume.py` SessionStart hook injects CONTINUE.md (<48
 
 Skip this skill for a trivial conversational session. Do not compact or clear with a silent broken build: fix it or record it in the STATE file first.
 
-## Former description (moved from frontmatter, context diet U8)
-
-Run before /clear (or /compact mid-task) to preserve session memory. Commits work, records mulch, updates STATE.md and .now.md, pushes, writes .planning/CONTINUE.md.
