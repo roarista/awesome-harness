@@ -46,19 +46,29 @@
     "SessionStart": [
       {
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/northstar-inject.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/northstar-inject.py\""
+          }
         ]
       },
       {
         "matcher": "compact",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/skill-reinject-guard.py\"", "timeout": 5}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/skill-reinject-guard.py\"",
+            "timeout": 5
+          }
         ]
       },
       {
         "matcher": "clear",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/clear-resume.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/clear-resume.py\""
+          }
         ]
       }
     ],
@@ -66,54 +76,112 @@
       {
         "matcher": "Skill",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/skill-reinject-guard.py\"", "timeout": 5}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/skill-reinject-guard.py\"",
+            "timeout": 5
+          }
         ]
       },
       {
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/northstar-protect.py\"", "timeout": 5},
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/graphify-blindspot.py\""},
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/now-gate.py\""},
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/route-only-gate.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/northstar-protect.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/graphify-blindspot.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/now-gate.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/route-only-gate.py\""
+          }
         ]
       },
       {
         "matcher": "Bash",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/northstar-protect.py\"", "timeout": 5},
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/irreversible-pause.py\"", "timeout": 5}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/northstar-protect.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/irreversible-pause.py\"",
+            "timeout": 5
+          }
         ]
       },
       {
         "matcher": "Read",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/filesize-cap.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/filesize-cap.py\""
+          }
         ]
       },
       {
         "matcher": "Agent|Task",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/agent-gate.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/agent-gate.py\""
+          }
         ]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Bash",
-        "hooks": [{"type": "command", "command": "python3 \"$HOME/.claude/hooks/token-discipline.py\""}]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/token-discipline.py\""
+          }
+        ]
       },
       {
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/harness-usage-telemetry.py\"", "timeout": 5},
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/session-checkpoint.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/harness-usage-telemetry.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/session-checkpoint.py\""
+          }
         ]
       },
       {
         "matcher": "Read",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/graphify-blindspot.py\""},
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/token-discipline.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/graphify-blindspot.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/token-discipline.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "SendUserFile",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/senduserfile-path-echo.js"
+          }
         ]
       }
     ],
@@ -121,7 +189,10 @@
       {
         "matcher": "",
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/northstar-inject.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/northstar-inject.py\""
+          }
         ]
       }
     ],
@@ -129,15 +200,24 @@
       {
         "matcher": "",
         "hooks": [
-          {"type": "command", "command": "bash \"$HOME/.claude/hooks/pre_compact_global.sh\""},
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/precompact-handoff.py\""}
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/pre_compact_global.sh\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/precompact-handoff.py\""
+          }
         ]
       }
     ],
     "SubagentStart": [
       {
         "hooks": [
-          {"type": "command", "command": "python3 \"$HOME/.claude/hooks/subagent-rules.py\""}
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/subagent-rules.py\""
+          }
         ]
       }
     ]

@@ -2,7 +2,7 @@
 
 ## Messages and handoff
 Interactive sessions: no intermediate chat, preamble, tool narration, subagent-return or compact-prep updates. Headless jobs may narrate if asked. Write urges as one caveman line in `$CLAUDE_JOB_DIR/tmp/pending.md`; expand pending lines in the final.
-Final: thorough standalone changes, verification, pending work and decisions; elsewhere stay terse.
+Final: thorough standalone changes, verification, pending work and decisions; elsewhere stay terse. Full absolute file paths always.
 Every turn: sync memory/mulch, STATE resume and `.now.md` (NOW/LAST_VERIFIED/NEXT, <=5 lines). Final names saved files and exact resume point.
 
 ## Models and delegation
@@ -16,7 +16,7 @@ Agent types: Claude build/analysis = claude; Codex build = codex. Never general-
 
 ## Orientation and gates
 If graphify-out/graph.json exists, run graphify query|explain|path before cold source reads.
-Before code/review/pre-ship claims, invoke /awesomeharness ($awesomeharness in Codex).
+Before code/review/pre-ship claims, follow /awesomeharness ($awesomeharness in Codex); load once per context.
 
 ## Ponytail
 Stop at: not needed > stdlib > native platform > installed dep > one line > minimum code.
