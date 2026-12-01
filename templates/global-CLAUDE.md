@@ -8,6 +8,7 @@ At handoff/commit (not every turn): sync memory/mulch, STATE resume and `.now.md
 ## Models and delegation
 Main stays on Anthropic; never route it through third parties via ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN or ANTHROPIC_MODEL.
 Main plans/routes/reviews; builders write code; read-only auditors audit. Main edits orientation/memory and tiny harness fixes only.
+Builders run in the cloud: commit+push the unit spec, then `~/.claude/tools/dispatch-cloud.sh <spec>` (`--codex <env>` when routed to Codex); local builders only if the repo has no cloud env or Ro says so. Max 5 cloud builders at once. Local = plan, `verify-run.sh`, audit, merge.
 Route via `~/.claude/tools/route-model.sh "<task>"` (fmr route); obey its builder/auditor/model/effort/ID; DO-NOT-LAUNCH means inline/skip. `fmr status` shows live usage. Subscription only, no API.
 After audit: `cd ${FMR_HOME:-~/Downloads/free-model-router} && .venv/bin/python -m fmr outcome <id> pass|pass_with_fixes|reject|reworked|abandoned`.
 Code/review: best model with room; research/mechanical: cheapest; usable quota resetting soon first. No Codex reset credits without Ro's yes. Ro's model choice wins.
