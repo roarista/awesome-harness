@@ -2,7 +2,7 @@
 # test_gates2.sh - strict-gate tests, fix round 4 (test_gates.sh is at its 200-line cap):
 # tracked .now.md rule, missing check-all runner, timeout ruling, CommonMark fence length.
 # Builds throwaway git repos + fake harnesses under $TMPDIR; touches nothing else.
-set -u
+set -u; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY  # hooks export these (commit -a: temp index); temp-repo git calls would write into the outer repo
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 T="$(mktemp -d "${TMPDIR:-/tmp}/gates2_test.XXXXXX")"
 trap 'rm -rf "$T"' EXIT

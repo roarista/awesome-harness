@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # test_audit_prompt.sh — planted cases for tools/audit-prompt.sh in a temp git repo.
-set -uo pipefail
+set -uo pipefail; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY  # hooks export these (commit -a: temp index); temp-repo git calls would write into the outer repo
 
 TOOL="$(cd "$(dirname "$0")/.." && pwd)/tools/audit-prompt.sh"
 TMP="$(mktemp -d)"
