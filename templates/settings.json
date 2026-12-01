@@ -203,10 +203,6 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.claude/hooks/pre_compact_global.sh\""
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/precompact-handoff.py\""
           }
         ]
       }
