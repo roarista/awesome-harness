@@ -27,6 +27,11 @@ if [[ -z "$SPEC" || ! -f "$SPEC" ]]; then
 fi
 
 # --- clean-enough state: spec committed, branch pushed ---------------------
+# status --porcelain is silent for ignored files, so also require it in HEAD.
+if ! git cat-file -e "HEAD:./$SPEC" 2>/dev/null; then
+  echo "REFUSE: spec $SPEC is not tracked in HEAD; commit it first" >&2
+  exit 3
+fi
 if [[ -n "$(git status --porcelain -- "$SPEC")" ]]; then
   echo "REFUSE: spec $SPEC has uncommitted changes; commit it first" >&2
   exit 3
