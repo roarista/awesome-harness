@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # test_dispatch_cloud.sh — exercises --dry-run, refusals and the no-TTY pty
 # launch (fake claude via DISPATCH_CLAUDE_BIN) in a temp git repo. No real launches.
-set -euo pipefail
+set -euo pipefail; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY  # hooks export these (commit -a: temp index); temp-repo git calls would write into the outer repo
 
 SCRIPT="$(cd "$(dirname "$0")/.." && pwd)/tools/dispatch-cloud.sh"
 TMP="$(mktemp -d)"
