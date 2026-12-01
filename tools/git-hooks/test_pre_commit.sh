@@ -102,6 +102,26 @@ else ok "grandchildren killed on timeout (no 'sleep $MARK' survives)"; fi
 lines 250 "$R/Big.PY"; (cd "$R" && git add Big.PY)
 commit_expect "new 250-line Big.PY fails (extension case-insensitive)" 1
 
+# --- committable vs verified (warn only) -------------------------------------
+printf '#!/usr/bin/env bash\nexit 0\n' > "$FH/tools/check-all/check_all.sh"
+lines 10 "$R/c1.py"; (cd "$R" && git add c1.py)
+commit_expect "check-all --fast pass commits" 0 AWESOME_HARNESS="$FH"
+grep -q "COMMITTABLE" "$T/out.log" && ! grep -q "pre-commit: VERIFIED" "$T/out.log" \
+  && ok "fast pass prints COMMITTABLE and not VERIFIED" || bad "fast pass COMMITTABLE" "$T/out.log"
+(cd "$R" && git checkout -q -b unit/U9-demo); lines 10 "$R/c2.py"; (cd "$R" && git add c2.py)
+commit_expect "unit branch without receipt commits" 0 AWESOME_HARNESS="$FH"
+grep -q "UNVERIFIED (no PASS receipt" "$T/out.log" && ok "unit branch without receipt prints UNVERIFIED" \
+  || bad "unit branch UNVERIFIED" "$T/out.log"
+mkdir -p "$R/.artifacts/receipts"; echo '{"status": "PASS"}' > "$R/.artifacts/receipts/U9-demo.json"
+lines 10 "$R/c3.py"; (cd "$R" && git add c3.py)
+commit_expect "unit branch with PASS receipt commits" 0 AWESOME_HARNESS="$FH"
+grep -q "VERIFIED by receipt .artifacts/receipts/U9-demo.json (PASS)" "$T/out.log" \
+  && ok "unit branch with PASS receipt prints VERIFIED" || bad "unit branch VERIFIED" "$T/out.log"
+(cd "$R" && git checkout -q -b unit/team/U9-demo); lines 10 "$R/c4.py"; (cd "$R" && git add c4.py)
+commit_expect "nested unit branch commits" 0 AWESOME_HARNESS="$FH"
+grep -q "VERIFIED by receipt .artifacts/receipts/U9-demo.json (PASS)" "$T/out.log" \
+  && ok "nested unit branch resolves receipt by basename" || bad "nested unit branch" "$T/out.log"
+
 # --- installer: preserve, chain, idempotent, uninstall -----------------------
 new_repo chain
 HK="$R/.git/hooks"
