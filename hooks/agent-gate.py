@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Blocking Agent/Task routing and builder-spec gate; errors silently fail open."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -71,6 +72,15 @@ def reason(payload):
     if agent in ('codex', 'claude'):
         exemption = re.search(r'(?m)^\s*(?:#+\s*|\*\*)?SPEC:\s*n/a\b([^\n]*)', prompt)
         if exemption and re.search(r'\w', exemption[1].replace('**', '')):
+            return ''
+        spec_file = re.search(r'(?m)^\s*(?:#+\s*|\*\*)?SPEC-FILE(?:\*\*)?\s*:\s*(\S+)', prompt)
+        if spec_file:
+            sha = re.search(r'(?m)^\s*(?:#+\s*|\*\*)?SPEC-SHA(?:\*\*)?\s*:\s*([0-9a-fA-F]{64})\b', prompt)
+            path = Path(spec_file[1].strip('`*'))
+            if not path.is_file():
+                return 'SPEC-FILE not found: ' + str(path) + '.'
+            if not sha or hashlib.sha256(path.read_bytes()).hexdigest() != sha[1].lower():
+                return 'spec changed since dispatch; re-approve (SPEC-SHA mismatch for ' + str(path) + ').'
             return ''
         missing = [label for label in LABELS if not re.search(
             r'(?m)^\s*(?:#+\s*|\*\*)?' + label + r'(?:\*\*)?\s*:', prompt)]
