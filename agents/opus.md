@@ -94,6 +94,7 @@ Severity:
 - LOW: style, naming, minor perf, docs, harmless redundancy.
 Verdict (first line, exactly one of):
 - `VERDICT: REJECT` if any CRITICAL or HIGH; OR any MEDIUM touching money/auth/credentials/secrets/data-loss/prod data; OR the unit's VERIFY was not run or fails.
+- TypeScript repos: run the Trellis gate (`trellis audit . --json --baseline <before.json>`); exit 2 (policy fail, new import cycle, index up >2) = REJECT. See awesomeharness Quality gates.
 - `VERDICT: PASS WITH FIXES` if only MEDIUM/LOW outside those classes — list each fix.
 - `VERDICT: PASS` only if nothing above LOW. A PASS must name what you attacked and found sound.
 Padded or speculative findings count against you exactly like misses.
