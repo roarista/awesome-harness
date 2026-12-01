@@ -67,7 +67,7 @@ while time.time()<end and not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf
   except OSError: break
   if not d: break
   buf+=d
-try: os.kill(pid,signal.SIGTERM); os.waitpid(pid,0)
+try: os.kill(pid,signal.SIGKILL); os.waitpid(pid,0)  # KILL: cannot be ignored
 except OSError: pass
 sys.stdout.write(buf.decode("utf-8","replace"))'
   CMD=(python3 -c "$PY" "${DISPATCH_CLAUDE_BIN:-claude}" --cloud "$PROMPT")

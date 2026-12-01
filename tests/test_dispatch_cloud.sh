@@ -64,6 +64,11 @@ set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-ok" bash "$SCRIPT" "$SPEC" </d
 [[ "$rc" -eq 0 && "$out" == *"session_TEST123 $SPEC"* ]] && ok "no-tty launch logs session id" || bad "no-tty launch: rc=$rc out=$out"
 grep -q session_TEST123 .artifacts/cloud-dispatch.log && ok "log file has session id" || bad "log file missing id"
 
+# 6b. child that ignores SIGTERM must not hang dispatch
+printf '#!/bin/sh\ntrap "" TERM\necho "launched session_TERM1 ok"\nwhile :; do sleep 1; done\n' > "$TMP/bin/fake-stubborn"; chmod +x "$TMP/bin/fake-stubborn"
+t0=$(date +%s); set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-stubborn" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 0 && "$out" == *session_TERM1* && $(( $(date +%s) - t0 )) -lt 20 ]] && ok "TERM-ignoring child is killed, no hang" || bad "stubborn child: rc=$rc out=$out"
+
 # 7. fake claude that prints nothing -> exit 1
 set +e; err="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-none" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 1 ]] && ok "no session id -> exit 1" || bad "no id: rc=$rc out=$err"
