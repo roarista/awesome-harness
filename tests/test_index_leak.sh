@@ -13,7 +13,7 @@ ok()  { PASS=$((PASS+1)); echo "PASS  $1"; }
 bad() { FAIL=$((FAIL+1)); echo "FAIL  $1"; [ -n "${2:-}" ] && sed 's/^/      | /' "$2"; }
 
 # temp-repo builders run as the base_command: with and without the unset
-BODY='cd "$(mktemp -d)" && git init -q && echo x>f && git add f'
+BODY='cd "$(mktemp -d "$TMPDIR/inner.XXXXXX")" && git init -q && echo x>f && git add f'
 printf '#!/usr/bin/env bash\nunset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY\n%s\n' "$BODY" > "$T/good.sh"
 printf '#!/usr/bin/env bash\n%s\n' "$BODY" > "$T/bad.sh"
 
@@ -26,7 +26,7 @@ run_case() {
     && echo a > tracked.txt && git add -A && git commit -q --no-verify -m root ) || return 1
   "$HARNESS/tools/git-hooks/install.sh" "$R" >/dev/null || bad "install into $1"
   echo b >> "$R/tracked.txt"
-  ( cd "$R" && git commit -qam t ) >"$T/$1.log" 2>&1; RC=$?
+  ( cd "$R" && TMPDIR="$T" git commit -qam t ) >"$T/$1.log" 2>&1; RC=$?
   ( cd "$R" && git fsck --no-dangling ) >>"$T/$1.log" 2>&1; FSCK=$?
 }
 
@@ -36,7 +36,7 @@ run_case good "$T/good.sh"
 [ $FSCK -eq 0 ] && ok "  ...git fsck --no-dangling clean" || bad "  ...fsck (rc=$FSCK)" "$T/good.log"
 
 run_case bad "$T/bad.sh"
-[ $RC -ne 0 ] && ok "commit -a with leaking base_command (no unset) -> fails" \
+[ $RC -ne 0 ] && grep -q "invalid object" "$T/bad.log" && ok "commit -a with leaking base_command (no unset) -> fails" \
   || bad "leaking base_command unexpectedly committed (test cannot detect the leak)" "$T/bad.log"
 
 echo "---"; echo "index-leak: $PASS passed, $FAIL failed"
