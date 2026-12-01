@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# test_dispatch_cloud.sh — exercises --dry-run and the unpushed-branch refusal
-# of tools/dispatch-cloud.sh in a temp git repo. No real launches.
+# test_dispatch_cloud.sh — exercises --dry-run, refusals and the no-TTY pty
+# launch (fake claude via DISPATCH_CLAUDE_BIN) in a temp git repo. No real launches.
 set -euo pipefail
 
 SCRIPT="$(cd "$(dirname "$0")/.." && pwd)/tools/dispatch-cloud.sh"
@@ -26,7 +26,7 @@ SHA="$(sha256sum "$SPEC" | awk '{print $1}')"
 
 # 1. dry-run (claude path) prints the launch command with sha + branch
 out="$(bash "$SCRIPT" "$SPEC" --dry-run)"
-[[ "$out" == script\ -q\ /dev/null\ claude\ --cloud* ]] && ok "dry-run claude command" || bad "dry-run claude command: $out"
+[[ "$out" == python3\ -c\ * && "$out" == *claude\ --cloud* ]] && ok "dry-run pty launcher command" || bad "dry-run claude command: $out"
 [[ "$out" == *"$SHA"* ]] && ok "dry-run includes SPEC-SHA" || bad "dry-run missing sha: $out"
 [[ "$out" == *unit/UX-demo* ]] && ok "dry-run includes branch" || bad "dry-run missing branch: $out"
 [[ ! -e .artifacts/cloud-dispatch.log ]] && ok "dry-run writes no log" || bad "dry-run wrote log"
@@ -54,5 +54,18 @@ printf '# ign (branch: unit/ign)\n' > "$IGN"
 [[ -z "$(git status --porcelain -- "$IGN")" ]] || bad "precondition: ignored spec shows in status"
 set +e; err="$(bash "$SCRIPT" "$IGN" --dry-run 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 3 ]] && ok "ignored spec refused (exit 3)" || bad "ignored: rc=$rc out=$err"
+
+# 6. non-dry launch via fake claude, no TTY (stdin </dev/null): logs session id
+mkdir -p "$TMP/bin"
+printf '#!/bin/sh\necho "launched session_TEST123 ok"\nsleep 60\n' > "$TMP/bin/fake-ok"
+printf '#!/bin/sh\nexit 0\n' > "$TMP/bin/fake-none"
+chmod +x "$TMP/bin/fake-ok" "$TMP/bin/fake-none"
+set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-ok" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 0 && "$out" == *"session_TEST123 $SPEC"* ]] && ok "no-tty launch logs session id" || bad "no-tty launch: rc=$rc out=$out"
+grep -q session_TEST123 .artifacts/cloud-dispatch.log && ok "log file has session id" || bad "log file missing id"
+
+# 7. fake claude that prints nothing -> exit 1
+set +e; err="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-none" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 1 ]] && ok "no session id -> exit 1" || bad "no id: rc=$rc out=$err"
 
 [[ "$fail" -eq 0 ]] && echo "ALL PASS" || { echo "SOME FAILED"; exit 1; }
