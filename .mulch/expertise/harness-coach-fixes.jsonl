@@ -1,0 +1,1 @@
+{"type":"decision","title":"coach findings 1-4 applied","rationale":"coach metrics were misleading (bytes/4, keyword errors, unwindowed telemetry); compact now resets awesomeharness guard; Bash >20k advisory","classification":"tactical","recorded_at":"2026-11-02T19:14:46.302Z","evidence":{"commit":"5af3505844fe1112041093e2de17b98228dad396"},"id":"mx-a71d86"}
