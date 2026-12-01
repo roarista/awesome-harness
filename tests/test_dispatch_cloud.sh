@@ -45,5 +45,14 @@ git push -q 2>/dev/null
 echo more >> "$SPEC"
 set +e; err="$(bash "$SCRIPT" "$SPEC" --dry-run 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 3 ]] && ok "uncommitted spec refused (exit 3)" || bad "uncommitted: rc=$rc out=$err"
+git checkout -q -- "$SPEC"
+
+# 5. ignored (untracked) spec -> exit 3
+echo 'ignored-*.md' > .gitignore; git add .gitignore; git commit -qm ignore; git push -q 2>/dev/null
+IGN=.planning/units/ignored-demo.md
+printf '# ign (branch: unit/ign)\n' > "$IGN"
+[[ -z "$(git status --porcelain -- "$IGN")" ]] || bad "precondition: ignored spec shows in status"
+set +e; err="$(bash "$SCRIPT" "$IGN" --dry-run 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 3 ]] && ok "ignored spec refused (exit 3)" || bad "ignored: rc=$rc out=$err"
 
 [[ "$fail" -eq 0 ]] && echo "ALL PASS" || { echo "SOME FAILED"; exit 1; }
