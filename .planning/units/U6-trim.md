@@ -9,6 +9,6 @@ VERIFY:
 python3 -c "import json;s=open('templates/settings.json').read();json.loads(s);assert 'precompact-handoff' not in s"
 test $(wc -c < skills/code-decompose/SKILL.md) -le 2500 && test -s docs/code-decompose.md
 ! grep -q "^Every turn" templates/global-CLAUDE.md
-python3 tools/state-distiller.py . --budget | grep -v -q "code-decompose" || ! python3 tools/state-distiller.py . --budget | grep -q "code-decompose"
+! python3 tools/state-distiller.py . --budget | grep -q "skills/code-decompose"
 python3 hooks/agent-gate.py --selftest >/dev/null
 ```
