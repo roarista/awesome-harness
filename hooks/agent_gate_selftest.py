@@ -62,6 +62,26 @@ def selftest():
             for text in ('\n'.join('**'+key+':** fixture' for key in labels),
                          '\n'.join('# '+key+': fixture' for key in labels), spec):
                 check(agent + ' accepts labels', run(agent, text, HARNESS_ALLOW_CLAUDE='1') == '')
+        spec_md = root / 'unit.md'
+        spec_md.write_text('CONTEXT: x\n')
+        good = __import__('hashlib').sha256(spec_md.read_bytes()).hexdigest()
+        for agent in ('codex', 'claude'):
+            pin = 'SPEC-FILE: ' + str(spec_md) + '\nSPEC-SHA: '
+            check(agent + ' good spec sha passes', run(agent, pin + good, HARNESS_ALLOW_CLAUDE='1') == '')
+            check(agent + ' wrong spec sha denied', 'spec changed since dispatch' in
+                  run(agent, pin + '0' * 64, HARNESS_ALLOW_CLAUDE='1'))
+            check(agent + ' missing spec file denied', 'SPEC-FILE not found' in run(
+                agent, 'SPEC-FILE: ' + str(root / 'nope.md') + '\nSPEC-SHA: ' + good, HARNESS_ALLOW_CLAUDE='1'))
+            check(agent + ' pinned spec beats labels', 'spec changed' in run(
+                agent, spec + '\n' + pin + '0' * 64, HARNESS_ALLOW_CLAUDE='1'))
+            check(agent + ' n/a exemption cannot bypass sha', 'spec changed' in run(
+                agent, 'SPEC: n/a research\n' + pin + '0' * 64, HARNESS_ALLOW_CLAUDE='1'))
+            gate_ns = runpy.run_path(str(gate))
+            with patch.dict(os.environ, dict(env, HARNESS_ALLOW_CLAUDE='1'), clear=True), \
+                    patch.object(Path, 'read_bytes', side_effect=PermissionError('denied')):
+                check(agent + ' unreadable spec file denied', 'SPEC-FILE unreadable' in gate_ns['reason'](
+                    {'hook_event_name': 'PreToolUse', 'tool_name': 'Agent', 'tool_input':
+                     {'subagent_type': agent, 'prompt': pin + good}}))
         check('inline labels insufficient', bool(run(prompt=' '.join(key+':' for key in labels))))
         check('reasoned research exemption', run(prompt='SPEC: n/a — research questions') == '')
         for text in ('SPEC: n/a', 'SPEC: n/a   ', 'SPEC: n/a **', 'SPEC: n/a --'):
