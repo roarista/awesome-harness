@@ -1,14 +1,13 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
-NORTH STAR: free-model-router + awesome-harness — best builder/auditor/model on my subscriptions (Claude Max 20x + ChatGPT Pro-lite, no API); harness rules only where agents comply; minimal startup context.
-NOW: idle — route eval shipped as free-model-router PR #1 (open); awesome-harness PRs #5-#7 merged.
-BRANCH: awesome-harness main @ 23f8f98 pushed · free-model-router route-eval pushed (PR #1)
+NORTH STAR: every task to the best builder/auditor/model on Max+Codex subs; builders in the cloud, local = orchestrator; spec-locked, receipt-verified.
+NOW: U1-U3 merged; start U4-U6 via cloud builders.
+BRANCH: main @ 014db77 | pushed, clean
 DONE THIS SESSION:
-- context diet: startup 36.6K→26.6K tok; plugins/connectors per repo; /clear handoff hook; 4 hooks retired
-- 11 skills pruned (code-decompose kept); orchestrator-owned FILE PLAN; size-nudge retired
-- route eval: router beats legacy only if codex=gpt-6-sol; picks opus-5-5 on ~all code rows
-NEXT: if Ro merged fmr PR #1 and says go: prospective A/B — per build unit alternate router pick vs `FMR_DISABLE=1 ~/.claude/tools/route-model.sh` pick, record `fmr outcome <id>`, compare after ~30.
-OPEN DECISIONS (need me): merge fmr PR #1; run the A/B?
-DON'T REDO: connector opt-IN per project (only opt-OUT works); builder-side size nudges; retired hooks/skills; eval rule changes post hoc; Codex reset credits.
-POINTERS: .planning/STATE.md ## Active Resume Point · fmr docs/route-eval-2026-10-03.md · docs/plans/2026-10-03-context-diet.md
+- 4 claude.ai/code envs + templates/cloud-setup.sh; Codex env id in mulch (harness: codex-cloud-env)
+- U1 tools/verify-run.sh, U2 spec-lock (agent-gate SPEC-FILE/SHA, PLAN_CHANGE_REQUIRED), U3 tools/dispatch-cloud.sh: cloud-built, codex-audited r2 PASS, live in ~/.claude
+NEXT: write .planning/units/U4-auditor-checklist.md, U5-committable-vs-verified.md, U6-trim.md from TEMPLATE.md (scope in docs/plans/2026-11-30-cloud-builders.md + .artifacts/agent-reports/harness-trim-2026-11-30.md); commit+push; `tools/dispatch-cloud.sh <spec>` each; verify locally with tools/verify-run.sh; codex-audit; merge.
+OPEN DECISIONS (need me): consulting-vault needs Codex GitHub app repo access (Ro).
+DON'T REDO: `claude --cloud` needs TTY (dispatch-cloud.sh wraps with script); gemini shim broken; one audit round per report file (commit-msg blocks any REJECT line).
+POINTERS: .planning/STATE.md ## Active Resume Point · .mulch/expertise/harness.jsonl · .planning/units/
 ===
