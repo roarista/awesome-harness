@@ -117,6 +117,10 @@ lines 10 "$R/c3.py"; (cd "$R" && git add c3.py)
 commit_expect "unit branch with PASS receipt commits" 0 AWESOME_HARNESS="$FH"
 grep -q "VERIFIED by receipt .artifacts/receipts/U9-demo.json (PASS)" "$T/out.log" \
   && ok "unit branch with PASS receipt prints VERIFIED" || bad "unit branch VERIFIED" "$T/out.log"
+(cd "$R" && git checkout -q -b unit/team/U9-demo); lines 10 "$R/c4.py"; (cd "$R" && git add c4.py)
+commit_expect "nested unit branch commits" 0 AWESOME_HARNESS="$FH"
+grep -q "VERIFIED by receipt .artifacts/receipts/U9-demo.json (PASS)" "$T/out.log" \
+  && ok "nested unit branch resolves receipt by basename" || bad "nested unit branch" "$T/out.log"
 
 # --- installer: preserve, chain, idempotent, uninstall -----------------------
 new_repo chain

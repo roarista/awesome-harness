@@ -98,7 +98,7 @@ fi
 BRANCH="$(git symbolic-ref --short -q HEAD)"
 UNITS="$(printf '%s\n' "$STAGED" | grep -E '^\.planning/units/[^/]+\.md$' | sed 's|.*/||; s|\.md$||')"
 case "$BRANCH" in unit/*) UNITS="$UNITS
-${BRANCH#unit/}" ;; esac
+${BRANCH##*/}" ;; esac
 printf '%s\n' "$UNITS" | grep -v '^$' | sort -u | while IFS= read -r u; do
   RCPT=".artifacts/receipts/$u.json"
   if [ -f "$RCPT" ] && python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("status") != "PASS")' "$RCPT" 2>/dev/null; then
