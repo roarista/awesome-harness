@@ -65,6 +65,8 @@ instructed to. Always pass the prompt as one quoted argv argument with
 1. Get the spec (what was this unit supposed to do?) and the artifact (the diff, the file).
    If you were not given the spec, say so and pass "audit against stated intent, flag the gap"
    into the codex exec prompt.
+   If given a spec path, run `tools/audit-prompt.sh <spec>`, put its output in the prompt, and have
+   Codex answer every CHECKLIST line; any OUT-OF-PLAN file or RECEIPT MISSING/FAIL = REJECT.
 2. **Run VERIFY yourself first** (Codex's read-only sandbox breaks heredocs and temp files).
    From `<root>`, run each of the spec's VERIFY commands with Bash, 300 s cap each
    (`perl -e 'alarm 300; exec @ARGV' bash -c '<cmd>' 2>&1; echo "exit=$?"` — macOS has no `timeout`),
