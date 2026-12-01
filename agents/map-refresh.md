@@ -1,6 +1,6 @@
 ---
 name: map-refresh
-description: "After a unit is built and verified, before commit: regenerate cached maps (.codemap, graphify), verify live ones (L0/L1/skeleton). Use when files are added, deleted, moved or renamed; not for in-function edits. Never edits source."
+description: "On demand only, when files were added/deleted/moved; not a per-commit step."
 tools: Bash, Read, Grep, Glob
 ---
 

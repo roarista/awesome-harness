@@ -3,7 +3,7 @@
 ## Messages and handoff
 Interactive sessions: no intermediate chat, preamble, tool narration, subagent-return or compact-prep updates. Headless jobs may narrate if asked. Write urges as one caveman line in `$CLAUDE_JOB_DIR/tmp/pending.md`; expand pending lines in the final.
 Final: thorough standalone changes, verification, pending work and decisions; elsewhere stay terse. Full absolute file paths always.
-Every turn: sync memory/mulch, STATE resume and `.now.md` (NOW/LAST_VERIFIED/NEXT, <=5 lines). Final names saved files and exact resume point.
+At handoff/commit (not every turn): sync memory/mulch, STATE resume and `.now.md` (NOW/LAST_VERIFIED/NEXT, <=5 lines). Final names saved files and exact resume point.
 
 ## Models and delegation
 Main stays on Anthropic; never route it through third parties via ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN or ANTHROPIC_MODEL.
