@@ -85,11 +85,28 @@ else
   # blocking slow repos breeds --no-verify (seen in 22% of virality commits)
   if [ $rc -eq 142 ]; then
     echo "pre-commit: WARN check-all timed out after ${CHECK_ALL_TIMEOUT:-120}s - passing anyway" >&2
+    echo "pre-commit: COMMITTABLE (check-all timed out) - UNVERIFIED" >&2
   elif [ $rc -ne 0 ]; then
     echo "pre-commit: BLOCKED by check-all --fast (rc=$rc; bypass: git commit --no-verify)" >&2
     exit 1
+  else
+    echo "pre-commit: COMMITTABLE (check-all --fast; tests stage skipped) - not VERIFIED" >&2
   fi
 fi
+
+# 2b. unit work: committable is not verified; only a PASS receipt is (warn only)
+BRANCH="$(git symbolic-ref --short -q HEAD)"
+UNITS="$(printf '%s\n' "$STAGED" | grep -E '^\.planning/units/[^/]+\.md$' | sed 's|.*/||; s|\.md$||')"
+case "$BRANCH" in unit/*) UNITS="$UNITS
+${BRANCH#unit/}" ;; esac
+printf '%s\n' "$UNITS" | grep -v '^$' | sort -u | while IFS= read -r u; do
+  RCPT=".artifacts/receipts/$u.json"
+  if [ -f "$RCPT" ] && python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("status") != "PASS")' "$RCPT" 2>/dev/null; then
+    echo "pre-commit: VERIFIED by receipt $RCPT (PASS)" >&2
+  else
+    echo "pre-commit: UNVERIFIED (no PASS receipt; run tools/verify-run.sh .planning/units/$u.md)" >&2
+  fi
+done
 
 # 3. trellis (TS policy). rc 2 = policy fail; other non-zero/timeout = tool error.
 if printf '%s\n' "$STAGED" | grep -qE '\.tsx?$'; then
