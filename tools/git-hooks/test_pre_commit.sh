@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # test_pre_commit.sh - end-to-end tests for the 200-line ratchet hook + installer.
 # Builds throwaway git repos under $TMPDIR; touches nothing else.
-set -u
+set -u; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY  # hooks export these (commit -a: temp index); temp-repo git calls would write into the outer repo
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HARNESS="$(cd "$HERE/../.." && pwd)"
 export AWESOME_HARNESS="$HARNESS"
