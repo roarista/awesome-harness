@@ -5,8 +5,8 @@
 #   tools/dispatch-cloud.sh <spec.md> [--codex ENV_ID] [--dry-run]
 #
 # Requires the spec committed and the branch pushed (cloud clones the PUSHED
-# branch), else exit 3. Claude launch: script -q /dev/null claude --cloud "<task>"
-# (claude --cloud refuses non-TTY). Codex launch: codex cloud exec --env ID "<task>".
+# branch), else exit 3. Claude: python3 pty.fork launcher runs ${DISPATCH_CLAUDE_BIN:-claude}
+# --cloud "<task>" (needs a TTY; works from background jobs). Codex: codex cloud exec.
 set -euo pipefail
 
 SPEC=""
@@ -46,11 +46,7 @@ if [[ -n "$unpushed" ]]; then
 fi
 
 # --- build prompt -----------------------------------------------------------
-if command -v sha256sum >/dev/null 2>&1; then
-  SHA="$(sha256sum "$SPEC" | awk '{print $1}')"
-else
-  SHA="$(shasum -a 256 "$SPEC" | awk '{print $1}')"
-fi
+SHA="$( (command -v sha256sum >/dev/null && sha256sum "$SPEC" || shasum -a 256 "$SPEC") | awk '{print $1}')"
 BRANCH="$(head -n 1 "$SPEC" | sed -n 's/.*(branch: \([^)]*\)).*/\1/p')"
 if [[ -z "$BRANCH" ]]; then
   echo "spec header has no '(branch: X)': $SPEC" >&2
@@ -61,7 +57,20 @@ PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work o
 if [[ -n "$CODEX_ENV" ]]; then
   CMD=(codex cloud exec --env "$CODEX_ENV" "$PROMPT")
 else
-  CMD=(script -q /dev/null claude --cloud "$PROMPT")
+  PY='import os,pty,re,select,signal,sys,time
+pid,fd=pty.fork()
+if pid==0: os.execvp(sys.argv[1],sys.argv[1:])
+buf=b"";end=time.time()+45
+while time.time()<end and not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf):
+  if not select.select([fd],[],[],1)[0]: continue
+  try: d=os.read(fd,4096)
+  except OSError: break
+  if not d: break
+  buf+=d
+try: os.kill(pid,signal.SIGKILL); os.waitpid(pid,0)  # KILL: cannot be ignored
+except OSError: pass
+sys.stdout.write(buf.decode("utf-8","replace"))'
+  CMD=(python3 -c "$PY" "${DISPATCH_CLAUDE_BIN:-claude}" --cloud "$PROMPT")
 fi
 
 if [[ "$DRY" -eq 1 ]]; then
@@ -78,9 +87,8 @@ if [[ -n "$CODEX_ENV" ]]; then
   id="$(printf '%s\n' "$out" | grep -oE 'task_[A-Za-z0-9_-]+' | head -n 1 || true)"
   [[ -n "$id" ]] || { echo "no task id in codex output" >&2; exit 1; }
 else
-  # Launch under script (fake TTY); kill after 30s, then grep the session id.
-  # perl alarm instead of `timeout` (absent on stock macOS).
-  out="$(perl -e '$t=shift; $p=fork; if(!$p){exec @ARGV} $SIG{ALRM}=sub{kill "TERM",$p; exit 0}; alarm $t; waitpid $p,0' 30 "${CMD[@]}" 2>&1 || true)"
+  # pty launcher reads up to 45s until a session id (or EOF), kills child, prints output.
+  out="$("${CMD[@]}" 2>&1 || true)"
   id="$(printf '%s\n' "$out" | grep -oE 'session_[A-Za-z0-9]+' | head -n 1 || true)"
   [[ -n "$id" ]] || { echo "$out" >&2; echo "no session id captured" >&2; exit 1; }
 fi
