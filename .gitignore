@@ -32,3 +32,6 @@ graphify-out/
 # generated codebase map (tools/codemap.py; its injector hooks/codemap-inject.py retired U10)
 .codemap
 error.log
+.planning/COMPACT_HANDOFF.md
+.handoff.md
+.artifacts/cloud-dispatch.log

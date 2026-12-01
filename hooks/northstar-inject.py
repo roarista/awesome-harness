@@ -318,7 +318,7 @@ def main() -> None:
     # turn). This is what closes the loop: the cold terminal reads it first.
     session_prefix = ""
     if event == "SessionStart":
-        for rel in (".planning/COMPACT_HANDOFF.md", ".handoff.md"):
+        for rel in (".planning/CONTINUE.md",):  # COMPACT_HANDOFF/.handoff were Oct-21 leftovers
             handoff = root / rel
             if handoff.exists():
                 session_prefix = f"RESUME HANDOFF: {rel} (read it if resuming)\n\n"

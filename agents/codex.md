@@ -90,3 +90,5 @@ Context: unit 3 of a decomposition is ready to build.
 user: "Build unit 3."
 assistant: "I'll spawn the codex agent with unit 3's CONTEXT/CHANGE/GOAL/VERIFY spec; it returns the diff."
 </example>
+
+- TypeScript repos: before and after each unit run the Trellis gate (`trellis audit . --json --baseline <before.json>`); exit 2 (policy fail, new import cycle, index up >2) = stop and report. See awesomeharness Quality gates.
