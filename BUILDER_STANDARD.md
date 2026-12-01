@@ -11,7 +11,7 @@ You are executing one unit spec. Obey it exactly. Before "done", self-check agai
 - Structure is the orchestrator's: create/split exactly what the unit's FILE PLAN names, nothing unplanned.
   If a file would exceed its line budget, stop and report back instead of splitting it.
 - Do not change public APIs, schemas, file formats, or observable behavior unless the spec says to.
-- If the spec is ambiguous, pick the least-invasive reading and state the assumption in your summary.
+- If the spec is ambiguous or the plan must change (API, schema, files, scope), stop and return PLAN_CHANGE_REQUIRED: <reason>. Do not decide yourself.
 
 ## Reuse before writing
 - Read the files you touch + their neighbors FIRST. Search for an existing helper, pattern, or
