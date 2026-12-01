@@ -2,7 +2,7 @@
 # test_gates.sh - end-to-end tests for the strict-mode (.harness) gates:
 # check-all requirement, .now.md, trellis, commit-msg audit trailer.
 # Builds throwaway git repos + a fake harness under $TMPDIR; touches nothing else.
-set -u
+set -u; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY  # hooks export these (commit -a: temp index); temp-repo git calls would write into the outer repo
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 T="$(mktemp -d "${TMPDIR:-/tmp}/gates_test.XXXXXX")"
 trap 'rm -rf "$T"' EXIT
