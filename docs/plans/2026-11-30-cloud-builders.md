@@ -51,7 +51,7 @@ U1+U2 first (everything else depends on them). U3 is the speed win; can run in p
 
 ## Cost control
 - Cloud = same quotas, zero extra $. Router keeps choosing by headroom (`fmr status`).
-- Cap parallel cloud builders at 3 until receipts show pass rate; `--attempts 1` on Codex (best-of-N burns quota).
+- Cap parallel cloud builders at 5 (raised 2026-11-30 after U1-U10: 7 pass, 2 pass-with-fixes, 1 reject on first audit); `--attempts 1` on Codex (best-of-N burns quota).
 - Local session stays thin: no local builders, no local test runs except U1 receipt check.
 
 ## Success metric (30 units, per .northstar.md)
