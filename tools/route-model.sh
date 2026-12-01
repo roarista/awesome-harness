@@ -29,6 +29,17 @@ fi
 FMR_HOME="${FMR_HOME:-/Users/rodrigoarista/Downloads/free-model-router}"
 FMR_PYTHON="$FMR_HOME/.venv/bin/python"
 export FMR_CWD="${FMR_CWD:-$PWD}"  # fmr runs after cd "$FMR_HOME"; .harness pins are read from the caller repo
+lower="$(echo "$TASK" | tr '[:upper:]' '[:lower:]')"
+is_judgment=0
+echo "$lower" | grep -qE '\b(audit|review|verify|red.?team|second opinion|architect the|decide (between|whether)|forensic|analys[a-z]*|investigat[a-z]*|inspect|read.?only|do not edit|don.t edit|no edits|survey|census|mine the transcripts)\b' && is_judgment=1
+launched=0  # build LAUNCH (not judgment) -> append DISPATCH line on exit
+dispatch() {
+  [[ "$launched" -eq 1 && "$is_judgment" -eq 0 ]] || return 0
+  if [[ "$(git -C "$FMR_CWD" remote get-url origin 2>/dev/null || true)" == *github.com* ]]; then
+    echo "DISPATCH: cloud -> ~/.claude/tools/dispatch-cloud.sh <spec>   (local builder only with LOCAL-BUILD: <reason>)"
+  else echo "DISPATCH: local (no GitHub origin)"; fi
+}
+trap dispatch EXIT
 if [[ -z "${FMR_DISABLE+x}" && -x "$FMR_PYTHON" ]]; then
   # No temp files: inside a Codex seatbelt sandbox $TMPDIR is not writable.
   fmr_args=("$FMR_PYTHON" -m fmr route)
@@ -43,7 +54,7 @@ if [[ -z "${FMR_DISABLE+x}" && -x "$FMR_PYTHON" ]]; then
     fi
     builder_line="$(printf '%s\n' "$fmr_output" | grep '^BUILDER: ' || true)"
     if [[ "$first_line" == "NECESSITY: LAUNCH" && "$builder_line" =~ ^BUILDER:\ ([^[:space:]]+)\ via\ ([^[:space:]]+)\ effort=([^[:space:]]+) ]]; then
-      printf '%s\n' "$fmr_output"
+      printf '%s\n' "$fmr_output"; launched=1
       echo "AGENT: ${BASH_REMATCH[2]}"
       echo "MODEL: ${BASH_REMATCH[1]}"
       echo "EFFORT: ${BASH_REMATCH[3]}"
@@ -64,15 +75,10 @@ if [[ -z "${FMR_DISABLE+x}" && -x "$FMR_PYTHON" ]]; then
   fi
 fi
 
-lower="$(echo "$TASK" | tr '[:upper:]' '[:lower:]')"
-
 # ---------------------------------------------------------------------------
 # STEP 1: NECESSITY CHECK — fires before any model is picked. 51.9% of all
 # tokens go to the subagent fleet; the fix is fewer launches, not cheaper ones.
 # ---------------------------------------------------------------------------
-is_judgment=0
-echo "$lower" | grep -qE '\b(audit|review|verify|red.?team|second opinion|architect the|decide (between|whether)|forensic|analys[a-z]*|investigat[a-z]*|inspect|read.?only|do not edit|don.t edit|no edits|survey|census|mine the transcripts)\b' && is_judgment=1
-
 if [[ -z "$OVERRIDE_MODEL" ]]; then
   if [[ "$FILES" -le 1 ]] && echo "$lower" | grep -qE '^(read|cat|show|print|what does|what is in|look at) '; then
     echo "NECESSITY: DO-NOT-LAUNCH: single-file read main can do from context directly"
@@ -84,7 +90,7 @@ if [[ -z "$OVERRIDE_MODEL" ]]; then
   fi
 fi
 
-echo "NECESSITY: LAUNCH"
+echo "NECESSITY: LAUNCH"; launched=1
 
 # ---------------------------------------------------------------------------
 # STEP 2: OVERRIDE — Ro's explicit "run this one with model X". Wins over
