@@ -125,7 +125,7 @@ Nineteen rules in `permissions.deny` block reads of secret files, including `.en
 
 - `codebase-first` asks whether existing code, the platform, or an installed dependency already covers the request.
 - `code-decompose` turns the remaining work into small units with an explicit verification command.
-- `tools/check-all/check_all.sh` composes repository checks with deterministic pre-ship checks.
+- `tools/check-all/check_all.sh` composes repository checks with deterministic pre-ship checks. Copy `templates/check-all.json` to `.check-all.json`; `base_command` runs the repo gate and `max_file_lines` sets its line cap.
 - semgrep remains part of deterministic checking and structural search, despite the measured grep-routing gap.
 - `git-sync.sh`, `finding.sh`, and the chain scripts support handoff, evidence storage, and preship workflows where those conventions are installed.
 
