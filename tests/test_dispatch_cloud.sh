@@ -97,6 +97,27 @@ set +e; out="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-ok"
   ok "Codex success stdout is one dispatch line" || bad "Codex success stdout: $out"
 grep -qE "^- [^ ]+ codex-cloud $SPEC$" .artifacts/cloud-dispatch.log &&
   ok "Codex launch logs marker and spec" || bad "Codex log entry missing"
+cat > "$TMP/bin/fake-codex-osc" <<'SH'
+#!/bin/sh
+printf '\033]0;Error: x\007☁️ Codex Cloud\n'
+exec sleep 60
+SH
+printf '#!/bin/sh\necho "☁️ Codex Cloud"\n' > "$TMP/bin/fake-codex-eof"
+chmod +x "$TMP/bin/fake-codex-osc" "$TMP/bin/fake-codex-eof"
+set +e
+out="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-osc" bash "$SCRIPT" "$SPEC" --codex)"
+rc=$?
+set -e
+[[ "$rc" -eq 0 && "$out" != *$'\n'* && "$out" =~ ^-\ .*\ codex-cloud\ .*UX-demo\.md$ ]] &&
+  ok "Codex ignores OSC title errors at timeout" || bad "Codex OSC title: rc=$rc out=$out"
+
+set +e
+out="$(DISPATCH_CODEX_WAIT= DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-eof" bash "$SCRIPT" "$SPEC" --codex)"
+rc=$?
+set -e
+[[ "$rc" -eq 0 && "$out" != *$'\n'* && "$out" =~ ^-\ .*\ codex-cloud\ .*UX-demo\.md$ ]] &&
+  ok "Empty Codex wait uses the default" || bad "empty Codex wait: rc=$rc out=$out"
+
 log_before="$(cat .artifacts/cloud-dispatch.log)"
 set +e; err="$(DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-error" bash "$SCRIPT" "$SPEC" --codex 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 1 && "$err" == *"Error: cloud launch failed"* &&

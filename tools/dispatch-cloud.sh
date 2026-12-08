@@ -39,7 +39,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "$CODEX" -eq 1 ]]; then
-  wait_value="${DISPATCH_CODEX_WAIT-25}"
+  wait_value="${DISPATCH_CODEX_WAIT:-25}"
   if ! [[ "$wait_value" =~ ^[0-9]+([.][0-9]+)?$ && "$wait_value" =~ [1-9] ]]; then
     echo "DISPATCH_CODEX_WAIT must be a positive number" >&2
     exit 2
@@ -120,7 +120,7 @@ PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work o
 
 PY='import os,pty,re,select,signal,sys,time
 codex=sys.argv[1]=="1"
-wait=float(os.environ.get("DISPATCH_CODEX_WAIT","25")) if codex else 45
+wait=float(os.environ.get("DISPATCH_CODEX_WAIT") or "25") if codex else 45
 pid,fd=pty.fork()
 if pid==0:
   try: os.execvp(sys.argv[2],sys.argv[2:])
