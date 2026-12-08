@@ -23,3 +23,9 @@ itself (the gates below, from Glitch Cat Club, Aug 16; each is a defect that got
 - **Before it ships:** walk the whole flow through the real entry point; run it twice, then inspect the
   files and data it left behind, not the output.
 
+- **Bug-fix VERIFY is red→green (Ro 2026-12-08, IG "software factory"):** the unit's VERIFY includes a
+  command that fails on the base commit and passes after the change; the receipt shows both runs.
+- **Rewrites and speed work (IG fast-anything / rust-anything):** before touching the old code, record its
+  real inputs→outputs as fixtures; switch over only when the new code replays every fixture identically.
+- **TypeScript gate:** besides `trellis audit`, run `npx vitest related --run <changed files>`; a red
+  related test rejects the unit like a Trellis exit 2.
