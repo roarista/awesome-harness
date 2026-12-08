@@ -30,6 +30,8 @@ out="$(bash "$SCRIPT" "$SPEC" --dry-run)"
 [[ "$out" == *"$SHA"* ]] && ok "dry-run includes SPEC-SHA" || bad "dry-run missing sha: $out"
 [[ "$out" == *unit/UX-demo* ]] && ok "dry-run includes branch" || bad "dry-run missing branch: $out"
 p="${out//\\/}"; [[ "$p" == *"git push -u origin unit/UX-demo"* && "$p" == *BLOCKED:* && "$p" != *'~/.claude/CLAUDE.md'* ]] && ok "prompt has push gate, repo rules" || bad "prompt: $out"
+[[ "$p" == *"Never ask a human"* && "$p" == *QUESTION:* ]] &&
+  ok "prompt directs questions to the orchestrator" || bad "question handling missing from prompt: $out"
 [[ ! -e .artifacts/cloud-dispatch.log ]] && ok "dry-run writes no log" || bad "dry-run wrote log"
 
 # 2. dry-run (codex path)
@@ -177,5 +179,22 @@ echo "- $(iso 120) codex-cloud .planning/units/UX-stall.md" >> .artifacts/cloud-
 out="$(bash "$SCRIPT" --status)"
 [[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-stall"')" == "WAITING unit/UX-stall 2" ]] &&
   ok "--status uses only the latest entry per branch" || bad "status duplicate: $out"
+
+git clone -q -b unit/UX-demo "$TMP/remote.git" "$TMP/builder"
+git -C "$TMP/builder" -c user.name=test -c user.email=t@example.com commit -q --allow-empty \
+  -m 'BLOCKED: no secret'
+git -C "$TMP/builder" push -q
+rsha="$(git -C "$TMP/builder" rev-parse HEAD)"
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-demo"')" == "BLOCKED unit/UX-demo $rsha no secret" ]] &&
+  ok "--status BLOCKED" || bad "status blocked: $out"
+
+git -C "$TMP/builder" -c user.name=test -c user.email=t@example.com commit -q --allow-empty \
+  -m 'QUESTION: which db? DEFAULT: sqlite'
+git -C "$TMP/builder" push -q
+rsha="$(git -C "$TMP/builder" rev-parse HEAD)"
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-demo"')" == "QUESTION unit/UX-demo $rsha which db? DEFAULT: sqlite" ]] &&
+  ok "--status QUESTION" || bad "status question: $out"
 
 [[ "$fail" -eq 0 ]] && echo "ALL PASS" || { echo "SOME FAILED"; exit 1; }
