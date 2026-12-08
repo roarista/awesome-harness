@@ -67,7 +67,7 @@ def _commands(entries):
     return out
 
 
-# unregistered 2026-10-03 (hooks/retired/README.md); stripped from existing installs
+# unregistered 2026-10-03 (hook files deleted in U15; see git history); stripped from existing installs
 RETIRED = ("bash-write-fence", "compact-prep-gate", "graphify-gate", "claude-spawn-gate",
            "coding-routing-guard", "harness-enforce", "caveman-discipline", "post-agent-guard",
            "abs-path-nudge",

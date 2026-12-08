@@ -107,7 +107,7 @@ There are 18 registrations (set of 2026-10-03 after U10; `scripts/merge_settings
 | harness-usage-telemetry | `PostToolUse` | Silently records relevant usage; emits 0 bytes. |
 | pre_compact_global.sh, precompact-handoff | `PreCompact` | Commit + handoff before compaction. |
 
-Retired on 2026-10-03 (route-around and hook-impact evidence; U10 removed recall-inject, manifest-guard, codemap-inject, reread-guard): see [hooks/retired/README.md](hooks/retired/README.md). Earlier history: on 2026-08-10 the set was cut to 8 entries ([audit](docs/audits/2026-08-04/simpler-harness.md)); `merge_settings.py` was not updated then, and a 2026-10-02 reinstall re-registered most of them.
+Retired on 2026-10-03 (route-around and hook-impact evidence; U10 removed recall-inject, manifest-guard, codemap-inject, reread-guard): see `git log -- hooks/retired/README.md` (file removed in U15) and [.artifacts/agent-reports/hook-impact-2026-10-03.md](.artifacts/agent-reports/hook-impact-2026-10-03.md). Earlier history: on 2026-08-10 the set was cut to 8 entries ([audit](docs/audits/2026-08-04/simpler-harness.md)); `merge_settings.py` was not updated then, and a 2026-10-02 reinstall re-registered most of them.
 
 ### Secret-file deny rules
 
