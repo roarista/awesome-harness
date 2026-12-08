@@ -3,7 +3,7 @@
 Six threads. [FIX] = concrete, ready to execute on go. [DECIDE] = needs Ro's fork.
 
 ## 1. Gemini models (INFO) — gemini subagent now LIVE (he authed)
-- Text models (2.5/3.x flash/pro) → usable NOW via `gemini` subagent + tools/gemini-opencode.sh.
+- Text models (2.5/3.x flash/pro) → usable NOW via `gemini` subagent (tools/gemini-opencode.sh bridge removed in U15).
 - Veo 3.1 (video gen), Gemini embeddings, robotics: DIFFERENT API surfaces (generateVideo/embedContent),
   NOT chat-completions — the opencode text bridge can't call them. Likely need the paid API key, not the
   free CLI-OAuth grant. Verdict: don't wire until a concrete need; embeddings would need a tiny direct-API script.

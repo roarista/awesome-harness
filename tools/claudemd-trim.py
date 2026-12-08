@@ -13,7 +13,7 @@ Ro reads the report and applies by hand. By default it writes only its report; w
 --refresh it ALSO runs `graphify update` in the target repo (which creates/updates
 graphify-out/ there), so --refresh is opt-in and off by default.
 
-Two stages, same shape as tools/harness-coach.py:
+Two stages:
   1. DETERMINISTIC (no model, and the highest-value check): every path/command a line
      names is resolved on disk (reusing tools/check-all/claudemd_drift.py) -> a line
      naming something that no longer exists is STALE-WRONG. Lines duplicated by another
