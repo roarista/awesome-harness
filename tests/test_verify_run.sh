@@ -82,6 +82,45 @@ ${fence}
 EOF
 check unverified-empty 2 UNVERIFIED "$TMP/$TAG-empty.md"
 
+pcheck() { # name expected_exit spec grep-pattern...  (precheck must write no receipt)
+  local name="$1" want_rc="$2" spec="$3" rc pat; shift 3
+  bash "$TOOL" --precheck "$spec" >"$TMP/$name.log" 2>&1
+  rc=$?
+  local bad=0
+  [[ "$rc" -eq "$want_rc" ]] || bad=1
+  [[ -f "$RECEIPTS/$(basename "$spec" .md).json" ]] && bad=1
+  for pat in "$@"; do grep -qE -- "$pat" "$TMP/$name.log" || bad=1; done
+  if [[ "$bad" -eq 0 ]]; then echo "ok   $name: exit=$rc"
+  else echo "FAIL $name: exit=$rc (want $want_rc)"; cat "$TMP/$name.log"; fails=$((fails + 1)); fi
+}
+
+# PRECHECK: one line RED -> exit 0, per-line RED/GREEN
+cat >"$TMP/$TAG-pre-red.md" <<EOF
+VERIFY:
+${fence}bash
+true
+test -f /nonexistent/vrtest
+${fence}
+EOF
+pcheck precheck-red 0 "$TMP/$TAG-pre-red.md" '^GREEN \[0\] true$' '^RED \[1\] test -f /nonexistent/vrtest$' 'SUMMARY: 1 RED, 1 GREEN'
+
+# PRECHECK: all GREEN -> exit 5 + message; unfailable lines warned
+cat >"$TMP/$TAG-pre-green.md" <<EOF
+VERIFY:
+${fence}bash
+echo done
+false || true
+grep -q x /nonexistent; echo checked
+${fence}
+EOF
+pcheck precheck-green 5 "$TMP/$TAG-pre-green.md" \
+  'PRECHECK: all VERIFY lines already pass; spec cannot detect missing work' \
+  '^WARN line 1: echo/printf-only' "^WARN line 2: trailing '\\|\\| true'" '^WARN line 3: trailing echo/printf'
+
+# PRECHECK: a real command must not be warned
+pcheck precheck-nowarn 0 "$TMP/$TAG-pre-red.md"
+grep -q '^WARN' "$TMP/precheck-nowarn.log" && { echo "FAIL precheck-nowarn: unexpected WARN"; fails=$((fails + 1)); }
+
 if [[ "$fails" -eq 0 ]]; then
   echo "ALL PASS"
   exit 0
