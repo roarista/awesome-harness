@@ -84,15 +84,17 @@ if [ ! -t 0 ] || [ "$#" -ne 2 ] || [ "$1" != --cloud ]; then
   exit 1
 fi
 echo "☁️ Codex Cloud"
-echo "⠋ Starting Codex Cloud task"
+echo "junk from the Codex TUI"
 exec sleep 60
 SH
 printf '#!/bin/sh\necho "Error: cloud launch failed"\n' > "$TMP/bin/fake-codex-error"
 printf '#!/bin/sh\nexec sleep 60\n' > "$TMP/bin/fake-codex-quiet"
 chmod +x "$TMP/bin/fake-codex-ok" "$TMP/bin/fake-codex-error" "$TMP/bin/fake-codex-quiet"
-set +e; out="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-ok" bash "$SCRIPT" "$SPEC" --codex </dev/null 2>&1)"; rc=$?; set -e
-[[ "$rc" -eq 0 && "$out" == *"Starting Codex Cloud task"* &&
+set +e; out="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-ok" bash "$SCRIPT" "$SPEC" --codex </dev/null)"; rc=$?; set -e
+[[ "$rc" -eq 0 &&
    "$out" == *"codex-cloud $SPEC"* ]] && ok "Codex launch markers confirmed at timeout" || bad "Codex launch: rc=$rc out=$out"
+[[ "$out" != *$'\n'* && "$out" != *"junk"* && "$out" =~ ^-\ .*\ codex-cloud\ .*UX-demo\.md$ ]] &&
+  ok "Codex success stdout is one dispatch line" || bad "Codex success stdout: $out"
 grep -qE "^- [^ ]+ codex-cloud $SPEC$" .artifacts/cloud-dispatch.log &&
   ok "Codex launch logs marker and spec" || bad "Codex log entry missing"
 log_before="$(cat .artifacts/cloud-dispatch.log)"
@@ -104,6 +106,17 @@ set +e; err="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-qui
 [[ "$rc" -eq 1 && "$err" == *"No Codex Cloud launch confirmation captured"* &&
    "$(cat .artifacts/cloud-dispatch.log)" == "$log_before" ]] &&
   ok "Silent Codex client times out without logging" || bad "Codex timeout: rc=$rc out=$err"
+
+printf '#!/bin/sh\ntouch "$DISPATCH_TEST_MARKER"\n' > "$TMP/bin/fake-codex-marker"
+chmod +x "$TMP/bin/fake-codex-marker"
+set +e
+err="$(DISPATCH_CODEX_WAIT=abc DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-marker" \
+  DISPATCH_TEST_MARKER="$TMP/codex-started" bash "$SCRIPT" "$SPEC" --codex 2>&1)"
+rc=$?
+set -e
+[[ "$rc" -eq 2 && "$err" == "DISPATCH_CODEX_WAIT must be a positive number" &&
+   ! -e "$TMP/codex-started" ]] &&
+  ok "Invalid Codex wait rejected before launch" || bad "invalid wait: rc=$rc out=$err"
 
 # 8. branch not under unit/ -> exit 2
 NU=.planning/units/UX-nounit.md
@@ -138,5 +151,10 @@ rsha="$(git ls-remote origin refs/heads/unit/UX-demo | awk '{print $1}')"
 [[ "$out" == *"STALLED unit/UX-stall 60"* ]] && ok "--status STALLED" || bad "status stalled: $out"
 [[ "$out" == *"WAITING unit/UX-wait 5"* ]] && ok "--status WAITING" || bad "status waiting: $out"
 [[ "$out" != *UX-old* && $(printf '%s\n' "$out" | wc -l) -eq 3 ]] && ok "--status skips >48h" || bad "status old: $out"
+
+echo "- $(iso 120) codex-cloud .planning/units/UX-stall.md" >> .artifacts/cloud-dispatch.log
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-stall"')" == "WAITING unit/UX-stall 2" ]] &&
+  ok "--status uses only the latest entry per branch" || bad "status duplicate: $out"
 
 [[ "$fail" -eq 0 ]] && echo "ALL PASS" || { echo "SOME FAILED"; exit 1; }
