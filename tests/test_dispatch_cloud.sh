@@ -110,6 +110,10 @@ rc=$?
 set -e
 [[ "$rc" -eq 0 && "$out" != *$'\n'* && "$out" =~ ^-\ .*\ codex-cloud\ .*UX-demo\.md$ ]] &&
   ok "Codex ignores OSC title errors at timeout" || bad "Codex OSC title: rc=$rc out=$out"
+printf '#!/bin/sh\nprintf "\\033]0;\\342\\240\\270 \\342\\230\\201\\357\\270\\217 Task | repo\\007"\nexec sleep 60\n' > "$TMP/bin/fake-codex-title"
+chmod +x "$TMP/bin/fake-codex-title"
+set +e; out="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-title" bash "$SCRIPT" "$SPEC" --codex 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 0 ]] && ok "Codex markers only in OSC title (real codex) confirm launch" || bad "Codex OSC-only markers: rc=$rc out=$out"
 
 set +e
 out="$(DISPATCH_CODEX_WAIT= DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-eof" bash "$SCRIPT" "$SPEC" --codex)"

@@ -144,9 +144,11 @@ except OSError: pass
 output=buf.decode("utf-8","replace")
 if codex:
   # Strip terminal styling before matching the cloud title, spinner or error.
-  plain=re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-?]*[ -/]*[@-~]","",output)
+  # Real codex shows ☁️/spinner only in OSC titles: match markers with OSC kept, errors without.
+  csi=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",output)
+  plain=re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)","",csi)
   error="Error:" in plain
-  missing=not eof and not re.search(r"☁️|[⠀-⣿]",plain)
+  missing=not eof and not re.search(r"☁️|[⠀-⣿]",csi)
   if error or missing:
     if plain: print("\n".join(plain.splitlines()[-40:]),file=sys.stderr)
     if not error:
