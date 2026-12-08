@@ -2,8 +2,8 @@
 Canonical policy: .northstar.md. History: STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md (verbatim).
 
 ## Active Resume Point
-2026-12-08: Restored the installed Codex router from `tools/route-model.sh`. The dispatcher and router tests and fast repo gate passed. Claude Cloud verified Linux and a clean checkout at `34828d3` via the dispatcher PTY. Codex Desktop lists `awesome-harness` as runnable. Both Mac CLIs, signed into the expected account, reject the old and current IDs during environment discovery. The earlier managed environment smoke hit a separate proxy 403 when it tried a nested `codex exec`.
-Next: Verify the saved Codex environment on a fresh checkout, then enable automated Codex dispatch once the CLI discovers it.
+2026-12-08: U21 merged (a007deb) and mirrored to ~/.claude/tools: Codex cloud dispatch prints one log line, DISPATCH_CODEX_WAIT validated before fork ("" = 25), --status one line per branch. Built by Codex cloud (round + fix round), Claude-audited PASS (.artifacts/agent-reports/u21-dispatch-polish-audit.md). Global CLAUDE.md now says `--codex` (no env); canary branch deleted. Session-rules audit: .artifacts/agent-reports/session-rules-audit-2026-12-08-audit.md (skill 92%, 0 forbidden agents, cloud gap 428 local vs 126 cloud; window predates the cloud nudge). Intrnv3 + Consulting CLAUDE.md stale local-builder lines replaced (local commits 497262d9b / 1dfc78f, not pushed).
+Next: re-census ~2026-12-15; Ro decides launch gates vs WARN.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
