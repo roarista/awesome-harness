@@ -67,33 +67,47 @@ and goes straight to a unit spec.
 
 ## Worked example: the cloud-dispatch nudge (U11)
 
+Sources: `.planning/units/U11-router-dispatch.md` (spec, cited `U11:n`),
+`tools/route-model.sh`, `tools/dispatch-cloud.sh`,
+`tests/test_route_dispatch.sh`.
+
 Scope:
-- Goal: builders run in the cloud, not locally (Ro said 2026-12-01).
-- Evidence: prose rule in `~/.claude/CLAUDE.md:11` was ignored; 11 local
-  builders, 0 `dispatch-cloud.sh` calls (U11-router-dispatch.md CONTEXT).
-- Constraint: no new hooks (Ro said 2026-12-01).
-- Files: `tools/route-model.sh` (router output agents follow),
-  `tools/dispatch-cloud.sh` (target command), tests/.
-- Consumers: orchestrator reading router output; local-only repos.
-- [inferred] router output is followed more than prose (mulch note).
+- Goal: every build routing answer tells the agent to dispatch to the
+  cloud (`U11:6`).
+- Evidence: prose rule `~/.claude/CLAUDE.md:11` was ignored; 11 local
+  builders, 0 `dispatch-cloud.sh` calls on 2026-12-01 (`U11:2`).
+- Constraint: no new hooks (Ro 2026-12-01, quoted at `U11:2`); only
+  `tools/route-model.sh` + one new test, net growth <=15 lines (`U11:4`).
+- Files: `tools/route-model.sh` changed; `tests/test_route_dispatch.sh`
+  new (`U11:4`); `tools/dispatch-cloud.sh` is only the named target,
+  not edited (`tools/route-model.sh:39`, `tools/dispatch-cloud.sh:1-5`).
+- Consumers: the agent reading router output; router output is followed
+  more than prose (mulch note, `U11:2`). Repos without a GitHub origin
+  [inferred] (they became case B2).
 
 Tree:
 - A. Know when a task is a build
-  - A1 atom: `is_judgment` regex already classifies audit/review words;
-    compute it before the fmr branch so both paths see it
-    (`tools/route-model.sh:33-34`).
+  - A1 atom: the `is_judgment` regex classifies audit/review words; it is
+    computed before the fmr branch so both paths see it
+    (`tools/route-model.sh:33-34`, fmr branch starts at `:43`).
 - B. Tell the agent where to build
-  - B1 atom: on a build LAUNCH, print one `DISPATCH:` line; input is
-    `is_judgment` + launch flag, output is the line
-    (`tools/route-model.sh:35-40`).
-  - B2: what if the repo has no GitHub origin? -> open question Q1.
+  - B1 atom: an EXIT trap prints one `DISPATCH:` line when `launched=1`
+    and `is_judgment=0`; `launched` is set on the fmr build path and the
+    legacy LAUNCH (`tools/route-model.sh:35-42`, `:57`, `:93`).
+  - B2 atom (after Q1): origin contains `github.com` -> `DISPATCH: cloud
+    -> ~/.claude/tools/dispatch-cloud.sh <spec>`, else `DISPATCH: local
+    (no GitHub origin)` (`tools/route-model.sh:38-40`).
 - C. Prove it
-  - C1 atom: temp-repo tests for cloud / local / audit cases
-    (`tests/test_route_dispatch.sh`).
+  - C1 atom: temp repos (one with a github.com origin, one without), four
+    cases: cloud, local, audit -> no line, do-not-launch -> no line
+    (`tests/test_route_dispatch.sh:10-12`, `:24-29`).
 
 OPEN-QUESTIONS:
-- Q1 (blocks B2, research): can `dispatch-cloud.sh` run without a
-  GitHub origin? Answer: no; print `DISPATCH: local (no GitHub origin)`
-  instead (`tools/route-model.sh:40`).
+- Q1 (blocks B2, research, closed): what if the caller repo has no GitHub
+  origin? `dispatch-cloud.sh` refuses without a pushed upstream branch
+  (`tools/dispatch-cloud.sh:39-46`); that it needs GitHub specifically is
+  [inferred]. Answer: fall back to a local line (`U11:4`), implemented
+  at `tools/route-model.sh:40`.
 
-UNITS: U11 = A1 + B1 + B2 + C1 (one file + its test, one VERIFY).
+UNITS: U11 = A1 + B1 + B2 + C1: one file + its test, one VERIFY
+(`U11:4`, `U11:8-12`).
