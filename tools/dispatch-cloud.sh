@@ -32,19 +32,19 @@ while [[ $# -gt 0 ]]; do
 done
 
 spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^)]*\)).*/\1/p'; }
-to_epoch() { date -u -d "$1" +%s 2>/dev/null || date -u -j -f %Y-%m-%dT%H:%M:%SZ "$1" +%s 2>/dev/null; }
+# age in seconds of an ISO-8601 UTC stamp (python3 stdlib: same on BSD/GNU date)
+age_s() { python3 -c 'import sys,time,calendar as c; print(int(time.time())-c.timegm(time.strptime(sys.argv[1],"%Y-%m-%dT%H:%M:%SZ")))' "$1" 2>/dev/null; }
 
 # --- status mode: which dispatched builders pushed / stalled / still running --
 if [[ "$STATUS" -eq 1 ]]; then
   LOG=.artifacts/cloud-dispatch.log
   [[ -f "$LOG" ]] || exit 0
   remote="$(git ls-remote origin 'refs/heads/*')" || { echo "git ls-remote origin failed" >&2; exit 1; }
-  now="$(date -u +%s)"
   while read -r _ ts _id spec _rest; do
-    t="$(to_epoch "$ts")" || continue
-    [[ -n "$t" && $((now - t)) -le 172800 && -f "$spec" ]] || continue
+    age="$(age_s "$ts")" || continue
+    [[ -n "$age" && "$age" -le 172800 && -f "$spec" ]] || continue
     br="$(spec_branch "$spec")"; [[ -n "$br" ]] || continue
-    min=$(((now - t) / 60))
+    min=$((age / 60))
     rsha="$(printf '%s\n' "$remote" | awk -v r="refs/heads/$br" '$2==r {print $1}')"
     if [[ -n "$rsha" ]]; then echo "PUSHED $br $rsha"
     elif [[ "$min" -gt 30 ]]; then echo "STALLED $br $min"

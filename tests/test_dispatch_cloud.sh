@@ -98,7 +98,7 @@ set +e; err="$(bash "$SCRIPT" "$SPEC" --dry-run --force 2>&1)"; rc=$?; set -e
 
 # 10. --status: PUSHED / STALLED / WAITING, entries older than 48h skipped
 for b in UX-stall UX-wait UX-old; do printf '# %s (branch: unit/%s)\n' "$b" "$b" > ".planning/units/$b.md"; done
-iso() { date -u -d "@$(( $(date +%s) - $1 ))" +%Y-%m-%dT%H:%M:%SZ; }
+iso() { python3 -c 'import sys,time; print(time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime(time.time()-int(sys.argv[1]))))' "$1"; }  # no GNU date -d (macOS)
 { echo "- $(iso 600) session_A $SPEC"; echo "- $(iso 3600) session_B .planning/units/UX-stall.md"
   echo "- $(iso 300) session_C .planning/units/UX-wait.md"; echo "- $(iso 200000) session_D .planning/units/UX-old.md"; } > .artifacts/cloud-dispatch.log
 set +e; out="$(bash "$SCRIPT" --status 2>&1)"; rc=$?; set -e
