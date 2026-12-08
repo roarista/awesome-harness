@@ -3,6 +3,7 @@ Canonical policy: .northstar.md. History: STATE-ARCHIVE.md, then STATE-ARCHIVE-2
 
 ## Active Resume Point
 2026-12-08: U21 merged (a007deb) and mirrored to ~/.claude/tools: Codex cloud dispatch prints one log line, DISPATCH_CODEX_WAIT validated before fork ("" = 25), --status one line per branch. Built by Codex cloud (round + fix round), Claude-audited PASS (.artifacts/agent-reports/u21-dispatch-polish-audit.md). Global CLAUDE.md now says `--codex` (no env); canary branch deleted. Session-rules audit: .artifacts/agent-reports/session-rules-audit-2026-12-08-audit.md (skill 92%, 0 forbidden agents, cloud gap 428 local vs 126 cloud; window predates the cloud nudge). Intrnv3 + Consulting CLAUDE.md stale local-builder lines replaced (local commits 497262d9b / 1dfc78f, not pushed).
+Later 12-08 (888b932): pstack adopted lightly (docs/perf-check.md, auditor MEDIUM for unvetted perf claims, attack-the-premise in quality-gates); Codex $awesomeharness resynced; skill read fresh on every invocation, /clear gets a new session so the reinject guard never blocks.
 Next: re-census ~2026-12-15; Ro decides launch gates vs WARN.
 
 ## Queued work from the prior resume point
