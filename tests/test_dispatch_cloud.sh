@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # test_dispatch_cloud.sh — exercises --dry-run, refusals and the no-TTY pty
-# launch (fake claude via DISPATCH_CLAUDE_BIN) in a temp git repo. No real launches.
+# launch (fake Claude and Codex binaries) in a temp git repo. No real launches.
 set -euo pipefail; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY  # hooks export these (commit -a: temp index); temp-repo git calls would write into the outer repo
 
 SCRIPT="$(cd "$(dirname "$0")/.." && pwd)/tools/dispatch-cloud.sh"
@@ -33,8 +33,10 @@ p="${out//\\/}"; [[ "$p" == *"git push -u origin unit/UX-demo"* && "$p" == *BLOC
 [[ ! -e .artifacts/cloud-dispatch.log ]] && ok "dry-run writes no log" || bad "dry-run wrote log"
 
 # 2. dry-run (codex path)
-out="$(bash "$SCRIPT" "$SPEC" --codex env_123 --dry-run)"
-[[ "$out" == codex\ cloud\ exec\ --env\ env_123* ]] && ok "dry-run codex command" || bad "dry-run codex command: $out"
+out="$(bash "$SCRIPT" "$SPEC" --codex --dry-run)"
+[[ "$out" == python3\ -c\ * && "$out" == *codex\ --cloud* ]] && ok "dry-run codex command" || bad "dry-run codex command: $out"
+set +e; err="$(bash "$SCRIPT" "$SPEC" --codex env_123 --dry-run 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 2 && "$err" == *"--codex takes no argument"* ]] && ok "old --codex ENV_ID form rejected" || bad "old codex form: rc=$rc out=$err"
 
 # 3. unpushed commit -> exit 3
 echo x > other.txt; git add other.txt; git commit -qm local
@@ -74,6 +76,35 @@ t0=$(date +%s); set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-stubborn" bash
 set +e; err="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-none" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 1 ]] && ok "no session id -> exit 1" || bad "no id: rc=$rc out=$err"
 
+# Codex launches in a PTY and logs a marker in place of a session id.
+cat > "$TMP/bin/fake-codex-ok" <<'SH'
+#!/bin/sh
+if [ ! -t 0 ] || [ "$#" -ne 2 ] || [ "$1" != --cloud ]; then
+  echo "Error: expected --cloud and a prompt in a PTY"
+  exit 1
+fi
+echo "☁️ Codex Cloud"
+echo "⠋ Starting Codex Cloud task"
+exec sleep 60
+SH
+printf '#!/bin/sh\necho "Error: cloud launch failed"\n' > "$TMP/bin/fake-codex-error"
+printf '#!/bin/sh\nexec sleep 60\n' > "$TMP/bin/fake-codex-quiet"
+chmod +x "$TMP/bin/fake-codex-ok" "$TMP/bin/fake-codex-error" "$TMP/bin/fake-codex-quiet"
+set +e; out="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-ok" bash "$SCRIPT" "$SPEC" --codex </dev/null 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 0 && "$out" == *"Starting Codex Cloud task"* &&
+   "$out" == *"codex-cloud $SPEC"* ]] && ok "Codex launch markers confirmed at timeout" || bad "Codex launch: rc=$rc out=$out"
+grep -qE "^- [^ ]+ codex-cloud $SPEC$" .artifacts/cloud-dispatch.log &&
+  ok "Codex launch logs marker and spec" || bad "Codex log entry missing"
+log_before="$(cat .artifacts/cloud-dispatch.log)"
+set +e; err="$(DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-error" bash "$SCRIPT" "$SPEC" --codex 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 1 && "$err" == *"Error: cloud launch failed"* &&
+   "$(cat .artifacts/cloud-dispatch.log)" == "$log_before" ]] &&
+  ok "Codex Error output fails without logging" || bad "Codex error: rc=$rc out=$err"
+set +e; err="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-quiet" bash "$SCRIPT" "$SPEC" --codex 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 1 && "$err" == *"No Codex Cloud launch confirmation captured"* &&
+   "$(cat .artifacts/cloud-dispatch.log)" == "$log_before" ]] &&
+  ok "Silent Codex client times out without logging" || bad "Codex timeout: rc=$rc out=$err"
+
 # 8. branch not under unit/ -> exit 2
 NU=.planning/units/UX-nounit.md
 printf '# nu (branch: feature/x)\n' > "$NU"; git add "$NU"; git commit -qm nu; git push -q 2>/dev/null
@@ -99,7 +130,7 @@ set +e; err="$(bash "$SCRIPT" "$SPEC" --dry-run --force 2>&1)"; rc=$?; set -e
 # 10. --status: PUSHED / STALLED / WAITING, entries older than 48h skipped
 for b in UX-stall UX-wait UX-old; do printf '# %s (branch: unit/%s)\n' "$b" "$b" > ".planning/units/$b.md"; done
 iso() { python3 -c 'import sys,time; print(time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime(time.time()-int(sys.argv[1]))))' "$1"; }  # no GNU date -d (macOS)
-{ echo "- $(iso 600) session_A $SPEC"; echo "- $(iso 3600) session_B .planning/units/UX-stall.md"
+{ echo "- $(iso 600) codex-cloud $SPEC"; echo "- $(iso 3600) session_B .planning/units/UX-stall.md"
   echo "- $(iso 300) session_C .planning/units/UX-wait.md"; echo "- $(iso 200000) session_D .planning/units/UX-old.md"; } > .artifacts/cloud-dispatch.log
 set +e; out="$(bash "$SCRIPT" --status 2>&1)"; rc=$?; set -e
 rsha="$(git ls-remote origin refs/heads/unit/UX-demo | awk '{print $1}')"
