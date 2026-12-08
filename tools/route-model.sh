@@ -36,7 +36,7 @@ launched=0  # build LAUNCH (not judgment) -> append DISPATCH line on exit
 dispatch() {
   [[ "$launched" -eq 1 && "$is_judgment" -eq 0 ]] || return 0
   if [[ "$(git -C "$FMR_CWD" remote get-url origin 2>/dev/null || true)" == *github.com* ]]; then
-    echo "DISPATCH: cloud -> ~/.claude/tools/dispatch-cloud.sh <spec>   (local builder only with LOCAL-BUILD: <reason>)"
+    echo "DISPATCH: cloud -> ~/.claude/tools/dispatch-cloud.sh <spec> [--codex]   (local builder only with LOCAL-BUILD: <reason>)"
   else echo "DISPATCH: local (no GitHub origin)"; fi
 }
 trap dispatch EXIT

@@ -102,7 +102,10 @@ def selftest():
         check('deny unchanged for builder w/o LOCAL-BUILD', run('codex', 'CONTEXT: x').startswith('Missing spec')
               and last.get('permissionDecision') == 'deny' and 'additionalContext' not in last)
         check('inline labels insufficient', bool(run(prompt=' '.join(key+':' for key in labels))))
-        check('reasoned research exemption', run(prompt='SPEC: n/a — research questions') == '')
+        for agent in ('codex', 'claude'):
+            check(agent + ' research exemption skips cloud nudge',
+                  run(agent, 'Context for research\nSPEC: n/a — research questions',
+                      HARNESS_ALLOW_CLAUDE='1') == '' and not last)
         for text in ('SPEC: n/a', 'SPEC: n/a   ', 'SPEC: n/a **', 'SPEC: n/a --'):
             check('empty exemption rejected ' + repr(text), bool(run(prompt=text)))
         for key in ('builder-id', 'audit-id'):
