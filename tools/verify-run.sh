@@ -89,11 +89,13 @@ if [[ "$PRECHECK" -eq 1 ]]; then
       echo "RED [$rc] $cmd"
       red=$((red + 1))
     fi
-    if [[ "$cmd" =~ ^[[:space:]]*(echo|printf)([[:space:]]|$) && ! "$cmd" =~ [\|\;\&] ]]; then
+    # strip quoted strings and trailing comments so quoted punctuation can't hide a mask
+    c="$(printf '%s' "$cmd" | sed -E 's/"([^"\\]|\\.)*"/Q/g; s/'"'"'[^'"'"']*'"'"'/Q/g; s/(^|[[:space:]])#.*$//')"
+    if [[ "$c" =~ ^[[:space:]]*(echo|printf)([[:space:]]|$) && ! "$c" =~ [\|\;\&] ]]; then
       echo "WARN line $((k + 1)): echo/printf-only line cannot fail: $cmd"
-    elif [[ "$cmd" =~ \;[[:space:]]*(echo|printf)([[:space:]][^\;\|\&]*)?$ ]]; then
+    elif [[ "$c" =~ \;[[:space:]]*(echo|printf)([[:space:]][^\;\|\&]*)?$ ]]; then
       echo "WARN line $((k + 1)): trailing echo/printf masks exit status: $cmd"
-    elif [[ "$cmd" =~ \|\|[[:space:]]*(true|:)[[:space:]]*$ ]]; then
+    elif [[ "$c" =~ \|\|[[:space:]]*(true|:)[[:space:]]*$ ]]; then
       echo "WARN line $((k + 1)): trailing '|| true' masks exit status: $cmd"
     fi
   done

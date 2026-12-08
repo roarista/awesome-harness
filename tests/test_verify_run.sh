@@ -117,6 +117,18 @@ pcheck precheck-green 5 "$TMP/$TAG-pre-green.md" \
   'PRECHECK: all VERIFY lines already pass; spec cannot detect missing work' \
   '^WARN line 1: echo/printf-only' "^WARN line 2: trailing '\\|\\| true'" '^WARN line 3: trailing echo/printf'
 
+# PRECHECK: quoted punctuation and trailing comments must not hide unfailable lines
+cat >"$TMP/$TAG-pre-quoted.md" <<EOF
+VERIFY:
+${fence}bash
+echo "a;b"
+false; echo "a;b"
+false || true # c
+${fence}
+EOF
+pcheck precheck-quoted 5 "$TMP/$TAG-pre-quoted.md" \
+  '^WARN line 1: echo/printf-only' '^WARN line 2: trailing echo/printf' "^WARN line 3: trailing '\\|\\| true'"
+
 # PRECHECK: a real command must not be warned
 pcheck precheck-nowarn 0 "$TMP/$TAG-pre-red.md"
 grep -q '^WARN' "$TMP/precheck-nowarn.log" && { echo "FAIL precheck-nowarn: unexpected WARN"; fails=$((fails + 1)); }
