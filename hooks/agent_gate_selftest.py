@@ -14,7 +14,7 @@ def selftest():
     gate = Path(__file__).with_name('agent-gate.py')
     labels = ('CONTEXT', 'REUSE', 'CHANGE', 'GOAL', 'VERIFY')
     spec = '\n'.join(label + ': fixture' for label in labels)
-    failures, count = [], 0
+    failures, count, last = [], 0, {}
     def check(name, condition):
         nonlocal count
         count += 1
@@ -41,9 +41,15 @@ def selftest():
             result = subprocess.run([sys.executable, str(gate)], input=raw if raw is not None else json.dumps(data),
                                     capture_output=True, text=True, env=dict(env, **overrides), timeout=10)
             check('process exits silently on stderr', result.returncode == 0 and result.stderr == '')
+            last.clear()
             if not result.stdout:
                 return ''
             output = json.loads(result.stdout)['hookSpecificOutput']
+            last.update(output)
+            if 'permissionDecision' not in output:
+                check('nudge is context only', output['hookEventName'] == 'PreToolUse' and set(output) ==
+                      {'hookEventName', 'additionalContext'})
+                return ''
             check('PreToolUse deny protocol', output['hookEventName'] == 'PreToolUse' and
                   output['permissionDecision'] == 'deny')
             return output['permissionDecisionReason']
@@ -82,6 +88,19 @@ def selftest():
                 check(agent + ' unreadable spec file denied', 'SPEC-FILE unreadable' in gate_ns['reason'](
                     {'hook_event_name': 'PreToolUse', 'tool_name': 'Agent', 'tool_input':
                      {'subagent_type': agent, 'prompt': pin + good}}))
+        for agent in ('codex', 'claude'):
+            check(agent + ' w/o LOCAL-BUILD warned, not denied', run(agent, HARNESS_ALLOW_CLAUDE='1') == ''
+                  and 'dispatch-cloud.sh' in last.get('additionalContext', '') and 'permissionDecision' not in last)
+            for tag in ('LOCAL-BUILD: offline', '**LOCAL-BUILD:** offline'):
+                check(agent + ' with ' + tag + ' no warning',
+                      run(agent, spec + '\n' + tag, HARNESS_ALLOW_CLAUDE='1') == '' and not last)
+            check(agent + ' empty LOCAL-BUILD still warned',
+                  run(agent, spec + '\nLOCAL-BUILD:', HARNESS_ALLOW_CLAUDE='1') == '' and 'additionalContext' in last)
+        for agent in ('codex-audit', 'opus'):
+            run(agent, HARNESS_ALLOW_CLAUDE='1')
+            check(agent + ' auditor no warning', 'additionalContext' not in last)
+        check('deny unchanged for builder w/o LOCAL-BUILD', run('codex', 'CONTEXT: x').startswith('Missing spec')
+              and last.get('permissionDecision') == 'deny' and 'additionalContext' not in last)
         check('inline labels insufficient', bool(run(prompt=' '.join(key+':' for key in labels))))
         check('reasoned research exemption', run(prompt='SPEC: n/a — research questions') == '')
         for text in ('SPEC: n/a', 'SPEC: n/a   ', 'SPEC: n/a **', 'SPEC: n/a --'):
