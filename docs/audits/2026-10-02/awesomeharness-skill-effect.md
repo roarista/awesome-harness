@@ -207,7 +207,7 @@ function would survive as a much shorter command.
 ## D. Codex
 
 Source: a sub-agent pass over 4,167 Codex rollouts since 2026-09-02, plus the Codex log DB
-(09-23 onward). Full evidence: `.artifacts/agent-reports/awesomeharness-codex-usage.md`.
+(09-23 onward). Full evidence (`.artifacts/agent-reports/awesomeharness-codex-usage.md`) was removed in U16 (see git history 4f134c3).
 
 - **Loaded: yes.** awesomeharness is in the injected skills list in **4,160/4,167 rollouts (99.8%)**.
   The model reads SKILL.md itself in **1,550 rollouts (37%)**, mostly automated builder runs, because

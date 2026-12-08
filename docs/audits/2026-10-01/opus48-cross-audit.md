@@ -2,7 +2,7 @@
 
 **Question:** opus48-audit passed 112 of 112 units in 30 days. Is that rubber-stamping?
 
-**Method:** 10 opus48 PASS units from virality-pipeline (09-22 to 10-01), stratified toward risky code (money, secrets, persistence, retries). Packs are in `.artifacts/cross-audit/` and opus48's answers are in `KEY.md`. Two blind `opus` auditors re-judged them under the new **shared verdict rubric**, now in all three auditor agent definitions. They ran offline in /tmp worktrees with no commit messages and no prior reports.
+**Method:** 10 opus48 PASS units from virality-pipeline (09-22 to 10-01), stratified toward risky code (money, secrets, persistence, retries). Packs and opus48's answers (`.artifacts/cross-audit/`, `KEY.md`) were removed in U16 (see git history 4f134c3). Two blind `opus` auditors re-judged them under the new **shared verdict rubric**, now in all three auditor agent definitions. They ran offline in /tmp worktrees with no commit messages and no prior reports.
 
 | unit | area | opus48 | opus (shared rubric) | top finding |
 |---|---|---|---|---|
