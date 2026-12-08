@@ -8,6 +8,7 @@ CHANGE (only these two files):
    c. `--status`: one line per branch, using only the newest log entry for that branch (log order = time order). Output format unchanged. Bash-3.2 safe (awk is fine).
    Keep <=200 lines; update header comment if behaviour text changes.
 2. tests/test_dispatch_cloud.sh: add cases that FAIL on today's code: codex success stdout is a single line matching `^- .* codex-cloud .*UX-demo.md$` (fake client prints the ☁️ marker plus junk text that must not appear); DISPATCH_CODEX_WAIT=abc -> rc 2 with the message and no python traceback, and the fake codex bin was never executed (fake bin touches a marker file); a spec logged twice -> `--status` prints exactly one line for its branch.
+FIX ROUND 1 (Claude audit PASS WITH FIXES, 2 LOW; continue on the existing branch): (1) tests: add a fake codex that prints an OSC title containing "Error:" (e.g. `\033]0;Error: x\007`) plus the ☁️ marker and stays open past the wait -> assert rc 0 and single log line; must fail if the OSC alternative is dropped from the strip regex. (2) tools/dispatch-cloud.sh: empty DISPATCH_CODEX_WAIT ("") means default 25 (as before U21), in both the bash check and the PY parse; add a test for it.
 OUT-OF-SCOPE: Claude launch path, PROMPT text, refusal logic, hooks/, ~/.claude live copies, any other file.
 GOAL: Codex dispatch output is one status line; bad wait value is rejected before any process starts; --status has one line per branch. All 26 existing tests still pass.
 VERIFY:
