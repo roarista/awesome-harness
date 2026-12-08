@@ -7,14 +7,14 @@
 #
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
 # origin already has the branch with a commit newer than the spec, unless --force.
-# --status: one line per dispatch-log entry from the last 48h:
+# --status: one line per branch, using its latest dispatch from the last 48h:
 #   PUSHED <branch> <sha> | STALLED <branch> <min> (>30 min) | WAITING <branch> <min>
 #
 # Requires the spec committed and the branch pushed (cloud clones the PUSHED
 # branch), else exit 3. The Python PTY launcher runs Claude or Codex with
 # --cloud "<task>" and works from background jobs. Override binaries with
 # DISPATCH_CLAUDE_BIN or DISPATCH_CODEX_BIN. Codex detaches after
-# DISPATCH_CODEX_WAIT seconds (default 25).
+# DISPATCH_CODEX_WAIT seconds (positive number, default 25) and logs one line.
 set -euo pipefail
 
 SPEC=""
@@ -38,6 +38,14 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ "$CODEX" -eq 1 ]]; then
+  wait_value="${DISPATCH_CODEX_WAIT-25}"
+  if ! [[ "$wait_value" =~ ^[0-9]+([.][0-9]+)?$ && "$wait_value" =~ [1-9] ]]; then
+    echo "DISPATCH_CODEX_WAIT must be a positive number" >&2
+    exit 2
+  fi
+fi
+
 spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^)]*\)).*/\1/p'; }
 # age in seconds of an ISO-8601 UTC stamp (python3 stdlib: same on BSD/GNU date)
 age_s() { python3 -c 'import sys,time,calendar as c; print(int(time.time())-c.timegm(time.strptime(sys.argv[1],"%Y-%m-%dT%H:%M:%SZ")))' "$1" 2>/dev/null; }
@@ -56,7 +64,8 @@ if [[ "$STATUS" -eq 1 ]]; then
     if [[ -n "$rsha" ]]; then echo "PUSHED $br $rsha"
     elif [[ "$min" -gt 30 ]]; then echo "STALLED $br $min"
     else echo "WAITING $br $min"; fi
-  done < "$LOG"
+  done < "$LOG" | awk '{ line[NR]=$0; branch[NR]=$2; latest[$2]=NR }
+    END { for (i=1; i<=NR; i++) if (latest[branch[i]]==i) print line[i] }'
   exit 0
 fi
 
@@ -111,6 +120,7 @@ PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work o
 
 PY='import os,pty,re,select,signal,sys,time
 codex=sys.argv[1]=="1"
+wait=float(os.environ.get("DISPATCH_CODEX_WAIT","25")) if codex else 45
 pid,fd=pty.fork()
 if pid==0:
   try: os.execvp(sys.argv[2],sys.argv[2:])
@@ -118,7 +128,7 @@ if pid==0:
     print(f"Error: {exc}",file=sys.stderr,flush=True)
     os._exit(1)
 buf=b""; eof=False
-end=time.monotonic()+(float(os.environ.get("DISPATCH_CODEX_WAIT") or "25") if codex else 45)
+end=time.monotonic()+wait
 while codex or not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf):
   remaining=end-time.monotonic()
   if remaining<=0: break
@@ -132,14 +142,18 @@ while codex or not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf):
 try: os.kill(pid,signal.SIGKILL); os.waitpid(pid,0)  # KILL: cannot be ignored
 except OSError: pass
 output=buf.decode("utf-8","replace")
-sys.stdout.write(output)
 if codex:
   # Strip terminal styling before matching the cloud title, spinner or error.
-  plain=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",output)
-  if "Error:" in plain: sys.exit(1)
-  if not eof and not re.search(r"☁️|[⠀-⣿]",plain):
-    print("No Codex Cloud launch confirmation captured",file=sys.stderr)
-    sys.exit(1)'
+  plain=re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-?]*[ -/]*[@-~]","",output)
+  error="Error:" in plain
+  missing=not eof and not re.search(r"☁️|[⠀-⣿]",plain)
+  if error or missing:
+    if plain: print("\n".join(plain.splitlines()[-40:]),file=sys.stderr)
+    if not error:
+      print("No Codex Cloud launch confirmation captured",file=sys.stderr)
+    sys.exit(1)
+else:
+  sys.stdout.write(output)'
 BIN="${DISPATCH_CLAUDE_BIN:-claude}"
 if [[ "$CODEX" -eq 1 ]]; then BIN="${DISPATCH_CODEX_BIN:-codex}"; fi
 CMD=(python3 -c "$PY" "$CODEX" "$BIN" --cloud "$PROMPT")
@@ -153,8 +167,7 @@ ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 mkdir -p .artifacts
 
 if [[ "$CODEX" -eq 1 ]]; then
-  out="$("${CMD[@]}" 2>&1)" || { echo "$out" >&2; exit 1; }
-  echo "$out"
+  "${CMD[@]}" || exit 1
   id=codex-cloud
 else
   # pty launcher reads up to 45s until a session id (or EOF), kills child, prints output.
