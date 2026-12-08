@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SubagentStart hook: inject core harness rules into harness subagents only.
-Subagents don't inherit CLAUDE.md. Builders/auditors get a <=900-byte block; other
+Subagents don't inherit CLAUDE.md. Builders/auditors get a <=1000-byte block; other
 agent_types, SDK/print parents and the main session get nothing. Fail-open. `--selftest`.
 """
 import json
@@ -17,8 +17,9 @@ R = {
     6: "Full report to .artifacts/agent-reports/ (auditors: <task>-audit.md; read-only sandbox: in your reply); follow your agent's return contract.",
     7: "Auditors: shared rubric, VERDICT PASS | PASS WITH FIXES | REJECT; REJECT on any HIGH or CRITICAL; reproduce, don't trust claims.",
     8: "Navigate first: graphify query|explain, `python3 ~/.claude/tools/l1.py`, skeleton.py, semgrep, rg; then whole files.",
+    9: "Never ask Ro or wait for a human. Open question: take the most reversible option, note ASSUMPTION:, continue. Truly blocked: stop and return QUESTION: <q> DEFAULT: <d> to the orchestrator.",
 }
-BUILD, AUDIT = (1, 2, 3, 4, 5, 6, 8), (2, 3, 4, 6, 7, 8)
+BUILD, AUDIT = (1, 2, 3, 4, 5, 6, 8, 9), (2, 3, 4, 6, 7, 8, 9)
 PICK = {"codex": BUILD, "claude": BUILD, "codex-audit": AUDIT, "opus": AUDIT, "opus48-audit": AUDIT}
 
 
@@ -52,7 +53,8 @@ def selftest():
         rc, out = run(json.dumps({"hook_event_name": "SubagentStart", "agent_type": t, "agent_id": "x"}))
         ctx = json.loads(out)["hookSpecificOutput"]["additionalContext"]
         check(t + " right lines", rc == 0 and want in ctx and skip not in ctx)
-        check(t + " block <=900 bytes, <=12 lines (%d B)" % len(ctx.encode()), len(ctx.encode()) <= 900 and ctx.count("\n") < 12)
+        check(t + " includes QUESTION:", "QUESTION:" in ctx)
+        check(t + " block <=1000 bytes, <=12 lines (%d B)" % len(ctx.encode()), len(ctx.encode()) <= 1000 and ctx.count("\n") < 12)
     check("Explore gets nothing", run('{"hook_event_name":"SubagentStart","agent_type":"Explore"}') == (0, ""))
     check("Stop payload, agent_type=codex: 0 bytes", run('{"hook_event_name":"Stop","agent_type":"codex"}') == (0, ""))
     check("sdk-cli parent, repo cwd: nothing", run('{"hook_event_name":"SubagentStart","agent_type":"claude"}', "sdk-cli") == (0, ""))

@@ -8,6 +8,7 @@
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
 # origin already has the branch with a commit newer than the spec, unless --force.
 # --status: one line per branch, using its latest dispatch from the last 48h:
+#   QUESTION <branch> <sha> <question> | BLOCKED <branch> <sha> <reason>
 #   PUSHED <branch> <sha> | STALLED <branch> <min> (>30 min) | WAITING <branch> <min>
 #
 # Requires the spec committed and the branch pushed (cloud clones the PUSHED
@@ -50,7 +51,7 @@ spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^)]*\)).*/\1/p'; }
 # age in seconds of an ISO-8601 UTC stamp (python3 stdlib: same on BSD/GNU date)
 age_s() { python3 -c 'import sys,time,calendar as c; print(int(time.time())-c.timegm(time.strptime(sys.argv[1],"%Y-%m-%dT%H:%M:%SZ")))' "$1" 2>/dev/null; }
 
-# --- status mode: which dispatched builders pushed / stalled / still running --
+# --- status mode: dispatched builder outcomes and pending work -------------
 if [[ "$STATUS" -eq 1 ]]; then
   LOG=.artifacts/cloud-dispatch.log
   [[ -f "$LOG" ]] || exit 0
@@ -61,7 +62,19 @@ if [[ "$STATUS" -eq 1 ]]; then
     br="$(spec_branch "$spec")"; [[ -n "$br" ]] || continue
     min=$((age / 60))
     rsha="$(printf '%s\n' "$remote" | awk -v r="refs/heads/$br" '$2==r {print $1}')"
-    if [[ -n "$rsha" ]]; then echo "PUSHED $br $rsha"
+    if [[ -n "$rsha" ]]; then
+      state="PUSHED $br $rsha"
+      if git cat-file -e "$rsha" 2>/dev/null || git fetch -q origin "refs/heads/$br" 2>/dev/null; then
+        message="$(git log -1 --format=%B "$rsha" 2>/dev/null || true)"
+        state="$(printf '%s\n' "$message" | awk -v br="$br" -v sha="$rsha" '
+          /^QUESTION:/ { sub(/^QUESTION:[[:blank:]]*/, ""); print "QUESTION", br, sha, $0; found=1; exit }
+          /^BLOCKED:/ && !blocked { sub(/^BLOCKED:[[:blank:]]*/, ""); reason=$0; blocked=1 }
+          END {
+            if (!found && blocked) print "BLOCKED", br, sha, reason
+            if (!found && !blocked) print "PUSHED", br, sha
+          }')"
+      fi
+      printf '%s\n' "$state"
     elif [[ "$min" -gt 30 ]]; then echo "STALLED $br $min"
     else echo "WAITING $br $min"; fi
   done < "$LOG" | awk '{ line[NR]=$0; branch[NR]=$2; latest[$2]=NR }
@@ -116,7 +129,7 @@ if [[ -n "$rsha" && "$FORCE" -eq 0 ]]; then
     exit 4
   fi
 fi
-PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work on branch $BRANCH, create it if missing, push it. Rules: the repo's CLAUDE.md or .claude/CLAUDE.md if present. You are done only after \`git push -u origin $BRANCH\` succeeds; then print the pushed SHA and the VERIFY output. If blocked, commit what you have, push, and put BLOCKED: <reason> in the last commit message."
+PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work on branch $BRANCH, create it if missing, push it. Rules: the repo's CLAUDE.md or .claude/CLAUDE.md if present. You are done only after \`git push -u origin $BRANCH\` succeeds; then print the pushed SHA and the VERIFY output. If blocked, commit what you have, push, and put BLOCKED: <reason> in the last commit message. Never ask a human or wait for one: no questions, no approval requests, never end a turn waiting for input. For an open question pick the most reversible option, write ASSUMPTION: <choice> in the commit message, and keep going. Only if you cannot continue at all (needs a secret, paid spend, production access, or the spec contradicts itself): commit, push, and make the last commit message start with QUESTION: <one question> DEFAULT: <what you would do>. The orchestrator answers in the spec and re-dispatches."
 
 PY='import os,pty,re,select,signal,sys,time
 codex=sys.argv[1]=="1"
