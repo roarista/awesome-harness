@@ -10,9 +10,10 @@ import sys
 import time
 
 CLAUDE = {'claude', 'opus', 'opus48-audit', 'fork', 'general-purpose', 'Explore', 'Plan', ''}
+RESEARCH_SPEC = re.compile(r'(?m)^\s*(?:#+\s*|\*\*)?SPEC:\s*n/a\b([^\n]*)')
 LABELS = ('CONTEXT', 'REUSE', 'CHANGE', 'GOAL', 'VERIFY')
 CLOUD_NUDGE = ('Builders run in the cloud: commit+push the unit spec, then ~/.claude/tools/dispatch-cloud.sh <spec> '
-               '(Codex: --codex <env>, currently blocked: CLI sees no envs). '
+               '(Codex: --codex). '
                'To build locally put `LOCAL-BUILD: <reason>` in the prompt.')
 
 
@@ -86,7 +87,7 @@ def reason(payload):
             if not sha or digest != sha[1].lower():
                 return 'spec changed since dispatch; re-approve (SPEC-SHA mismatch for ' + str(path) + ').'
             return ''
-        exemption = re.search(r'(?m)^\s*(?:#+\s*|\*\*)?SPEC:\s*n/a\b([^\n]*)', prompt)
+        exemption = RESEARCH_SPEC.search(prompt)
         if exemption and re.search(r'\w', exemption[1].replace('**', '')):
             return ''
         missing = [label for label in LABELS if not re.search(
@@ -103,7 +104,10 @@ def nudge(payload):
     data = payload['tool_input']
     if data.get('subagent_type') not in ('codex', 'claude'):
         return ''
-    if re.search(r'(?m)^\s*(?:#+\s*|\*\*)?LOCAL-BUILD(?:\*\*)?\s*:[ \t*]*\w', data.get('prompt', '')):
+    prompt = data.get('prompt', '')
+    if RESEARCH_SPEC.search(prompt):
+        return ''
+    if re.search(r'(?m)^\s*(?:#+\s*|\*\*)?LOCAL-BUILD(?:\*\*)?\s*:[ \t*]*\w', prompt):
         return ''
     return CLOUD_NUDGE
 

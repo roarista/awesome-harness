@@ -2,7 +2,7 @@
 # dispatch-cloud.sh — send a unit spec to a cloud builder (Claude or Codex).
 #
 # Usage:
-#   tools/dispatch-cloud.sh <spec.md> [--codex ENV_ID] [--dry-run] [--force]
+#   tools/dispatch-cloud.sh <spec.md> [--codex] [--dry-run] [--force]
 #   tools/dispatch-cloud.sh --status
 #
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
@@ -11,18 +11,24 @@
 #   PUSHED <branch> <sha> | STALLED <branch> <min> (>30 min) | WAITING <branch> <min>
 #
 # Requires the spec committed and the branch pushed (cloud clones the PUSHED
-# branch), else exit 3. Claude: python3 pty.fork launcher runs ${DISPATCH_CLAUDE_BIN:-claude}
-# --cloud "<task>" (needs a TTY; works from background jobs). Codex: codex cloud exec.
+# branch), else exit 3. The Python PTY launcher runs Claude or Codex with
+# --cloud "<task>" and works from background jobs. Override binaries with
+# DISPATCH_CLAUDE_BIN or DISPATCH_CODEX_BIN. Codex detaches after at most 25s.
 set -euo pipefail
 
 SPEC=""
-CODEX_ENV=""
+CODEX=0
 DRY=0
 FORCE=0
 STATUS=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --codex) CODEX_ENV="${2:-}"; [[ -n "$CODEX_ENV" ]] || { echo "--codex needs ENV_ID" >&2; exit 2; }; shift 2 ;;
+    --codex)
+      if [[ -n "${2:-}" && "$2" != -* ]]; then
+        echo "--codex takes no argument; put the spec path before --codex" >&2
+        exit 2
+      fi
+      CODEX=1; shift ;;
     --dry-run) DRY=1; shift ;;
     --force) FORCE=1; shift ;;
     --status) STATUS=1; shift ;;
@@ -54,7 +60,7 @@ if [[ "$STATUS" -eq 1 ]]; then
 fi
 
 if [[ -z "$SPEC" || ! -f "$SPEC" ]]; then
-  echo "usage: dispatch-cloud.sh <spec.md> [--codex ENV_ID] [--dry-run] [--force] | --status" >&2
+  echo "usage: dispatch-cloud.sh <spec.md> [--codex] [--dry-run] [--force] | --status" >&2
   exit 2
 fi
 
@@ -102,24 +108,40 @@ if [[ -n "$rsha" && "$FORCE" -eq 0 ]]; then
 fi
 PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work on branch $BRANCH, create it if missing, push it. Rules: the repo's CLAUDE.md or .claude/CLAUDE.md if present. You are done only after \`git push -u origin $BRANCH\` succeeds; then print the pushed SHA and the VERIFY output. If blocked, commit what you have, push, and put BLOCKED: <reason> in the last commit message."
 
-if [[ -n "$CODEX_ENV" ]]; then
-  CMD=(codex cloud exec --env "$CODEX_ENV" "$PROMPT")
-else
-  PY='import os,pty,re,select,signal,sys,time
+PY='import os,pty,re,select,signal,sys,time
+codex=sys.argv[1]=="1"
 pid,fd=pty.fork()
-if pid==0: os.execvp(sys.argv[1],sys.argv[1:])
-buf=b"";end=time.time()+45
-while time.time()<end and not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf):
-  if not select.select([fd],[],[],1)[0]: continue
+if pid==0:
+  try: os.execvp(sys.argv[2],sys.argv[2:])
+  except OSError as exc:
+    print(f"Error: {exc}",file=sys.stderr,flush=True)
+    os._exit(1)
+buf=b""; eof=False
+end=time.monotonic()+(25 if codex else 45)
+while codex or not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf):
+  remaining=end-time.monotonic()
+  if remaining<=0: break
+  if not select.select([fd],[],[],min(1,remaining))[0]: continue
   try: d=os.read(fd,4096)
-  except OSError: break
-  if not d: break
+  except OSError: d=b""
+  if not d:
+    eof=True
+    break
   buf+=d
 try: os.kill(pid,signal.SIGKILL); os.waitpid(pid,0)  # KILL: cannot be ignored
 except OSError: pass
-sys.stdout.write(buf.decode("utf-8","replace"))'
-  CMD=(python3 -c "$PY" "${DISPATCH_CLAUDE_BIN:-claude}" --cloud "$PROMPT")
-fi
+output=buf.decode("utf-8","replace")
+sys.stdout.write(output)
+if codex:
+  # Strip terminal styling before matching the cloud title, spinner or error.
+  plain=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",output)
+  if "Error:" in plain: sys.exit(1)
+  if not eof and not re.search(r"Codex Cloud|spinner|[⠁-⣿]",plain,re.IGNORECASE):
+    print("No Codex Cloud launch confirmation captured",file=sys.stderr)
+    sys.exit(1)'
+BIN="${DISPATCH_CLAUDE_BIN:-claude}"
+if [[ "$CODEX" -eq 1 ]]; then BIN="${DISPATCH_CODEX_BIN:-codex}"; fi
+CMD=(python3 -c "$PY" "$CODEX" "$BIN" --cloud "$PROMPT")
 
 if [[ "$DRY" -eq 1 ]]; then
   printf '%q ' "${CMD[@]}"; echo
@@ -129,11 +151,10 @@ fi
 ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 mkdir -p .artifacts
 
-if [[ -n "$CODEX_ENV" ]]; then
+if [[ "$CODEX" -eq 1 ]]; then
   out="$("${CMD[@]}" 2>&1)" || { echo "$out" >&2; exit 1; }
   echo "$out"
-  id="$(printf '%s\n' "$out" | grep -oE 'task_[A-Za-z0-9_-]+' | head -n 1 || true)"
-  [[ -n "$id" ]] || { echo "no task id in codex output" >&2; exit 1; }
+  id=codex-cloud
 else
   # pty launcher reads up to 45s until a session id (or EOF), kills child, prints output.
   out="$("${CMD[@]}" 2>&1 || true)"
