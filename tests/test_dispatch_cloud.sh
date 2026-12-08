@@ -83,13 +83,16 @@ if [ ! -t 0 ] || [ "$#" -ne 2 ] || [ "$1" != --cloud ]; then
   echo "Error: expected --cloud and a prompt in a PTY"
   exit 1
 fi
+echo "☁️ Codex Cloud"
 echo "⠋ Starting Codex Cloud task"
+exec sleep 60
 SH
 printf '#!/bin/sh\necho "Error: cloud launch failed"\n' > "$TMP/bin/fake-codex-error"
-chmod +x "$TMP/bin/fake-codex-ok" "$TMP/bin/fake-codex-error"
-set +e; out="$(DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-ok" bash "$SCRIPT" "$SPEC" --codex </dev/null 2>&1)"; rc=$?; set -e
+printf '#!/bin/sh\nexec sleep 60\n' > "$TMP/bin/fake-codex-quiet"
+chmod +x "$TMP/bin/fake-codex-ok" "$TMP/bin/fake-codex-error" "$TMP/bin/fake-codex-quiet"
+set +e; out="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-ok" bash "$SCRIPT" "$SPEC" --codex </dev/null 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 0 && "$out" == *"Starting Codex Cloud task"* &&
-   "$out" == *"codex-cloud $SPEC"* ]] && ok "Codex PTY launch succeeds" || bad "Codex launch: rc=$rc out=$out"
+   "$out" == *"codex-cloud $SPEC"* ]] && ok "Codex launch markers confirmed at timeout" || bad "Codex launch: rc=$rc out=$out"
 grep -qE "^- [^ ]+ codex-cloud $SPEC$" .artifacts/cloud-dispatch.log &&
   ok "Codex launch logs marker and spec" || bad "Codex log entry missing"
 log_before="$(cat .artifacts/cloud-dispatch.log)"
@@ -97,6 +100,10 @@ set +e; err="$(DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-error" bash "$SCRIPT" "$S
 [[ "$rc" -eq 1 && "$err" == *"Error: cloud launch failed"* &&
    "$(cat .artifacts/cloud-dispatch.log)" == "$log_before" ]] &&
   ok "Codex Error output fails without logging" || bad "Codex error: rc=$rc out=$err"
+set +e; err="$(DISPATCH_CODEX_WAIT=1 DISPATCH_CODEX_BIN="$TMP/bin/fake-codex-quiet" bash "$SCRIPT" "$SPEC" --codex 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 1 && "$err" == *"No Codex Cloud launch confirmation captured"* &&
+   "$(cat .artifacts/cloud-dispatch.log)" == "$log_before" ]] &&
+  ok "Silent Codex client times out without logging" || bad "Codex timeout: rc=$rc out=$err"
 
 # 8. branch not under unit/ -> exit 2
 NU=.planning/units/UX-nounit.md

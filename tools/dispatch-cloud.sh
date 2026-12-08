@@ -13,7 +13,8 @@
 # Requires the spec committed and the branch pushed (cloud clones the PUSHED
 # branch), else exit 3. The Python PTY launcher runs Claude or Codex with
 # --cloud "<task>" and works from background jobs. Override binaries with
-# DISPATCH_CLAUDE_BIN or DISPATCH_CODEX_BIN. Codex detaches after at most 25s.
+# DISPATCH_CLAUDE_BIN or DISPATCH_CODEX_BIN. Codex detaches after
+# DISPATCH_CODEX_WAIT seconds (default 25).
 set -euo pipefail
 
 SPEC=""
@@ -117,7 +118,7 @@ if pid==0:
     print(f"Error: {exc}",file=sys.stderr,flush=True)
     os._exit(1)
 buf=b""; eof=False
-end=time.monotonic()+(25 if codex else 45)
+end=time.monotonic()+(float(os.environ.get("DISPATCH_CODEX_WAIT") or "25") if codex else 45)
 while codex or not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf):
   remaining=end-time.monotonic()
   if remaining<=0: break
@@ -136,7 +137,7 @@ if codex:
   # Strip terminal styling before matching the cloud title, spinner or error.
   plain=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",output)
   if "Error:" in plain: sys.exit(1)
-  if not eof and not re.search(r"Codex Cloud|spinner|[⠁-⣿]",plain,re.IGNORECASE):
+  if not eof and not re.search(r"☁️|[⠀-⣿]",plain):
     print("No Codex Cloud launch confirmation captured",file=sys.stderr)
     sys.exit(1)'
 BIN="${DISPATCH_CLAUDE_BIN:-claude}"
