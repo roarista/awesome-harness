@@ -6,15 +6,16 @@ CHANGE:
 2. NEW .planning/units/SCOPE-TEMPLATE.md (<=40 lines): fill-in skeleton: INDEX / SOURCES / CONSTRAINTS / FILES / TREE / OPEN-QUESTIONS / UNITS.
 3. EDIT skills/awesomeharness/SKILL.md: insert one step between 1 and 2: "Scope to atoms (non-trivial work): fill .planning/units/SCOPE-TEMPLATE.md per docs/scope-to-atoms.md; no unit spec while its leaf has an open question." Renumber. File must stay <=2500 bytes (trim wording elsewhere if needed, no rule removed).
 4. EDIT skills/code-decompose/SKILL.md: one line saying entry requires a finished scope doc for non-trivial work.
+FIX ROUND 1 (audit .artifacts/agent-reports/u13-scope-to-atoms-audit.md, REDISPATCH 3): in docs/scope-to-atoms.md worked example, every historical claim cites file:line (tools/route-model.sh, tools/dispatch-cloud.sh, tests/test_route_dispatch.sh, .planning/units/U11-router-dispatch.md) or is tagged [inferred]; atoms/dispatch claim/grouping must match those files. Branch: continue on unit/U13-scope-to-atoms.
 OUT-OF-SCOPE: ~/.claude live copies (orchestrator mirrors after audit), codex/ mirror, hooks, tools/.
 GOAL: /awesomeharness forces broad scope + decomposition to explainable atoms + resolved open questions before any unit spec, with detail in docs and skills under budget.
 VERIFY:
 ```bash
 test -f docs/scope-to-atoms.md && test -f .planning/units/SCOPE-TEMPLATE.md
 [ $(wc -l < docs/scope-to-atoms.md) -le 120 ] && [ $(wc -l < .planning/units/SCOPE-TEMPLATE.md) -le 40 ]
-[ $(wc -c < skills/awesomeharness/SKILL.md) -le 2500 ]
+test $(wc -c < skills/awesomeharness/SKILL.md) -le 2500 && test $(wc -c < skills/code-decompose/SKILL.md) -le 2500
 grep -q 'SCOPE-TEMPLATE' skills/awesomeharness/SKILL.md && grep -q 'scope' skills/code-decompose/SKILL.md
-for k in INDEX SOURCES CONSTRAINTS FILES TREE OPEN-QUESTIONS UNITS; do grep -q "$k" .planning/units/SCOPE-TEMPLATE.md || echo MISSING $k; done
-grep -c -E 'Ponytail|verify-run|audit-prompt|trellis|Never:' skills/awesomeharness/SKILL.md   # expect 5
+for k in INDEX SOURCES CONSTRAINTS FILES TREE OPEN-QUESTIONS UNITS; do grep -q "$k" .planning/units/SCOPE-TEMPLATE.md || exit 1; done
+for k in Ponytail verify-run audit-prompt trellis Never:; do grep -q "$k" skills/awesomeharness/SKILL.md || exit 1; done
 python3 tools/state-distiller.py . --budget | grep -E 'awesomeharness|code-decompose' ; echo "(expect no PRUNE lines above)"
 ```
