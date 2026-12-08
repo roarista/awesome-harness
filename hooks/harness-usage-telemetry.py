@@ -2,7 +2,7 @@
 """PostToolUse(all tools) — per-session harness-usage telemetry. READ-ONLY.
 
 Stops Ro from being the manual drift-detector. Observes every tool call and
-appends ONE jsonl line per *relevant* event so the weekly `harness-coach` can
+appends ONE jsonl line per *relevant* event so a later log review can
 audit whether the harness features are actually being USED per session:
   - subagent spawns (Task/Agent)             -> are we delegating?
   - Read of .now.md / northstar / STATE      -> are we orienting?
