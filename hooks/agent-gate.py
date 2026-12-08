@@ -11,6 +11,9 @@ import time
 
 CLAUDE = {'claude', 'opus', 'opus48-audit', 'fork', 'general-purpose', 'Explore', 'Plan', ''}
 LABELS = ('CONTEXT', 'REUSE', 'CHANGE', 'GOAL', 'VERIFY')
+CLOUD_NUDGE = ('Builders run in the cloud: commit+push the unit spec, then ~/.claude/tools/dispatch-cloud.sh <spec> '
+               '(Codex: --codex <env>, currently blocked: CLI sees no envs). '
+               'To build locally put `LOCAL-BUILD: <reason>` in the prompt.')
 
 
 def policy():
@@ -93,14 +96,30 @@ def reason(payload):
     return ''
 
 
+def nudge(payload):
+    """Non-blocking cloud how-to for local builder spawns without a LOCAL-BUILD reason."""
+    if payload.get('hook_event_name') != 'PreToolUse' or payload.get('tool_name') not in ('Agent', 'Task'):
+        return ''
+    data = payload['tool_input']
+    if data.get('subagent_type') not in ('codex', 'claude'):
+        return ''
+    if re.search(r'(?m)^\s*(?:#+\s*|\*\*)?LOCAL-BUILD(?:\*\*)?\s*:[ \t*]*\w', data.get('prompt', '')):
+        return ''
+    return CLOUD_NUDGE
+
+
 def main():
     mode = os.environ.get('HARNESS_HOOKS')
     if mode == 'off' or (os.environ.get('CLAUDE_CODE_ENTRYPOINT', '').startswith('sdk') and mode != 'on'):
         return
-    message = reason(json.load(sys.stdin))
+    payload = json.load(sys.stdin)
+    message = reason(payload)
     if message:
         print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse',
               'permissionDecision': 'deny', 'permissionDecisionReason': message}}))
+    elif nudge(payload):
+        print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse',
+              'additionalContext': nudge(payload)}}))
 
 
 if __name__ == '__main__':
