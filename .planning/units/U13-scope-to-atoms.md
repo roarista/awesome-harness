@@ -17,5 +17,5 @@ test $(wc -c < skills/awesomeharness/SKILL.md) -le 2500 && test $(wc -c < skills
 grep -q 'SCOPE-TEMPLATE' skills/awesomeharness/SKILL.md && grep -q 'scope' skills/code-decompose/SKILL.md
 for k in INDEX SOURCES CONSTRAINTS FILES TREE OPEN-QUESTIONS UNITS; do grep -q "$k" .planning/units/SCOPE-TEMPLATE.md || exit 1; done
 for k in Ponytail verify-run audit-prompt trellis Never:; do grep -q "$k" skills/awesomeharness/SKILL.md || exit 1; done
-python3 tools/state-distiller.py . --budget | grep -E 'awesomeharness|code-decompose' ; echo "(expect no PRUNE lines above)"
+out=$(python3 tools/state-distiller.py . --budget) || exit 1; if printf '%s\n' "$out" | grep -E 'PRUNE.*(awesomeharness|code-decompose)'; then exit 1; fi
 ```
