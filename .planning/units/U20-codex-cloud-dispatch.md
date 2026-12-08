@@ -6,6 +6,7 @@ CHANGE:
 2. tests/test_dispatch_cloud.sh: cases for codex path success (fake bin prints spinner text) and failure (fake bin prints "Error: ..."), and that `--codex X` (old form) is rejected or X treated as spec — pick rejecting with a clear message.
 3. hooks/agent-gate.py: the cloud nudge skips prompts with a `SPEC: n/a` line; add a selftest case (in hooks/agent_gate_selftest.py).
 4. ~/.claude references: update the router hint text if it is in this repo (tools/route-model.sh DISPATCH line mentions `--codex <env>` -> `--codex`). Do not touch ~/.claude copies.
+FIX ROUND 1 (audit .artifacts/agent-reports/u20-codex-cloud-dispatch-audit.md, MEDIUM): add `DISPATCH_CODEX_WAIT` override (default 25) and two fake codex clients in tests/test_dispatch_cloud.sh that STAY OPEN past the wait: one printing the real markers (`☁️` title and a braille spinner char like ⠋) -> rc 0, one printing nothing -> rc 1. LOW: drop the literal `spinner` word from the success regex; match `☁️` or braille spinner chars U+2800-28FF. Continue on the existing branch.
 OUT-OF-SCOPE: claude path behaviour, --status format, ~/.claude live copies.
 GOAL: `dispatch-cloud.sh <spec> --codex` launches a Codex Cloud builder that works, with tests; research prompts no longer get the cloud nudge.
 VERIFY:
