@@ -52,6 +52,10 @@ Each item names the leaf it blocks. A leaf with an open item gets no
 unit spec. Closed items stay in the list with their answer, so the
 reasoning survives compaction.
 
+Ask Ro in one batch (AskUserQuestion, <=4 questions, options with a
+recommended default) before specs; research-only unknowns go to
+parallel read-only subagents.
+
 ## 4. Exit
 
 - Every leaf is an atom and has no open question.
