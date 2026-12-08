@@ -35,3 +35,4 @@ error.log
 .planning/COMPACT_HANDOFF.md
 .handoff.md
 .artifacts/cloud-dispatch.log
+.pytest_cache/
