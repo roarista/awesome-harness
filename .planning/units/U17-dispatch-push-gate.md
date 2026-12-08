@@ -7,6 +7,7 @@ CHANGE: tools/dispatch-cloud.sh only (+ tests/test_dispatch_cloud.sh):
 3. Refuse (exit 4) if `git ls-remote origin refs/heads/$BRANCH` already exists and its commit is newer than the spec's last commit, unless --force.
 4. New `--status` mode (no spec arg): for each line of .artifacts/cloud-dispatch.log from the last 48h, print `PUSHED <branch> <sha>` / `STALLED <branch> <minutes>` (>30 min, no remote branch) / `WAITING <branch> <minutes>`, using `git ls-remote` (one call). Exit 0.
 Keep file <=200 lines.
+FIX ROUND 1: on macOS (BSD date) tests/test_dispatch_cloud.sh fails ("usage: date ..."; status pushed/stalled/waiting/old all FAIL). Parse and compare timestamps with python3 (stdlib), not `date -d`; must pass on both macOS and Linux. Continue on the existing branch.
 OUT-OF-SCOPE: --codex path behaviour, route-model.sh, ~/.claude live copy.
 GOAL: every cloud builder is told push = done, re-dispatch is deduped, and `dispatch-cloud.sh --status` shows which builders stalled.
 VERIFY:
