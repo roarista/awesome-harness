@@ -29,6 +29,7 @@ out="$(bash "$SCRIPT" "$SPEC" --dry-run)"
 [[ "$out" == python3\ -c\ * && "$out" == *claude\ --cloud* ]] && ok "dry-run pty launcher command" || bad "dry-run claude command: $out"
 [[ "$out" == *"$SHA"* ]] && ok "dry-run includes SPEC-SHA" || bad "dry-run missing sha: $out"
 [[ "$out" == *unit/UX-demo* ]] && ok "dry-run includes branch" || bad "dry-run missing branch: $out"
+p="${out//\\/}"; [[ "$p" == *"git push -u origin unit/UX-demo"* && "$p" == *BLOCKED:* && "$p" != *'~/.claude/CLAUDE.md'* ]] && ok "prompt has push gate, repo rules" || bad "prompt: $out"
 [[ ! -e .artifacts/cloud-dispatch.log ]] && ok "dry-run writes no log" || bad "dry-run wrote log"
 
 # 2. dry-run (codex path)
@@ -72,5 +73,39 @@ t0=$(date +%s); set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-stubborn" bash
 # 7. fake claude that prints nothing -> exit 1
 set +e; err="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-none" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 1 ]] && ok "no session id -> exit 1" || bad "no id: rc=$rc out=$err"
+
+# 8. branch not under unit/ -> exit 2
+NU=.planning/units/UX-nounit.md
+printf '# nu (branch: feature/x)\n' > "$NU"; git add "$NU"; git commit -qm nu; git push -q 2>/dev/null
+set +e; err="$(bash "$SCRIPT" "$NU" --dry-run 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 2 ]] && ok "non-unit/ branch refused (exit 2)" || bad "non-unit: rc=$rc out=$err"
+
+# 9. remote unit branch newer than spec -> exit 4; --force overrides; older -> ok
+spec_t="$(git log -1 --format=%ct -- "$SPEC")"
+git checkout -q -b unit/UX-demo
+GIT_COMMITTER_DATE="@$((spec_t - 100)) +0000" git commit -q --allow-empty -m old
+git push -q origin unit/UX-demo 2>/dev/null; git checkout -q -
+set +e; err="$(bash "$SCRIPT" "$SPEC" --dry-run 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 0 ]] && ok "remote branch older than spec -> allowed" || bad "older remote: rc=$rc out=$err"
+git checkout -q unit/UX-demo
+GIT_COMMITTER_DATE="@$((spec_t + 100)) +0000" git commit -q --allow-empty -m new
+git push -q origin unit/UX-demo 2>/dev/null
+git checkout -q -
+set +e; err="$(bash "$SCRIPT" "$SPEC" --dry-run 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 4 ]] && ok "re-dispatch of pushed branch refused (exit 4)" || bad "dedupe: rc=$rc out=$err"
+set +e; err="$(bash "$SCRIPT" "$SPEC" --dry-run --force 2>&1)"; rc=$?; set -e
+[[ "$rc" -eq 0 ]] && ok "--force overrides dedupe" || bad "force: rc=$rc out=$err"
+
+# 10. --status: PUSHED / STALLED / WAITING, entries older than 48h skipped
+for b in UX-stall UX-wait UX-old; do printf '# %s (branch: unit/%s)\n' "$b" "$b" > ".planning/units/$b.md"; done
+iso() { date -u -d "@$(( $(date +%s) - $1 ))" +%Y-%m-%dT%H:%M:%SZ; }
+{ echo "- $(iso 600) session_A $SPEC"; echo "- $(iso 3600) session_B .planning/units/UX-stall.md"
+  echo "- $(iso 300) session_C .planning/units/UX-wait.md"; echo "- $(iso 200000) session_D .planning/units/UX-old.md"; } > .artifacts/cloud-dispatch.log
+set +e; out="$(bash "$SCRIPT" --status 2>&1)"; rc=$?; set -e
+rsha="$(git ls-remote origin refs/heads/unit/UX-demo | awk '{print $1}')"
+[[ "$rc" -eq 0 && "$out" == *"PUSHED unit/UX-demo $rsha"* ]] && ok "--status PUSHED" || bad "status pushed: rc=$rc out=$out"
+[[ "$out" == *"STALLED unit/UX-stall 60"* ]] && ok "--status STALLED" || bad "status stalled: $out"
+[[ "$out" == *"WAITING unit/UX-wait 5"* ]] && ok "--status WAITING" || bad "status waiting: $out"
+[[ "$out" != *UX-old* && $(printf '%s\n' "$out" | wc -l) -eq 3 ]] && ok "--status skips >48h" || bad "status old: $out"
 
 [[ "$fail" -eq 0 ]] && echo "ALL PASS" || { echo "SOME FAILED"; exit 1; }
