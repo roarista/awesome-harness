@@ -6,7 +6,7 @@ Args = resume point; else STATE_CURRENT.md, no archives. Delegation: CLAUDE.md/A
 
 0. `python3 ~/Downloads/awesome-harness/tools/state-distiller.py . --budget`. Prune (<=5 min): move detail, keep pointers/history. Only propose global/out-of-scope changes.
 1. Ponytail first. Prove REUSE/ADAPT/REJECT on live files; STOP if covered.
-2. Scope to atoms (non-trivial work): fill .planning/units/SCOPE-TEMPLATE.md per docs/scope-to-atoms.md; no unit spec while its leaf has an open question.
+2. Scope to atoms (non-trivial work): fill .planning/units/SCOPE-TEMPLATE.md per ~/Downloads/awesome-harness/docs/scope-to-atoms.md; no unit spec while its leaf has an open question.
 3. Spec from .planning/units/TEMPLATE.md: CONTEXT/REUSE/CHANGE/GOAL/VERIFY. GOAL=end state/exclusions; VERIFY=fallible commands/pass criteria. Orchestrator owns FILE PLAN; builders stop/report unplanned files/budget overruns.
 4. One routed builder/unit, in the cloud (`dispatch-cloud.sh <spec>`, <=5 parallel, own unit/ branch); local only without a cloud env, never concurrent siblings in dirty trees. Without subagents, build/self-audit. SubagentStart hook gives subagents core rules; don't paste into specs.
 5. `verify-run.sh <spec>` receipt, then distinct routed auditor fed `audit-prompt.sh <spec>`:
