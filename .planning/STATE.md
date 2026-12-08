@@ -2,5 +2,5 @@
 Canonical policy: .northstar.md. History: STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md (verbatim).
 
 ## Active Resume Point
-2026-11-30: cloud builders live. U1-U6 merged (U4 audit-prompt.sh, U5 COMMITTABLE vs VERIFIED, U6 trim), all codex-audited and mirrored to ~/.claude.
-Next: U7 per docs/plans/2026-11-30-cloud-builders.md; small fixes: codex/skills/code-decompose over budget, dispatch-cloud needs pty fallback without TTY, `git commit -a` + check-all base_command leaks GIT_INDEX_FILE. Codex env intrnv3 = 8 repos.
+2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
+Next (Ro 2026-12-08): 1) verify every terminal builds in cloud (transcript census); 2) cloud nudge = warning + how-to, no block; 3) prune 31 SAFE paths (.artifacts/agent-reports/cleanup-verify-*.md); 4) IG saved 'coding' videos via Claude in Chrome -> subagent dissection -> plan /awesomeharness coding instructions (Trellis etc.).
