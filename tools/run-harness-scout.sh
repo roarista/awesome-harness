@@ -2,7 +2,7 @@
 # run-harness-scout.sh — weekly headless harness-scout pass (proposal-only).
 # Schedule with templates/com.awesomeharness.harness-scout.plist (or any cron).
 # Runs claude headless, delegates the report write to a sub-agent so the
-# main-edit-guard (enforce) doesn't block it. Single-run lock via pidfile.
+# main-session edit guards don't block it. Single-run lock via pidfile.
 
 set -u
 
