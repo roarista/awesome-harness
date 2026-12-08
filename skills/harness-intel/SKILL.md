@@ -54,7 +54,7 @@ North star: get Ro out of the loop while keeping quality.
 
 **Output** `~/Downloads/HARNESS_SCOUT_<date>.md`: Summary -> A. Repetition->automate table -> B. External steal-worthy table (grouped by theme) -> C. Creator intel -> GitHub radar (per area, README-only) -> Ranked "build next" shortlist (top 3-5, one-line why + effort). Report lands in `~/Downloads/`, auto-indexed into memgraph via `~/.claude/tools/memgraph/sources.txt`'s `HARNESS_*` glob.
 
-**Cadence:** on demand; A1 already folds into `harness-coach`'s weekly log-audit rather than a second cron. B1 (web research) is token-heavy — run when asked, bounded.
+**Cadence:** on demand; no separate cron for A1. B1 (web research) is token-heavy — run when asked, bounded.
 
 **When NOT to run SCOUT:** mid-implementation of an unrelated task; as an auto-applier; to chase one tool Ro already decided on.
 
