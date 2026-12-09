@@ -16,6 +16,14 @@ CLOUD_NUDGE = ('Builders run in the cloud: commit+push the unit spec, then ~/.cl
                '(Codex: --codex). '
                'To build locally put `LOCAL-BUILD: <reason>` in the prompt.')
 
+BROWSER_WORK = re.compile(r'playwright|chromium|headless|puppeteer|ffmpeg|screenshot|frame by frame|video',
+                          re.IGNORECASE)
+MAC_ONLY = re.compile(r'(?m)^[ \t]*(?:#+[ \t]*|\*\*)?MAC-ONLY(?:\*\*)?[ \t]*:[ \t*]*\w')
+BROWSER_NUDGE = ('Browser/video work runs in the cloud: put it in a unit spec and '
+                 '~/.claude/tools/dispatch-cloud.sh <spec> (cloud has Linux + headless Chromium). '
+                 'Run locally only for a logged-in browser or files that exist only on this Mac: '
+                 'add `MAC-ONLY: <reason>` to the prompt.')
+
 
 def policy():
     fixture = os.environ.get('AGENT_GATE_POLICY_PATH')
@@ -98,13 +106,15 @@ def reason(payload):
 
 
 def nudge(payload):
-    """Non-blocking cloud how-to for local builder spawns without a LOCAL-BUILD reason."""
+    """Non-blocking cloud guidance for local browser work and builder spawns."""
     if payload.get('hook_event_name') != 'PreToolUse' or payload.get('tool_name') not in ('Agent', 'Task'):
         return ''
     data = payload['tool_input']
+    prompt = data.get('prompt', '')
+    if BROWSER_WORK.search(prompt) and not MAC_ONLY.search(prompt):
+        return BROWSER_NUDGE
     if data.get('subagent_type') not in ('codex', 'claude'):
         return ''
-    prompt = data.get('prompt', '')
     if RESEARCH_SPEC.search(prompt):
         return ''
     if re.search(r'(?m)^\s*(?:#+\s*|\*\*)?LOCAL-BUILD(?:\*\*)?\s*:[ \t*]*\w', prompt):
