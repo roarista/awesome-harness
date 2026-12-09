@@ -40,6 +40,11 @@ out="$(bash "$SCRIPT" "$SPEC" --codex --dry-run)"
 set +e; err="$(bash "$SCRIPT" "$SPEC" --codex env_123 --dry-run 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 2 && "$err" == *"--codex takes no argument"* ]] && ok "old --codex ENV_ID form rejected" || bad "old codex form: rc=$rc out=$err"
 
+# 2b. branch header with trailing notes: branch is the first token only
+EXTRA=.planning/units/UX-extra.md
+printf '# UX extra (branch: unit/UX-extra, base = main con notas) - router ID x\n' > "$EXTRA"; git add "$EXTRA"; git commit -qm extra; git push -q 2>/dev/null
+out="$(bash "$SCRIPT" "$EXTRA" --dry-run)"; p="${out//\\/}"
+[[ "$p" == *"git push -u origin unit/UX-extra;"* || "$p" == *"git push -u origin unit/UX-extra\`"* || "$p" == *"branch unit/UX-extra,"* ]] && [[ "$p" != *"base = main"* ]] && ok "branch header notes ignored" || bad "branch with notes: $out"
 # 3. unpushed commit -> exit 3
 echo x > other.txt; git add other.txt; git commit -qm local
 set +e; err="$(bash "$SCRIPT" "$SPEC" --dry-run 2>&1)"; rc=$?; set -e
