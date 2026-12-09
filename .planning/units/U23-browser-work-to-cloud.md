@@ -11,5 +11,5 @@ VERIFY:
 ```bash
 python3 hooks/agent-gate.py --selftest     # exit 0, no FAIL
 test $(wc -l < hooks/agent-gate.py) -le 200
-echo '{"hook_event_name":"PreToolUse","tool_name":"Agent","tool_input":{"subagent_type":"claude","prompt":"SPEC: n/a research sweep of inspo sites\nrun a playwright sweep"}}' | HARNESS_HOOKS=on python3 hooks/agent-gate.py | grep -q 'MAC-ONLY'
+echo '{"hook_event_name":"PreToolUse","tool_name":"Agent","tool_input":{"subagent_type":"codex","prompt":"ID: x\nSPEC: n/a research sweep of inspo sites\nrun a playwright sweep"}}' | HARNESS_HOOKS=on python3 hooks/agent-gate.py | grep -q 'MAC-ONLY'
 ```
