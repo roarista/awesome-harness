@@ -106,6 +106,19 @@ def selftest():
             check(agent + ' research exemption skips cloud nudge',
                   run(agent, 'Context for research\nSPEC: n/a — research questions',
                       HARNESS_ALLOW_CLAUDE='1') == '' and not last)
+        browser_nudge = runpy.run_path(str(gate)).get('BROWSER_NUDGE', 'missing browser nudge')
+        check('Claude research gets browser nudge',
+              run('claude', 'SPEC: n/a — research\nrun a playwright sweep', HARNESS_ALLOW_CLAUDE='1') == ''
+              and last.get('additionalContext') == browser_nudge)
+        check('web-fetch Task gets browser nudge',
+              run('web-fetch', 'Take a SCREENSHOT', tool='Task') == ''
+              and last.get('additionalContext') == browser_nudge)
+        check('MAC-ONLY reason skips browser nudge',
+              run('web-fetch', 'Take a SCREENSHOT\nMAC-ONLY: logged-in Instagram', tool='Task') == ''
+              and not last)
+        check('LOCAL-BUILD does not skip browser nudge',
+              run('codex', spec + '\nLOCAL-BUILD: offline\nUse ffmpeg') == ''
+              and last.get('additionalContext') == browser_nudge)
         for text in ('SPEC: n/a', 'SPEC: n/a   ', 'SPEC: n/a **', 'SPEC: n/a --'):
             check('empty exemption rejected ' + repr(text), bool(run(prompt=text)))
         for key in ('builder-id', 'audit-id'):
