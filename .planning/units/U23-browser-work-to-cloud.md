@@ -6,9 +6,10 @@ CHANGE (only hooks/agent-gate.py and its selftest file):
 2. Selftest cases (must fail on today's code): `claude` prompt with SPEC: n/a + "playwright sweep" -> BROWSER_NUDGE; `web-fetch`-style other type with "screenshot" -> BROWSER_NUDGE; same prompt with `MAC-ONLY: logged-in Instagram` -> no browser nudge; plain research prompt -> nothing; existing cases unchanged.
 OUT-OF-SCOPE: deny logic, policy(), dispatch-cloud.sh, settings, skills, docs, ~/.claude live copies.
 GOAL: every local subagent launch that does browser/video work without a MAC-ONLY reason gets a cloud how-to; nothing is blocked.
+ANSWER (round 1, orchestrator): you were right, the VERIFY smoke prompt was wrong. It now has a SPEC: n/a reason. Keep deny logic unchanged and continue on the existing branch.
 VERIFY:
 ```bash
 python3 hooks/agent-gate.py --selftest     # exit 0, no FAIL
 test $(wc -l < hooks/agent-gate.py) -le 200
-echo '{"hook_event_name":"PreToolUse","tool_name":"Agent","tool_input":{"subagent_type":"claude","prompt":"SPEC: n/a\nrun a playwright sweep"}}' | HARNESS_HOOKS=on python3 hooks/agent-gate.py | grep -q 'MAC-ONLY'
+echo '{"hook_event_name":"PreToolUse","tool_name":"Agent","tool_input":{"subagent_type":"claude","prompt":"SPEC: n/a research sweep of inspo sites\nrun a playwright sweep"}}' | HARNESS_HOOKS=on python3 hooks/agent-gate.py | grep -q 'MAC-ONLY'
 ```
