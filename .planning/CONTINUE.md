@@ -1,14 +1,12 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
-NORTH STAR: best builder/auditor/model on Max+Codex subs; builders in cloud, local = orchestrator.
-NOW: Ro plan 2026-12-08 (mulch harness: ro-plan-2026-12-08). Cleanup approved ("sí podemos hacer el pruning").
-BRANCH: main @ cbaa2d6 | pushed (untracked .artifacts/receipts/ only)
-DONE THIS SESSION:
-- U1-U11 merged, audited, mirrored; router prints "DISPATCH: cloud" (live ~/.claude/tools/route-model.sh)
-- U12 skill trim abandoned (2 REJECTs); awesomeharness got TEMPLATE/verify-run/audit-prompt/DISPATCH pointers
-- Cleanup verified: 31 SAFE (.artifacts/agent-reports/cleanup-verify-*.md)
-NEXT: 1) census with subagents: every terminal's subagents running in cloud?. 2) cloud nudge = WARN + how-to, no block (router/agent-gate message, Ro's call). 3) prune SAFE paths only, 2 units; commits need Audit: trailer + staged .now.md. 4) IG saved coding collection https://www.instagram.com/ro.arista/saved/coding/2809659429449780/ via Claude in Chrome -> subagents dissect -> plan /awesomeharness coding instructions (Trellis for TS etc.).
-OPEN DECISIONS (need me): codex login email (CLI says "no cloud environments"; env lives under rodrigo.aristautexas@gmail.com).
-DON'T REDO: squeezing awesomeharness <1.5KB; hard-blocking hooks; claude --cloud via `script` (use ~/.claude/tools/dispatch-cloud.sh).
-POINTERS: .planning/STATE.md ## Active Resume Point · .mulch/expertise/harness.jsonl · .planning/units/
+NORTH STAR: agents that build fast with minimal context; every task to the best builder/auditor on Ro's subscriptions.
+NOW: auditing 5 projects for what agents must read and where time goes.
+BRANCH: main, pushed (old untracked reports in .artifacts are expected).
+DONE: baseline measured; U23 merged; compact-prep no longer tells Ro when to clear.
+NEXT: read .artifacts/agent-reports/opt-{cowboys,virality,intrn,rayovende,consulting}.md (tables and top-5 only). Missing one = agent unfinished or died: relaunch from AUDIT-BRIEF-2026-12-10.md. Then give Ro ONE ranked plan per project: minimal read set, redundant lines to drop, minutes lost per check (Trellis, tests, CI, audit rounds).
+OPEN DECISIONS (Ro): apply the lean harness? (proposal at the end of context-and-time-audit-2026-12-10.md)
+DON'T REDO: re-measuring the baseline; hunting the 12-09 21:00Z jump (CLI, tools, effort, hooks ruled out); naming the real-client-data folder in a prompt (guard blocks it).
+RULES FROM RO: never tell him to clear, wait or come back; prune redundant instructions; agents never ask him.
+POINTERS: .planning/STATE.md, mulch harness.
 ===

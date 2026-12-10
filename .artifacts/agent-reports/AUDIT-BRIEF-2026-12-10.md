@@ -1,0 +1,10 @@
+# Brief: optimize one project for agents (read-only)
+Ro's chats fill too fast and work is slow. Find what agents MUST read, what is redundant, what to compress, and where time goes. Baseline numbers, do not redo: context-and-time-audit-2026-12-10.md in this folder.
+Part A, files:
+1. Inventory instruction/state files that load or get read: CLAUDE.md, AGENTS.md, nested CLAUDE.md, .planning/*, STATE/CONTINUE/.now/.northstar, docs, memory MEMORY.md (~/.claude/projects/<dir>/memory), mulch, folder skills. For each: bytes, auto-loaded or on demand, times read by MAIN sessions in the last 4 days (transcripts), and keep / compress / merge / drop / move on-demand.
+2. Quote redundant or contradictory instructions with file:line: duplicated across files, already enforced by a hook/tool, already known by a current model, stale (dead models, finished work), or telling Ro things Ro knows (example Ro gave: "if agents are running come back, if not clear"). Separate rules that guard money, login, secrets, data loss, legal accuracy: keep those.
+3. Folder layout: what makes agents read too much (giant files, stale worktrees, generated output, duplicates)? Report sizes. Never delete.
+4. The 10 largest reads into MAIN context and what a short index or reader agent would have replaced.
+Part B, time: use transcripts ~/.claude/projects/<dir>/<session>.jsonl and <session>/subagents/*.jsonl (tool_use -> tool_result timestamps; transcripts repeat tool_results, so count each tool_use_id once). Take the 5 longest-cycle units: timeline of spec, build, verify, audit, each fix round, CI/deploy, idle. Split out Trellis, tests, typecheck/lint, Semgrep, git hooks, install, browser. Name the top 3 bottlenecks with minutes, and whether each check caught a real bug.
+Rules: read-only except your one report file. Never print secrets. Process big files with python/rg; don't dump them. Say what you could not measure.
+Report <=120 lines: (1) minimal read set with target bytes, (2) table file|bytes|action|why, (3) redundant lines quoted, (4) time table, (5) top 5 fixes by payoff with risk. Return <=8 lines.
