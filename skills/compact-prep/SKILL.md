@@ -52,9 +52,9 @@ POINTERS: STATE file ## Active Resume Point · <memory/ml domains/files>
 
 A vague line ("continue the work") is not specific enough: name the file, the command, the decision.
 
-## Then tell Ro
+## Final line
 
-"Handoff saved to `.planning/CONTINUE.md`. Now `/clear` (use `/compact` only mid-task)."
+"Handoff saved." Nothing about clearing, waiting or running agents: Ro knows.
 
 After `/clear`, the `clear-resume.py` SessionStart hook injects CONTINUE.md (<48 h old), so nothing is pasted. Use `/compact` only mid-task, when reasoning not yet written down matters; then also paste the block as the first message after it.
 
