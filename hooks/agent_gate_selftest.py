@@ -123,6 +123,7 @@ def selftest():
             check('empty exemption rejected ' + repr(text), bool(run(prompt=text)))
         for key in ('builder-id', 'audit-id'):
             check(key + ' allows Claude', run('claude', spec + '\nID: ' + key) == '')
+        check('ID with trailing period accepted', run('claude', spec+'\nID: builder-id. Audit it') == '')
         check('inline ID accepted', run('claude', spec+'\nRouter ID: builder-id') == '')
         for key in ('unknown', 'other-id'):
             check(key + ' blocked', bool(run('claude', spec + '\nID: ' + key)))

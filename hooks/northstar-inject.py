@@ -144,7 +144,7 @@ def _cap_block(s: str) -> str:
 
 
 def now_section(root: Path, session_id: str) -> list:
-    f = root / ".now.md"
+    f = Path(_hookout.lane_path(str(root / ".now.md")))
     try:
         text = f.read_text(errors="replace").strip()
     except OSError:
@@ -318,11 +318,9 @@ def main() -> None:
     # turn). This is what closes the loop: the cold terminal reads it first.
     session_prefix = ""
     if event == "SessionStart":
-        for rel in (".planning/CONTINUE.md",):  # COMPACT_HANDOFF/.handoff were Oct-21 leftovers
-            handoff = root / rel
-            if handoff.exists():
-                session_prefix = f"RESUME HANDOFF: {rel} (read it if resuming)\n\n"
-                break
+        handoff = Path(_hookout.lane_path(str(root / ".planning/CONTINUE.md")))
+        if handoff.exists():
+            session_prefix = f"RESUME HANDOFF: .planning/{handoff.name} (read it if resuming)\n\n"
         session_prefix += state_trim_nudge(root)
 
     out = [

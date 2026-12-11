@@ -20,6 +20,8 @@ Touched files: `python3 ~/.claude/tools/turn-files.py --session <session_id>`.
 6. write the CONTINUE block to `.planning/CONTINUE.md`
 ```
 
+Several chats in one folder: if `$CLAUDE_JOB_DIR/lane` exists, write `.planning/CONTINUE-<lane>.md` and `.now-<lane>.md` instead, skip step 3, and leave the shared files alone. No lane but another live chat uses this folder: `printf <short-name> > $CLAUDE_JOB_DIR/lane` first (letters, digits, dashes).
+
 ## AT-RISK check
 
 Before step 6, print:

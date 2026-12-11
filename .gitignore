@@ -36,3 +36,8 @@ error.log
 .handoff.md
 .artifacts/cloud-dispatch.log
 .pytest_cache/
+
+# this repo is public: drafts and audits that quote private projects stay local
+.artifacts/drafts/
+.artifacts/agent-reports/opt-*.md
+.artifacts/agent-reports/u24-*.md

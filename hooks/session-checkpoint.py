@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """PostToolUse — soft session checkpoint. Fires only when a session is already
-abnormal, and NEVER blocks: it injects a nudge to re-scope via the ritual the
-operator already runs (compact-prep → /compact → resume from the CONTINUE block).
+abnormal, and NEVER blocks: it injects a nudge to re-scope.
+It never suggests compacting or clearing: that is Ro's call.
 
 Triggers (each fires at most once per band, so it's not a per-call nag):
-  * call count crosses a multiple of CALLS      (150, 300, …) → "deep session"
   * error count crosses a multiple of ERRORS    (25, 50, …)   → "lots of errors"
   * the SAME command runs STREAK times in a row (3)           → "looping"
 
@@ -19,7 +18,6 @@ import time
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import _hookout
 
-CALLS = 150
 ERRORS = 25
 STREAK = 3
 STATE_DIR = Path.home() / ".claude" / "hooks" / "state" / "checkpoint"
@@ -29,9 +27,8 @@ TTL = 2 * 86400
 def _emit(reason: str) -> None:
     _hookout.inject("PostToolUse", (
         f"CHECKPOINT ({reason}). This session looks abnormal — stop and "
-        "re-scope before continuing: run the compact-prep skill, then "
-        "/compact with no message, then resume from the CONTINUE block. "
-        "If you're mid-loop, state in one line what you're actually trying "
+        "re-scope before continuing: state in one line "
+        "what you're actually trying "
         "to achieve and whether the current approach can get there."))
 
 
@@ -95,11 +92,6 @@ def main() -> None:
             reason = f"same command run {st['streak']}× in a row"
             fired.add("loop")
 
-    if reason is None:
-        band = (st["calls"] // CALLS) * CALLS
-        if band and f"calls:{band}" not in fired:
-            reason = f"{st['calls']} tool calls"
-            fired.add(f"calls:{band}")
     if reason is None:
         band = (st["errors"] // ERRORS) * ERRORS
         if band and f"errors:{band}" not in fired:
