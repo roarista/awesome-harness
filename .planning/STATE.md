@@ -2,8 +2,8 @@
 Canonical policy: .northstar.md. History: STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md (verbatim).
 
 ## Active Resume Point
-2026-12-10: the lean plan was checked by 5 auditors, then applied. Deep pruning REJECTED (about 2K tokens saved per chat, taste/money rules lost). Applied: false/stale lines fixed in all 5 projects (originals in each memory/archive-2026-12-10 and ~/.claude/lean-drafts), per-chat handoffs ($CLAUDE_JOB_DIR/lane -> CONTINUE-<lane>.md, .now-<lane>.md), staged-only commit scan, speed rules in skills/awesomeharness + ~/.claude/CLAUDE.md. Bash output cap REJECTED: 49 of 111 capped outputs were reopened.
-Next: Intrn PR 607 (CI in 4 lanes, FIX1 dispatched) and PR 605 (AGENTS.md): green CI, then the Intrn chat merges. Deploy-only-when-green comes after 3 green main runs. Ask Ro: make this repo private.
+2026-12-10: lean plan double-checked by 5 auditors and applied; deep pruning REJECTED. Intrn PR 607 (CI in 4 lanes, 26 min instead of 61-92, same cost): Ro approved the merge; head 5c492c121 has main merged in, CI running, chat "intrn 3" merges it when green. PR 605 (AGENTS.md): not approved, rules 10+16 unaudited.
+Next: confirm 607 merged and its first main run is green; after 3 green main runs, propose deploy-only-when-green. Open with Ro: see CONTINUE.md.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
