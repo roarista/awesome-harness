@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """SessionStart(clear) hook — the /clear handoff (context-diet U4).
 
+Chats that share a folder: a lane name in $CLAUDE_JOB_DIR/lane reads CONTINUE-<lane>.md.
+
 Flow: /compact-prep writes .planning/CONTINUE.md, then Ro types /clear. This
 hook injects that file into the fresh session (<48 h old, whole injection
 <=1,500 UTF-8 bytes), so nothing is pasted and no compact summary is paid for.
@@ -17,7 +19,6 @@ import _hookout; _hookout.exit_if_product(); import json
 
 CAP = 1500  # bytes, header included
 MAX_AGE = 48 * 3600
-HEADER = "Resumed after /clear. Handoff from .planning/CONTINUE.md:\n"
 
 
 def root(start):
@@ -33,7 +34,13 @@ def root(start):
 
 
 def block(base):
-    path = os.path.join(base, ".planning", "CONTINUE.md")
+    shared = os.path.join(base, ".planning", "CONTINUE.md")
+    path = _hookout.lane_path(shared)
+    name = _hookout.lane()
+    header = f"Resumed after /clear. Handoff from .planning/{os.path.basename(path)}:\n"
+    if name and path == shared:
+        header = (f"Resumed after /clear. Shared handoff, maybe another chat's; your lane is {name} "
+                  f"(yours goes in .planning/CONTINUE-{name}.md):\n")
     try:
         if time.time() - os.path.getmtime(path) >= MAX_AGE:
             return ""
@@ -41,9 +48,9 @@ def block(base):
             raw = f.read(CAP)
     except OSError:
         return ""
-    budget = CAP - len(HEADER.encode())
+    budget = CAP - len(header.encode())
     text = raw[:budget].decode("utf-8", errors="ignore").strip()
-    return HEADER + text if text else ""
+    return header + text if text else ""
 
 
 def main():

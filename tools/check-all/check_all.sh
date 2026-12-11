@@ -65,7 +65,7 @@ IS_PYTHON=0
 SRC_EXTS=( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.py" -o -name "*.go" -o -name "*.rs" )
 # ponytail: array, NOT a quoted string — word-splitting a string kept the quote
 # chars literal so `-name "node_modules"` never matched and deps were scanned.
-PRUNE_DIRS=( -name node_modules -o -name .git -o -name dist -o -name build -o -name .next -o -name out -o -name vendor -o -name __pycache__ -o -name .venv -o -name venv -o -name .mypy_cache -o -name .pytest_cache -o -name site-packages -o -name .scratch )
+PRUNE_DIRS=( -name node_modules -o -name .git -o -name dist -o -name build -o -name .next -o -name out -o -name vendor -o -name __pycache__ -o -name .venv -o -name venv -o -name .mypy_cache -o -name .pytest_cache -o -name site-packages -o -name .scratch -o -name worktrees -o -name .worktrees -o -name .artifacts )
 
 # ─── Temp dir for per-check logs ───────────────────────────────────────────────
 TMP_BASE="${TMPDIR:-/tmp}/check_all_$$"
@@ -230,6 +230,7 @@ run_dupes
 # wedged. ADVISORY by default: it SUGGESTS (prints findings + why) and never fails
 # the gate. Opt in to blocking with SEMGREP_STRICT=1 if you want it to gate commits.
 LOG_G="$TMP_BASE/semgrep.log"
+SG_EXCLUDES=(--exclude node_modules --exclude .repowise --exclude venv --exclude .venv --exclude dist --exclude build --exclude .next --exclude .scratch --exclude worktrees --exclude .worktrees --exclude .artifacts --exclude .mulch --exclude data --exclude "raw-*" --exclude jina-raw --exclude fetchtmp)
 run_semgrep() {
   if ! command -v semgrep &>/dev/null; then
     _record "semgrep" "skip" 0 "semgrep not on PATH — skipped (optional SAST)"
@@ -238,19 +239,20 @@ run_semgrep() {
   # p/default (not --config auto): auto ERRORS under --metrics=off and requires telemetry;
   # p/default works WITH --metrics=off, so this is genuinely telemetry-free. --severity ERROR =
   # only real bugs/security fail the gate (WARNING/INFO would wedge big repos, e.g. intrn ~2937).
-  (cd "$REPO_DIR" && _timeout_cmd 300 semgrep --config p/default --severity ERROR --metrics=off --error --quiet \
-    --exclude node_modules --exclude .repowise --exclude venv --exclude .venv --exclude dist --exclude build --exclude .next \
-    --exclude .scratch --exclude .mulch --exclude data --exclude "raw-*" --exclude jina-raw --exclude fetchtmp) >"$LOG_G" 2>&1
+  # --fast = commit gate: scan only the staged files (nothing staged = whole repo, as before).
+  local targets=(.) staged_only=0 f
+  if [[ $FAST -eq 1 ]]; then
+    local staged=()
+    while IFS= read -r -d '' f; do staged+=("$f"); done < <(cd "$REPO_DIR" && git diff --cached --relative --name-only -z --diff-filter=ACMRT 2>/dev/null)
+    [[ ${#staged[@]} -gt 0 ]] && targets=("${staged[@]}") && staged_only=1
+  fi
+  (cd "$REPO_DIR" && _timeout_cmd 300 semgrep --config p/default --severity ERROR --metrics=off --error --quiet "${SG_EXCLUDES[@]}" -- "${targets[@]}") >"$LOG_G" 2>&1
   local rc=$?
   # Best-effort second pass: JSON output only, to surface parse-failed (unscanned) files.
   # Never let this affect pass/fail — it only adds an honest count to the summary line.
   local unscanned_note="unscanned-count unknown"
   local LOG_G_JSON="$TMP_BASE/semgrep.json"
-  if (cd "$REPO_DIR" && _timeout_cmd 300 semgrep --config p/default --severity ERROR --metrics=off --quiet --json \
-      --exclude node_modules --exclude .repowise --exclude venv --exclude .venv --exclude dist --exclude build --exclude .next \
-      --exclude .scratch --exclude .mulch --exclude data --exclude "raw-*" --exclude jina-raw --exclude fetchtmp) >"$LOG_G_JSON" 2>/dev/null; then
-    :
-  fi
+  [[ $staged_only -eq 0 ]] && (cd "$REPO_DIR" && _timeout_cmd 300 semgrep --config p/default --severity ERROR --metrics=off --quiet --json "${SG_EXCLUDES[@]}") >"$LOG_G_JSON" 2>/dev/null
   unscanned_note=$(python3 - "$LOG_G_JSON" <<'PYEOF' 2>/dev/null
 import json, sys
 try:
@@ -286,9 +288,7 @@ PYEOF
   local REPO_RULES_DIR="$REPO_DIR/tools/semgrep"
   if [[ -d "$REPO_RULES_DIR" ]]; then
     local LOG_G_REPO_JSON="$TMP_BASE/semgrep-repo-rules.json"
-    (cd "$REPO_DIR" && _timeout_cmd 300 semgrep --config "$REPO_RULES_DIR" --metrics=off --quiet --json \
-        --exclude node_modules --exclude .repowise --exclude venv --exclude .venv --exclude dist --exclude build --exclude .next \
-        --exclude .scratch --exclude .mulch --exclude data --exclude "raw-*" --exclude jina-raw --exclude fetchtmp) >"$LOG_G_REPO_JSON" 2>/dev/null
+    (cd "$REPO_DIR" && _timeout_cmd 300 semgrep --config "$REPO_RULES_DIR" --metrics=off --quiet --json "${SG_EXCLUDES[@]}") >"$LOG_G_REPO_JSON" 2>/dev/null
     local repo_tally
     repo_tally=$(python3 - "$LOG_G_REPO_JSON" <<'PYEOF' 2>/dev/null
 import json, sys

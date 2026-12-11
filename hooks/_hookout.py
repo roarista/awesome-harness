@@ -91,3 +91,23 @@ def sid_of(payload):
 
 if __name__ == "__main__":  # shell hooks: `python3 _hookout.py && exit 0`
     sys.exit(0 if is_product_call() else 1)
+
+
+def lane():
+    """This chat's lane name from $CLAUDE_JOB_DIR/lane ('' if none). The job dir survives /clear."""
+    try:
+        with open(os.path.join(os.environ["CLAUDE_JOB_DIR"], "lane")) as f:
+            name = f.read().strip()
+        return name if len(name) <= 32 and name.replace("-", "").isalnum() else ""
+    except Exception:
+        return ""
+
+
+def lane_path(path):
+    """x.md -> x-<lane>.md (or x.<lane>.md) when this chat has a lane and that file exists; else x.md."""
+    name = lane()
+    for sep in ("-", "."):
+        mine = path[:-3] + sep + name + ".md"
+        if name and os.path.exists(mine):
+            return mine
+    return path

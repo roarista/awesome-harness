@@ -1,12 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
 NORTH STAR: agents that build fast with minimal context; every task to the best builder/auditor on Ro's subscriptions.
-NOW: auditing 5 projects for what agents must read and where time goes.
+NOW: lean plan double-checked and applied; two Intrn PRs waiting for CI.
 BRANCH: main, pushed (old untracked reports in .artifacts are expected).
-DONE: baseline measured; U23 merged; compact-prep no longer tells Ro when to clear.
-NEXT: read .artifacts/agent-reports/opt-{cowboys,virality,intrn,rayovende,consulting}.md (tables and top-5 only). Missing one = agent unfinished or died: relaunch from AUDIT-BRIEF-2026-12-10.md. Then give Ro ONE ranked plan per project: minimal read set, redundant lines to drop, minutes lost per check (Trellis, tests, CI, audit rounds).
-OPEN DECISIONS (Ro): apply the lean harness? (proposal at the end of context-and-time-audit-2026-12-10.md)
-DON'T REDO: re-measuring the baseline; hunting the 12-09 21:00Z jump (CLI, tools, effort, hooks ruled out); naming the real-client-data folder in a prompt (guard blocks it).
-RULES FROM RO: never tell him to clear, wait or come back; prune redundant instructions; agents never ask him.
-POINTERS: .planning/STATE.md, mulch harness.
+DONE: stale/false lines fixed in 5 projects; per-chat handoffs; commit check 5m34 -> 10s; meme script locked down; speed rules.
+NEXT: `gh pr checks 607` in ~/.claude/jobs/be10d9dd/tmp/wt-intrn (unit/CI-LANES). Green: put minutes per lane in the PR body, tell Ro. Red: fix spec .planning/units/CI-LANES.md, re-dispatch --codex --force.
+OPEN DECISIONS (Ro): make awesome-harness private; merge 607/605; delete clean worktrees (84, ~25 GB); client-privacy questions (see last final message).
+DON'T REDO: deep pruning of memories; lowering the Bash output cap; the 12-lane CI (costs more; December is already billed).
+POINTERS: .planning/STATE.md; ~/.claude/lean-drafts; mulch harness.
 ===

@@ -56,7 +56,7 @@ def validate_policy(status):
 
 
 def approved(prompt):
-    ids = set(re.findall(r'\bID:\s*([^\s*]+)', prompt))
+    ids = set(re.findall(r'\bID:\s*([^\s*.,;]+)', prompt))
     if not ids:
         return False
     path = Path(os.environ.get('AGENT_GATE_DECISIONS_PATH',

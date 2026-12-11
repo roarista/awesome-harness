@@ -76,6 +76,8 @@ CHECK_ALL="$AWESOME_HARNESS/tools/check-all/check_all.sh"
 if [ ! -f "$ROOT/.check-all.json" ]; then
   [ $STRICT -eq 1 ] && gate "strict repo (.harness) requires .check-all.json"
   echo "pre-commit: WARN check-all skipped (no .check-all.json)" >&2
+elif ! printf '%s\n' "$STAGED" | grep -qvE '\.(md|jsonl|txt)$|^$'; then
+  echo "pre-commit: check-all skipped (only notes staged)" >&2
 elif [ ! -x "$CHECK_ALL" ] && [ ! -f "$CHECK_ALL" ]; then
   gate "check-all runner not found at $CHECK_ALL - skipped"
 else
@@ -137,10 +139,10 @@ if printf '%s\n' "$STAGED" | grep -qE '\.tsx?$'; then
 fi
 
 # 4. .now.md travels with source changes (strict only): it must be in the index
-# after this commit AND be part of the staged changes
+# after this commit AND be part of the staged changes (a chat with a lane stages .now-<lane>.md)
 if [ $STRICT -eq 1 ] && [ -n "$SRC" ]; then
   git cat-file -e :.now.md 2>/dev/null || gate "strict repo needs a tracked .now.md"
-  printf '%s\n' "$STAGED" | grep -qx '\.now\.md' \
+  printf '%s\n' "$STAGED" | grep -qxE '\.now(-[A-Za-z0-9-]+)?\.md' \
     || gate "update .now.md (NOW/LAST_VERIFIED/NEXT) and stage it"
 fi
 
