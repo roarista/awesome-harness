@@ -44,7 +44,7 @@ State lives in files + git (spec, receipt, mulch, branch), never only in a trans
 U1+U2 first (everything else depends on them). U3 is the speed win; can run in parallel with U1/U2 once U2's spec format exists.
 
 ## One-time setup (Ro)
-1. claude.ai/code -> create a cloud environment per active repo (awesome-harness, Intrnv3, ...):
+1. claude.ai/code -> create a cloud environment per active repo (awesome-harness, ...):
    setup script installs deps (+ trellis/semgrep if needed); network Limited; secrets as network secrets, not env vars.
 2. chatgpt.com/codex -> matching Codex environments; note env ids.
 3. Repos must be pushed to GitHub (they are).

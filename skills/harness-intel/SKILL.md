@@ -18,7 +18,7 @@ Two directions, one discipline: evidence-cited, proposal-only, fit-filtered, nev
 
 ## Mode A — AUDIT (inward: one repo vs reality)
 
-**Inputs:** target repo path (resolve nicknames: intrn -> `~/Downloads/intrn`; Vividlist/Previz -> `~/Downloads/Vividlist`; forclosurehomes -> `~/Downloads/forclosurehomes`; virality -> `~/Downloads/virality-pipeline`). Cross-repo baseline: `~/.claude/projects/-Users-rodrigoarista/memory/global_orchestration_rules.md`.
+**Inputs:** target repo path (resolve nicknames to `~/Downloads/<folder>`). Cross-repo baseline: `~/.claude/projects/-Users-rodrigoarista/memory/global_orchestration_rules.md`.
 
 1. **Scope.** `cd` in, `git status --porcelain | head` (dirty tree = propose now, apply when clean), record branch/worktree.
 2. **Deterministic pre-pass (no agent).** `python3 ~/.claude/tools/check-all/claudemd_drift.py <repo>` (dead doc pointers) and `python3 ~/.claude/tools/claudemd-trim.py <repo>` (KEEP/TRIM/DELETE/STALE-WRONG line classification, propose-only, omit `--refresh` on a live tree). Confirm `<repo>/graphify-out/graph.json` is fresh (`graphify diagnose`); tell the step-3 agent to query it, not cold-grep.
@@ -49,7 +49,7 @@ North star: get Ro out of the loop while keeping quality.
 - **Creators:** route to `youtube-research`/`ytintel` per the PRIMARY/SECONDARY/ADJACENT channel list (Jaymin West `@jaymin-west`, IndyDevDan, Simon Scrapes, etc — full list in prior HARNESS_SCOUT reports; refresh from Ro's @yummapp subs occasionally).
 - **Newsletters:** Gmail MCP search `from:(morningbrew OR "the rundown") newer_than:7d`.
 - **Notion idea inbox:** `📥 Video Inbox` DB, Status=New, grouped by Project.
-- Reuse `deep-research` (or, if the Vividlist symlink is broken, note that and do a bounded direct web fan-out) for heavy web fan-out+verify+synthesis.
+- Reuse `deep-research` (or, if its symlink is broken, note that and do a bounded direct web fan-out) for heavy web fan-out+verify+synthesis.
 - Fit-filter each candidate -> **STEAL** (lift into a hook/skill in ~N lines) / **INTEGRATE** (OSS worth adding, argue dep cost) / **WATCH** (not now) / **NON-FIT** (state the GPU/weights/server blocker).
 
 **Output** `~/Downloads/HARNESS_SCOUT_<date>.md`: Summary -> A. Repetition->automate table -> B. External steal-worthy table (grouped by theme) -> C. Creator intel -> GitHub radar (per area, README-only) -> Ranked "build next" shortlist (top 3-5, one-line why + effort). Report lands in `~/Downloads/`, auto-indexed into memgraph via `~/.claude/tools/memgraph/sources.txt`'s `HARNESS_*` glob.

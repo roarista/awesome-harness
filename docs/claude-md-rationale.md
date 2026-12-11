@@ -8,7 +8,7 @@ History behind the terse rules in `.claude/CLAUDE.md` (moved verbatim 2026-10-03
 node id, `explain` for a node, `path`/`affected` for reach. Measured 2026-08-04
 it is the most-used tool in the harness (288 calls/30d across 6 repos, 76%
 returning real output) and the import graph is genuine here-adjacent repos
-(Vividlist 8,070 import edges, intrn 6,963, virality 5,433). Gotcha: the edge
+(8,070, 6,963 and 5,433 import edges in three repos). Gotcha: the edge
 list is `links` and the field is `relation`, not `type`.
 
 **repowise (CLI only)** survives for exactly two consumers:
@@ -17,7 +17,7 @@ list is `links` and the field is `relation`, not `type`.
 
 **The repowise MCP was removed 2026-08-04** — 23 tool calls in 30 days against
 6.5 KB of this file injected every session, plus a `repowise-augment` hook that
-fired 521 times in 30 days (316 of them in virality) mostly to say the index was
+fired 521 times in 30 days (316 of them in one repo) mostly to say the index was
 stale. `semgrep` answers "all the places"; graphify answers structure.
 
 **Orientation path:** `tools/chains/c0-preflight.sh` first — it reports which
