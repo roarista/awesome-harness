@@ -2,8 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-2026-12-10: lean plan double-checked by 5 auditors and applied; deep pruning REJECTED. Repo stays public, so private reports, audits and archives are now git-ignored (local only) and tracked files name no projects.
-Next: .artifacts/drafts/resume-private.md (git-ignored).
+2026-12-11: this chat is the bottleneck manager (Ro 12-10). Landing rules live in ~/.claude/landing-rules.md; cloud-wait.sh and the dispatch-cloud.sh hang, stale-builder and branch-name fixes are live. Repo stays public: private detail is git-ignored.
+Next: .artifacts/drafts/resume-private.md (git-ignored), then restart the watcher.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
