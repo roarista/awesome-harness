@@ -7,7 +7,6 @@
 #
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
 # origin already has the branch with a commit newer than the spec, unless --force.
-# Prints the cloud-wait.sh command that wakes the owning chat when the builder ends.
 # --status: one line per branch, using its latest dispatch from the last 48h:
 #   QUESTION <branch> <sha> <question> | BLOCKED <branch> <sha> <reason>
 #   PUSHED <branch> <sha> | STALLED <branch> <min> (>30 min) | WAITING <branch> <min>
@@ -135,7 +134,7 @@ PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work o
 PY='import os,pty,re,select,signal,sys,time
 codex=sys.argv[1]=="1"
 wait=float(os.environ.get("DISPATCH_CODEX_WAIT") or "25") if codex else 45
-pid,fd=pty.fork()
+signal.signal(signal.SIGCHLD,signal.SIG_DFL); pid,fd=pty.fork()  # inherited SIG_IGN would make waitpid raise
 if pid==0:
   try: os.execvp(sys.argv[2],sys.argv[2:])
   except OSError as exc:
@@ -153,8 +152,11 @@ while codex or not re.search(rb"session_[A-Za-z0-9]+[^A-Za-z0-9]",buf):
     eof=True
     break
   buf+=d
-try: os.kill(pid,signal.SIGKILL); os.waitpid(pid,0)  # KILL: cannot be ignored
+try: os.kill(pid,signal.SIGKILL)  # KILL: cannot be ignored
 except OSError: pass
+os.close(fd)  # a dying child can hang forever on an open pty, so never wait without a limit
+for _ in range(50):
+  if os.waitpid(pid,os.WNOHANG)[0] or time.sleep(.1): break
 output=buf.decode("utf-8","replace")
 if codex:
   # Strip terminal styling before matching the cloud title, spinner or error.
