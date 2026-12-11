@@ -84,7 +84,7 @@ else
   run_group_timeout "${CHECK_ALL_TIMEOUT:-120}" bash "$CHECK_ALL" "$ROOT" --fast
   rc=$?
   # deliberate (Ro ruling): a timeout WARNs and passes even in strict repos;
-  # blocking slow repos breeds --no-verify (seen in 22% of virality commits)
+  # blocking slow repos breeds --no-verify (seen in 22% of one repo's commits)
   if [ $rc -eq 142 ]; then
     echo "pre-commit: WARN check-all timed out after ${CHECK_ALL_TIMEOUT:-120}s - passing anyway" >&2
     echo "pre-commit: COMMITTABLE (check-all timed out) - UNVERIFIED" >&2

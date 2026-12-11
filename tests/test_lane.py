@@ -35,12 +35,12 @@ class Lane(unittest.TestCase):
         self.assertIn("sharedcont", self.clear()); self.assertIn("sharednow", self.prompt())
 
     def test_own_lane_only(self):
-        self.lane("litigio")
-        self.put(".planning/CONTINUE-litigio.md", "minecont"); self.put(".now-litigio.md", "NOW: minenow")
+        self.lane("lane1")
+        self.put(".planning/CONTINUE-lane1.md", "minecont"); self.put(".now-lane1.md", "NOW: minenow")
         c, p, s = self.clear(), self.prompt(), self.start()
         self.assertIn("minecont", c); self.assertNotIn("sharedcont", c)
         self.assertIn("minenow", p); self.assertNotIn("sharednow", p)
-        self.assertIn("CONTINUE-litigio.md", s); self.assertIn("minenow", s)
+        self.assertIn("CONTINUE-lane1.md", s); self.assertIn("minenow", s)
 
     def test_dot_names(self):
         self.lane("f2"); self.put(".planning/CONTINUE.f2.md", "dotcont")

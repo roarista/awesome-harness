@@ -9,7 +9,7 @@ TEMP_ROOTS = ("/private/var/folders/", "/var/folders/", "/private/tmp/", "/tmp/"
 
 
 def is_product_call(env=None):
-    """True for a headless `claude -p` fired by PRODUCT code (virality etc.), not Ro's work.
+    """True for a headless `claude -p` fired by PRODUCT code (a pipeline etc.), not Ro's work.
 
     Measured 2026-10-03 (docs/audits/2026-10-02/rule-value-audit.md §3): 8,233 of
     those sessions in 45d, every one CLAUDE_CODE_ENTRYPOINT=sdk-cli with cwd under a

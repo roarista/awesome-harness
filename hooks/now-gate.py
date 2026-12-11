@@ -2,7 +2,7 @@
 """PreToolUse hook — keep `.now.md` tiny so the turn-injector can actually show it.
 
 northstar-inject reads `.now.md` every turn but truncates at 800 chars, so a
-`.now.md` that grew to 70 lines (Vividlist did) is 97% invisible — the live NOW
+`.now.md` that grew to 70 lines (one did) is 97% invisible — the live NOW
 step is buried. For a Write to `.now.md` (where the resulting content is fully
 known via tool_input.content) an oversized result is flagged (process_event ->
 BLOCK) but EMITTED AS ADVICE: blocking was never measured (2026-10-03 audit, Ro's
