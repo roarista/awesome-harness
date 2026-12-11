@@ -7,6 +7,7 @@
 #
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
 # origin already has the branch with a commit newer than the spec, unless --force.
+# Prints the cloud-wait.sh command that wakes the owning chat when the builder ends.
 # --status: one line per branch, using its latest dispatch from the last 48h:
 #   QUESTION <branch> <sha> <question> | BLOCKED <branch> <sha> <reason>
 #   PUSHED <branch> <sha> | STALLED <branch> <min> (>30 min) | WAITING <branch> <min>
@@ -129,7 +130,7 @@ if [[ -n "$rsha" && "$FORCE" -eq 0 ]]; then
     exit 4
   fi
 fi
-PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work on branch $BRANCH, create it if missing, push it. Rules: the repo's CLAUDE.md or .claude/CLAUDE.md if present. You are done only after \`git push -u origin $BRANCH\` succeeds; then print the pushed SHA and the VERIFY output. If blocked, commit what you have, push, and put BLOCKED: <reason> in the last commit message. Never ask a human or wait for one: no questions, no approval requests, never end a turn waiting for input. For an open question pick the most reversible option, write ASSUMPTION: <choice> in the commit message, and keep going. Only if you cannot continue at all (needs a secret, paid spend, production access, or the spec contradicts itself): commit, push, and make the last commit message start with QUESTION: <one question> DEFAULT: <what you would do>. The orchestrator answers in the spec and re-dispatches."
+PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work on branch $BRANCH, create it if missing, push it. Rules: the repo's CLAUDE.md or .claude/CLAUDE.md if present. You are done only after \`git push -u origin $BRANCH\` succeeds; then print the pushed SHA and the VERIFY output. When finished, make the last commit message contain a line starting READY: <one line>. Cloud limits: sign-in challenges, browser downloads and tight timing checks can fail only because of the cloud. Run each such failing test 3 times on your branch and 3 times on plain main in this session. Fails on main too: not a block, finish and name it after READY as UNTESTED. Fails only on your branch: real, fix it. If blocked, commit what you have, push, and put BLOCKED: <reason> in the last commit message. Never ask a human or wait for one: no questions, no approval requests, never end a turn waiting for input. For an open question pick the most reversible option, write ASSUMPTION: <choice> in the commit message, and keep going. Only if you cannot continue at all (needs a secret, paid spend, production access, or the spec contradicts itself): commit, push, and make the last commit message start with QUESTION: <one question> DEFAULT: <what you would do>. The orchestrator answers in the spec and re-dispatches."
 
 PY='import os,pty,re,select,signal,sys,time
 codex=sys.argv[1]=="1"
@@ -194,3 +195,4 @@ fi
 line="- $ts $id $SPEC"
 echo "$line" >> .artifacts/cloud-dispatch.log
 echo "$line"
+echo "NEXT: run in the background, its exit wakes you: $(dirname "$0")/cloud-wait.sh $BRANCH ${rsha:-none}" >&2
