@@ -450,7 +450,7 @@ def main():
         else:
             # Rank globally across eligible languages instead of a flat
             # per-language top-5 -- a flat allocation drops a genuinely
-            # bigger hub (e.g. intrn's #6 lib/cache.ts, 36 importers) in
+            # bigger hub (e.g. one app's #6 lib/cache.ts, 36 importers) in
             # favor of low-importer rows from a language with fewer hubs.
             eligible_exts = {ext for ext, pct in lang_pct.items() if pct >= 15.0}
             global_items = [

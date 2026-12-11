@@ -1,5 +1,5 @@
 # reuse-retry.yaml — P2: "agent re-implements something the repo already has".
-# Ground truth: virality-pipeline contains 6 independent hand-rolled retry/backoff
+# Ground truth: a large repo contains 6 independent hand-rolled retry/backoff
 # loops plus 3 separately-named _retry_* helpers, while `tenacity>=9.0` sits declared
 # in pyproject.toml and imported zero times.
 # This is an ENUMERATION rule (severity INFO), not a lint. A hit is a REUSE candidate.

@@ -24,7 +24,7 @@ export SEMGREP_SEND_METRICS=off SEMGREP_ENABLE_VERSION_CHECK=0
 
 # Shared exclusions. `.claude/worktrees` matters: stale agent worktrees contain full
 # copies of the tree and will make a dead dependency look alive (measured: `tenacity`
-# in virality-pipeline shows 3 imports, all inside abandoned worktrees, 0 in the live tree).
+# in a large repo shows 3 imports, all inside abandoned worktrees, 0 in the live tree).
 # NOTE: .claude is deliberately NOT excluded — it holds CLAUDE.md, which is
 # load-bearing instruction content, not generated/vendor output. Excluding it
 # silently hid the repo's own instruction file from every search route.

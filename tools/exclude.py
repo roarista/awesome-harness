@@ -3,7 +3,7 @@
 Two classes, so they can never silently diverge again:
 - ALWAYS_EXCLUDE: never source, no matter how deep -- test/build/dep dirs.
 - TOP_LEVEL_EXCLUDE: ambiguous names (real code when nested, e.g.
-  virality's src/originated/research/ is 2058 LOC of live pipeline) --
+  one repo's src/originated/research/ is 2058 LOC of live pipeline) --
   only excluded when they are the top-level path component.
 """
 

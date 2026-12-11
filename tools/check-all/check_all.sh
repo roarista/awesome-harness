@@ -238,7 +238,7 @@ run_semgrep() {
   fi
   # p/default (not --config auto): auto ERRORS under --metrics=off and requires telemetry;
   # p/default works WITH --metrics=off, so this is genuinely telemetry-free. --severity ERROR =
-  # only real bugs/security fail the gate (WARNING/INFO would wedge big repos, e.g. intrn ~2937).
+  # only real bugs/security fail the gate (WARNING/INFO would wedge big repos, e.g. one at ~2937).
   # --fast = commit gate: scan only the staged files (nothing staged = whole repo, as before).
   local targets=(.) staged_only=0 f
   if [[ $FAST -eq 1 ]]; then

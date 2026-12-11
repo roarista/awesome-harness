@@ -1,6 +1,6 @@
 # fragile-config.yaml — config that fails at runtime instead of at load time.
 # Justified by history: these repos read API keys / paths out of the environment in
-# ~11 modules of virality-pipeline. A bare os.environ["X"] raises KeyError deep inside
+# ~11 modules of one repo. A bare os.environ["X"] raises KeyError deep inside
 # a pipeline run, hours in, instead of failing the preflight.
 rules:
   - id: env-var-no-default

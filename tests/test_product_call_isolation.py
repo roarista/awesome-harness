@@ -112,7 +112,7 @@ class ProductCallIsolation(unittest.TestCase):
     def setUpClass(cls):
         cls.hooks = registered()
         cls.guarded, cls.stripped = copy_hooks(False), copy_hooks(True)
-        cls.tmp_cwd = tempfile.mkdtemp(prefix="pc-cwd-")  # /var/folders/... like virality
+        cls.tmp_cwd = tempfile.mkdtemp(prefix="pc-cwd-")  # /var/folders/... like a pipeline
 
     @classmethod
     def tearDownClass(cls):

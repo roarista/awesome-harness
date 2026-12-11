@@ -44,13 +44,12 @@ import claudemd_drift as drift  # noqa: E402  (reuse: path candidate + existence
 OUTDIR = Path.home() / "engineering-harness" / "reports" / "claudemd-trim"
 CODEX = Path.home() / ".npm-global" / "bin" / "codex"   # absolute: launchd PATH lacks it
 GRAPHIFY = Path.home() / ".local" / "bin" / "graphify"
-DEFAULT_REPOS = [
-    Path.home() / "Downloads" / "Vividlist",
-    Path.home() / "Downloads" / "intrn",
-    Path.home() / "Downloads" / "virality-pipeline",
-    Path.home() / "Downloads" / "forclosurehomes",
-    Path.home() / "Downloads" / "awesome-harness",
-]
+try:  # private repo names stay out of this public file: one folder per line, # comments ok
+    _names = (Path.home() / ".claude" / "claudemd-trim-repos.txt").read_text().splitlines()
+except OSError:
+    _names = []
+_names = [n.strip() for n in _names if n.strip() and not n.startswith("#")] or ["awesome-harness"]
+DEFAULT_REPOS = [Path.home() / "Downloads" / n for n in _names]
 # Always-loaded docs a CLAUDE.md line may be duplicating.
 OVERLAP_DOCS = [
     Path.home() / ".claude" / "CLAUDE.md",
@@ -456,7 +455,7 @@ def _selftest() -> int:
 
         # the write guard cannot be talked into touching a CLAUDE.md
         try:
-            _write_report("../../Downloads/Vividlist/CLAUDE.md", "pwned")
+            _write_report("../../Downloads/some-repo/CLAUDE.md", "pwned")
             ok = False
             print("write guard    -> ESCAPED (BAD)")
         except RuntimeError as e:
