@@ -37,7 +37,9 @@ error.log
 .artifacts/cloud-dispatch.log
 .pytest_cache/
 
-# this repo is public: drafts and audits that quote private projects stay local
-.artifacts/drafts/
-.artifacts/agent-reports/opt-*.md
-.artifacts/agent-reports/u24-*.md
+# this repo is public: anything naming private projects stays local
+.artifacts/
+docs/audits/
+docs/plans/2026-10-03-context-diet.md
+.planning/archive/
+.planning/STATE-ARCHIVE*.md
