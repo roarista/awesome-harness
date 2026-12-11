@@ -47,7 +47,7 @@ if [[ "$CODEX" -eq 1 ]]; then
   fi
 fi
 
-spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^),[:space:]]*\).*/\1/p'; }  # first token only
+spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^),;[:space:]]*\).*/\1/p'; }  # first token only
 # age in seconds of an ISO-8601 UTC stamp (python3 stdlib: same on BSD/GNU date)
 age_s() { python3 -c 'import sys,time,calendar as c; print(int(time.time())-c.timegm(time.strptime(sys.argv[1],"%Y-%m-%dT%H:%M:%SZ")))' "$1" 2>/dev/null; }
 
