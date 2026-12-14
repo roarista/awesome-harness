@@ -10,6 +10,9 @@
 # --status: one line per branch, using its latest dispatch from the last 48h:
 #   QUESTION <branch> <sha> <question> | BLOCKED <branch> <sha> <reason>
 #   PUSHED <branch> <sha> | STALLED <branch> <min> (>30 min) | WAITING <branch> <min>
+#   SILENT <branch> <min>: pushed, not READY, no push for >20 min (re-dispatch --force)
+# A branch already merged into origin/main is not listed.
+# Reads the dispatch logs of every worktree of this repo.
 #
 # Requires the spec committed and the branch pushed (cloud clones the PUSHED
 # branch), else exit 3. The Python PTY launcher runs Claude or Codex with
@@ -52,35 +55,7 @@ spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^),;[:space:]]*\).*/\1/
 age_s() { python3 -c 'import sys,time,calendar as c; print(int(time.time())-c.timegm(time.strptime(sys.argv[1],"%Y-%m-%dT%H:%M:%SZ")))' "$1" 2>/dev/null; }
 
 # --- status mode: dispatched builder outcomes and pending work -------------
-if [[ "$STATUS" -eq 1 ]]; then
-  LOG=.artifacts/cloud-dispatch.log
-  [[ -f "$LOG" ]] || exit 0
-  remote="$(git ls-remote origin 'refs/heads/*')" || { echo "git ls-remote origin failed" >&2; exit 1; }
-  while read -r _ ts _id spec _rest; do
-    age="$(age_s "$ts")" || continue
-    [[ -n "$age" && "$age" -le 172800 && -f "$spec" ]] || continue
-    br="$(spec_branch "$spec")"; [[ -n "$br" ]] || continue
-    min=$((age / 60))
-    rsha="$(printf '%s\n' "$remote" | awk -v r="refs/heads/$br" '$2==r {print $1}')"
-    if [[ -n "$rsha" ]]; then
-      state="PUSHED $br $rsha"
-      if git cat-file -e "$rsha" 2>/dev/null || git fetch -q origin "refs/heads/$br" 2>/dev/null; then
-        message="$(git log -1 --format=%B "$rsha" 2>/dev/null || true)"
-        state="$(printf '%s\n' "$message" | awk -v br="$br" -v sha="$rsha" '
-          /^QUESTION:/ { sub(/^QUESTION:[[:blank:]]*/, ""); print "QUESTION", br, sha, $0; found=1; exit }
-          /^BLOCKED:/ && !blocked { sub(/^BLOCKED:[[:blank:]]*/, ""); reason=$0; blocked=1 }
-          END {
-            if (!found && blocked) print "BLOCKED", br, sha, reason
-            if (!found && !blocked) print "PUSHED", br, sha
-          }')"
-      fi
-      printf '%s\n' "$state"
-    elif [[ "$min" -gt 30 ]]; then echo "STALLED $br $min"
-    else echo "WAITING $br $min"; fi
-  done < "$LOG" | awk '{ line[NR]=$0; branch[NR]=$2; latest[$2]=NR }
-    END { for (i=1; i<=NR; i++) if (latest[branch[i]]==i) print line[i] }'
-  exit 0
-fi
+[[ "$STATUS" -eq 1 ]] && exec bash "$(dirname "$0")/dispatch-status.sh"
 
 if [[ -z "$SPEC" || ! -f "$SPEC" ]]; then
   echo "usage: dispatch-cloud.sh <spec.md> [--codex] [--dry-run] [--force] | --status" >&2
@@ -129,7 +104,7 @@ if [[ -n "$rsha" && "$FORCE" -eq 0 ]]; then
     exit 4
   fi
 fi
-PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work on branch $BRANCH, create it if missing, push it. Rules: the repo's CLAUDE.md or .claude/CLAUDE.md if present. You are done only after \`git push -u origin $BRANCH\` succeeds; then print the pushed SHA and the VERIFY output. When finished, make the last commit message contain a line starting READY: <one line>. Before every push, git fetch origin $BRANCH: if $SPEC there no longer has SPEC-SHA, a newer builder owns the branch, so do not push to it; push your work to $BRANCH-old-${SHA:0:8} instead and stop. Cloud limits: sign-in challenges, browser downloads and tight timing checks can fail only because of the cloud. Run each such failing test 3 times on your branch and 3 times on plain main in this session. Fails on main too: not a block, finish and name it after READY as UNTESTED. Fails only on your branch: real, fix it. If blocked, commit what you have, push, and put BLOCKED: <reason> in the last commit message. Never ask a human or wait for one: no questions, no approval requests, never end a turn waiting for input. For an open question pick the most reversible option, write ASSUMPTION: <choice> in the commit message, and keep going. Only if you cannot continue at all (needs a secret, paid spend, production access, or the spec contradicts itself): commit, push, and make the last commit message start with QUESTION: <one question> DEFAULT: <what you would do>. The orchestrator answers in the spec and re-dispatches."
+PROMPT="Read and execute the unit spec at $SPEC exactly (SPEC-SHA: $SHA). Work on branch $BRANCH, create it if missing, push it. Rules: the repo's CLAUDE.md or .claude/CLAUDE.md if present. You are done only after \`git push -u origin $BRANCH\` succeeds; then print the pushed SHA and the VERIFY output. When finished, make the last commit message contain a line starting READY: <one line>. Before every push, git fetch origin $BRANCH: if $SPEC there no longer has SPEC-SHA, a newer builder owns the branch, so do not push to it; push your work to $BRANCH-old-${SHA:0:8} instead and stop. Cloud limits: sign-in challenges, browser downloads and tight timing checks can fail only because of the cloud. Run each such failing test ONCE on plain main in this session (never rerun it there); only if it passes on main, rerun it up to 2 more times on your branch. Fails on main too: not a block, finish and name it after READY as UNTESTED. Fails only on your branch: real, fix it. If blocked, commit what you have, push, and put BLOCKED: <reason> in the last commit message. Push a commit starting STATUS: <step done, what runs next> after each CHANGE step and at least every 15 min, including during long checks, so silence means stuck. A STATUS push is not the end: keep working in the same turn until the last commit says READY, BLOCKED or QUESTION. Never ask a human or wait for one: no questions, no approval requests, never end a turn waiting for input. For an open question pick the most reversible option, write ASSUMPTION: <choice> in the commit message, and keep going. Only if you cannot continue at all (needs a secret, paid spend, production access, or the spec contradicts itself): commit, push, and make the last commit message start with QUESTION: <one question> DEFAULT: <what you would do>. The orchestrator answers in the spec and re-dispatches."
 
 PY='import os,pty,re,select,signal,sys,time
 codex=sys.argv[1]=="1"
@@ -172,9 +147,9 @@ if codex:
     sys.exit(1)
 else:
   sys.stdout.write(output)'
-BIN="${DISPATCH_CLAUDE_BIN:-claude}"
-if [[ "$CODEX" -eq 1 ]]; then BIN="${DISPATCH_CODEX_BIN:-codex}"; fi
-CMD=(python3 -c "$PY" "$CODEX" "$BIN" --cloud "$PROMPT")
+BIN="${DISPATCH_CLAUDE_BIN:-claude}"; EFFORT=(--effort "${DISPATCH_EFFORT-high}"); [[ -n "${DISPATCH_EFFORT-high}" ]] || EFFORT=()  # DISPATCH_EFFORT= : CLI default
+if [[ "$CODEX" -eq 1 ]]; then BIN="${DISPATCH_CODEX_BIN:-codex}"; EFFORT=(); fi
+CMD=(python3 -c "$PY" "$CODEX" "$BIN" ${EFFORT[@]+"${EFFORT[@]}"} --cloud "$PROMPT")
 
 if [[ "$DRY" -eq 1 ]]; then
   printf '%q ' "${CMD[@]}"; echo
