@@ -26,7 +26,11 @@ SHA="$(sha256sum "$SPEC" | awk '{print $1}')"
 
 # 1. dry-run (claude path) prints the launch command with sha + branch
 out="$(bash "$SCRIPT" "$SPEC" --dry-run)"
-[[ "$out" == python3\ -c\ * && "$out" == *claude\ --cloud* ]] && ok "dry-run pty launcher command" || bad "dry-run claude command: $out"
+[[ "$out" == python3\ -c\ * && "$out" == *claude\ --effort\ high\ --cloud* ]] && ok "dry-run pty launcher command, effort high" || bad "dry-run claude command: $out"
+out="$(DISPATCH_EFFORT= bash "$SCRIPT" "$SPEC" --dry-run)"
+[[ "$out" == *claude\ --cloud* ]] && ok "DISPATCH_EFFORT= drops --effort" || bad "empty effort: $out"
+out="$(bash "$SCRIPT" "$SPEC" --dry-run --codex)"
+[[ "$out" != *--effort* ]] && ok "codex gets no --effort" || bad "codex effort: $out"
 [[ "$out" == *"$SHA"* ]] && ok "dry-run includes SPEC-SHA" || bad "dry-run missing sha: $out"
 [[ "$out" == *unit/UX-demo* ]] && ok "dry-run includes branch" || bad "dry-run missing branch: $out"
 p="${out//\\/}"; [[ "$p" == *"git push -u origin unit/UX-demo"* && "$p" == *BLOCKED:* && "$p" != *'~/.claude/CLAUDE.md'* ]] && ok "prompt has push gate, repo rules" || bad "prompt: $out"
@@ -205,5 +209,54 @@ rsha="$(git -C "$TMP/builder" rev-parse HEAD)"
 out="$(bash "$SCRIPT" --status)"
 [[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-demo"')" == "QUESTION unit/UX-demo $rsha which db? DEFAULT: sqlite" ]] &&
   ok "--status QUESTION" || bad "status question: $out"
+
+# 11. SILENT: pushed, not READY, quiet >20 min; logs from another worktree are read too
+git clone -q -b unit/UX-demo "$TMP/remote.git" "$TMP/b2"
+GIT_COMMITTER_DATE="@$(( $(date +%s) - 3000 )) +0000" git -C "$TMP/b2" -c user.name=test -c user.email=t@example.com \
+  commit -q --allow-empty -m 'STATUS: step 1'
+git -C "$TMP/b2" push -q -f
+git worktree add -q "$TMP/wt 2" HEAD 2>/dev/null  # a space in the path must not drop its log
+mkdir -p "$TMP/wt 2/.artifacts"; mv .artifacts/cloud-dispatch.log "$TMP/wt 2/.artifacts/"
+echo "- $(iso 3600) session_E $SPEC" > "$TMP/wt 2/.artifacts/cloud-dispatch.log"
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-demo"')" == "SILENT unit/UX-demo 50" ]] &&
+  ok "--status SILENT from another worktree's log" || bad "status silent: $out"
+git -C "$TMP/b2" -c user.name=test -c user.email=t@example.com commit -q --allow-empty -m 'READY: done'
+git -C "$TMP/b2" push -q
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-demo" {print $1}')" == "PUSHED" ]] &&
+  ok "--status READY is not SILENT" || bad "status ready: $out"
+
+git -C "$TMP/b2" push -q origin HEAD:main -f
+out="$(bash "$SCRIPT" --status)"
+[[ "$out" != *unit/UX-demo* ]] && ok "--status skips a branch already in main" || bad "status landed: $out"
+
+# 12. STRANDED: builder pushed to <branch>-old-<sha> after the latest dispatch, nothing newer on <branch>
+printf '# UX-str (branch: unit/UX-str)\n' > .planning/units/UX-str.md
+git -C "$TMP/b2" checkout -q -b str
+GIT_COMMITTER_DATE="@$(( $(date +%s) - 3000 )) +0000" git -C "$TMP/b2" -c user.name=test -c user.email=t@example.com \
+  commit -q --allow-empty -m 'STATUS: step 1'
+git -C "$TMP/b2" push -q origin str:refs/heads/unit/UX-str
+GIT_COMMITTER_DATE="@$(( $(date +%s) - 1200 )) +0000" git -C "$TMP/b2" -c user.name=test -c user.email=t@example.com \
+  commit -q --allow-empty -m 'STATUS: step 2'
+git -C "$TMP/b2" push -q origin str:refs/heads/unit/UX-str-old-abcd1234
+echo "- $(iso 3600) session_F .planning/units/UX-str.md" > .artifacts/cloud-dispatch.log
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-str" {print $1, $3}')" == "STRANDED unit/UX-str-old-abcd1234" ]] &&
+  ok "--status STRANDED on a newer -old- push" || bad "status stranded: $out"
+echo "- $(iso 10) session_G .planning/units/UX-str.md" >> .artifacts/cloud-dispatch.log
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-str" {print $1}')" == "PUSHED" ]] &&
+  ok "--status not STRANDED after a newer --force dispatch" || bad "status re-dispatched: $out"
+
+git -C "$TMP/b2" checkout -q -b str2 str
+git -C "$TMP/b2" -c user.name=test -c user.email=t@example.com commit -q --allow-empty -m 'QUESTION: which? DEFAULT: a'
+git -C "$TMP/b2" push -q -f origin str2:refs/heads/unit/UX-str
+GIT_COMMITTER_DATE="@$(( $(date +%s) + 60 )) +0000" git -C "$TMP/b2" -c user.name=test -c user.email=t@example.com \
+  commit -q --allow-empty -m 'STATUS: later old push'
+git -C "$TMP/b2" push -q -f origin str2:refs/heads/unit/UX-str-old-abcd1234
+out="$(bash "$SCRIPT" --status)"
+[[ "$(printf '%s\n' "$out" | awk '$2=="unit/UX-str" {print $1}')" == "QUESTION" ]] &&
+  ok "--status STRANDED never hides a QUESTION" || bad "status question kept: $out"
 
 [[ "$fail" -eq 0 ]] && echo "ALL PASS" || { echo "SOME FAILED"; exit 1; }

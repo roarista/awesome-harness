@@ -19,5 +19,7 @@ check "old marker does not wake it" "$(CLOUD_WAIT_SILENT=0 bash "$W" unit/N)" "S
 check "push without marker goes quiet" "$(b=$(git ls-remote origin refs/heads/unit/X | cut -f1); push plain; CLOUD_WAIT_QUIET=0 bash "$W" unit/X "$b")" "QUIET unit/X *"
 mkdir "$TMP/bin"; printf '#!/bin/bash\nif [[ "$1" == fetch && ! -e "%s" ]]; then touch "%s"; exit 1; fi\nexec "%s" "$@"\n' "$TMP/failed" "$TMP/failed" "$(command -v git)" > "$TMP/bin/git"; chmod +x "$TMP/bin/git"
 check "failed fetch is retried" "$(b=$(git ls-remote origin refs/heads/unit/X | cut -f1); push "READY: later"; PATH="$TMP/bin:$PATH" bash "$W" unit/X "$b")" "READY unit/X * later"
+check "branch missing on origin is loud" "$(bash "$W" unit/NOPE abc123 2>&1; echo $?)" "NOBRANCH unit/NOPE*2"
+check "-C watches another repo" "$(cd /; bash "$W" -C "$TMP/a" unit/N none)" "READY unit/N * new"
 git remote set-url origin "$TMP/missing.git"; check "offline start is an error" "$(bash "$W" unit/X 2>/dev/null; echo $?)" "1"
 exit $fail
