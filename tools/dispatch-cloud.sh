@@ -2,7 +2,8 @@
 # dispatch-cloud.sh — send a unit spec to a cloud builder (Claude or Codex).
 #
 # Usage:
-#   tools/dispatch-cloud.sh <spec.md> [--codex] [--dry-run] [--force]
+#   tools/dispatch-cloud.sh <spec.md> [--codex|--claude] [--dry-run] [--force]
+#   Default is Codex (Ro 12-15); Claude needs --claude or "CLAUDE-BUILD: <why>" in the spec.
 #   tools/dispatch-cloud.sh --status
 #
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
@@ -23,6 +24,7 @@ set -euo pipefail
 
 SPEC=""
 CODEX=0
+CLAUDE=0
 DRY=0
 FORCE=0
 STATUS=0
@@ -34,6 +36,7 @@ while [[ $# -gt 0 ]]; do
         exit 2
       fi
       CODEX=1; shift ;;
+    --claude) CLAUDE=1; shift ;;
     --dry-run) DRY=1; shift ;;
     --force) FORCE=1; shift ;;
     --status) STATUS=1; shift ;;
@@ -41,6 +44,10 @@ while [[ $# -gt 0 ]]; do
     *) SPEC="$1"; shift ;;
   esac
 done
+
+# Codex first (Ro 12-15): Codex unless --claude or the spec says CLAUDE-BUILD: <why>.
+if [[ "$STATUS" -eq 0 && "$CLAUDE" -eq 0 ]] && ! grep -q "CLAUDE-BUILD:" "$SPEC" 2>/dev/null; then CODEX=1; fi
+if [[ "$CLAUDE" -eq 1 ]]; then CODEX=0; fi
 
 if [[ "$CODEX" -eq 1 ]]; then
   wait_value="${DISPATCH_CODEX_WAIT:-25}"
