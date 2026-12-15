@@ -2,7 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-Flow manager for project chats. Tracker: project RO-TRACKER.md (see CONTINUE.md). Codex-first enforced (dispatch-cloud default, landing-rules, Codex env install script). Next: relay worker rebuild units, Claude sign-in for trial half, STT-LOCAL deploy, first-recipient send in business hours.
+Flow mgr for project chats (12-15 late). Ro FOCUS: worker + email sending only; other lanes parked. Codex builds, Claude cloud env runs gates (permanent; landing-rules.md). Next: relay lane ETAs; Ro approves Google video then Claude uploads + submits. Details: .planning/CONTINUE.md (local).
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
