@@ -2,9 +2,10 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-16 ~04:30Z: flow mgr for Intrn. Worker LIVE 65e3fb709 (#921,#932,#934-936,#938,#939; 6 Fly boxes). Trial hold ended (Ro). Research rebuild per Intrnv3/.planning/NORTH-STAR-RESEARCH.md (FINAL; option A: every page read via the extension); ledger RESEARCH-LEDGER-1216.md; i3 owns it: P1 #941 + P2 #940 merged, P3/R4/R1/R9 on Codex, MAIN-REDS-1216 in audit (mostly env-only), MAIN-TRELLIS-52 next.
-- Call consent (Ro): none at signup; small notice on Meeting Helper page; remove runner WAV path; f4 specs it. Resume tailoring is coded (apps/worker/src/apply/packet/advance.ts:32,122); prod use unverified.
-- Read Intrn code only via origin/main (local tree is stale). Board: Intrnv3/.planning/RO-TRACKER.md FLOW BOARD; the 15m sweep cron is session-only.
+- 12-16 ~11:45Z: flow mgr for Intrn (15m sweep cron is session-only: re-create). Merged today: #943 P3, #944 consent, #945 main reds, #946 R4, #947 hero, #948 RESUME-FALLBACK-VISIBLE (mine), #951 settings small fixes, #952 SETTINGS-EXT-LIVE.
+- UI test lanes (Ro): i2 = email/setup, f2 = apply/research. Feature list + findings log: Intrnv3/.planning/FEATURE-LIST-1216.md. Live findings: tailor ships master (cause resume_title_invalid), answers used first-run facts, Start application no-op; f2 fixing (APPLY-START-NOOP, ANSWERS-WRONG-FACTS in landcheck; TAILOR-SHIPS-MASTER re-dispatched 08:55Z PT).
+- Mine: EMAIL-FIND-HEALTH FIX 1 building (cap 57014 retries at 5, no-double-charge test); old LANDCHECK-EMAIL-FIND-HEALTH ran on pre-fix head: re-run after READY, Claude fix check, then merge.
+- Apply plan DRAFT awaiting Ro: Intrnv3/.planning/NORTH-STAR-APPLY-DRAFT.md (map: .artifacts/agent-reports/internet-kinds-map-1216.md).
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
