@@ -2,9 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-16 ~01:20Z: flow mgr. Google gmail.send review SUBMITTED (under review; video unlisted). Ro signed in 4:57 PM PT; trial RUN 1-8 running (msgs in ~/.claude/jobs/842ec728/tmp/trial-msgs-1215.txt). i3 guard cancels worker auto-builds during runs; one worker batch after.
-- Rules learned: merge on green, no self-imposed windows; gates parallel w/ audits; agent fan-out lives in system prompt (memory agent-behavior-in-system-prompt-1215).
-- Board: Intrnv3/.planning/RO-TRACKER.md FLOW BOARD (15m cron sweep, session-only).
+- 12-16 ~04:30Z: flow mgr for Intrn. Worker LIVE 65e3fb709 (#921,#932,#934-936,#938,#939; 6 Fly boxes). Trial hold ended (Ro). Research rebuild per Intrnv3/.planning/NORTH-STAR-RESEARCH.md (FINAL; option A: every page read via the extension); ledger RESEARCH-LEDGER-1216.md; i3 owns it: P1 #941 + P2 #940 merged, P3/R4/R1/R9 on Codex, MAIN-REDS-1216 in audit (mostly env-only), MAIN-TRELLIS-52 next.
+- Call consent (Ro): none at signup; small notice on Meeting Helper page; remove runner WAV path; f4 specs it. Resume tailoring is coded (apps/worker/src/apply/packet/advance.ts:32,122); prod use unverified.
+- Read Intrn code only via origin/main (local tree is stale). Board: Intrnv3/.planning/RO-TRACKER.md FLOW BOARD; the 15m sweep cron is session-only.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
