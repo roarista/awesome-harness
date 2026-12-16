@@ -2,10 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-16 ~11:45Z: flow mgr for Intrn (15m sweep cron is session-only: re-create). Merged today: #943 P3, #944 consent, #945 main reds, #946 R4, #947 hero, #948 RESUME-FALLBACK-VISIBLE (mine), #951 settings small fixes, #952 SETTINGS-EXT-LIVE.
-- UI test lanes (Ro): i2 = email/setup, f2 = apply/research. Feature list + findings log: Intrnv3/.planning/FEATURE-LIST-1216.md. Live findings: tailor ships master (cause resume_title_invalid), answers used first-run facts, Start application no-op; f2 fixing (APPLY-START-NOOP, ANSWERS-WRONG-FACTS in landcheck; TAILOR-SHIPS-MASTER re-dispatched 08:55Z PT).
-- Mine: EMAIL-FIND-HEALTH FIX 1 building (cap 57014 retries at 5, no-double-charge test); old LANDCHECK-EMAIL-FIND-HEALTH ran on pre-fix head: re-run after READY, Claude fix check, then merge.
-- Apply plan DRAFT awaiting Ro: Intrnv3/.planning/NORTH-STAR-APPLY-DRAFT.md (map: .artifacts/agent-reports/internet-kinds-map-1216.md).
+Flow mgr Intrn, night 12-16 (Codex-only; Codex 0% REACHED, waits for Ro reset in the Codex app). Merged tonight #959-#980: R1 research.run live + RUNNER-0118 + R67 needs-queue + frozen-now (#975) + fenced-box (#980) fixes; planner verified correct (6a12bf51 fully researched). Tailor #966/#970 merged but LIVE FAIL (resume_title_invalid; TAILOR-TITLE-LIVE + TAILOR-FACTS-OVERRIDE specs queued). EMAIL-FIND-HEALTH FIX 3 (=FIX 1 + comment) landcheck stalled on quota. Board: Intrnv3/.planning/RO-TRACKER.md (local only). Ro morning list on board.
+Next: on reset, post-reset queue: EMAIL-FIND-HEALTH landcheck -> merge; TAILOR-TITLE-LIVE -> FACTS-OVERRIDE -> SEND-DISCONNECT-RACE -> SEND-ANYWAY-SIMPLE -> AP1L audit -> AP2A/AP1D -> BILLING-STATUS-V2 -> EMAIL-FIND-INDEX landcheck; re-audit #975/#980; CLOCK-BOUNDS unit.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.

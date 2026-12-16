@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
-NORTH STAR: every task to the best newest model with headroom; this chat = Intrn flow manager (no building), max parallel, no bottlenecks.
-NOW: Ro MVP tracks: worker (intrn 3), sign-in (f2), Gmail+Google review (intrn 2), meeting helper/call prep (f4), landing (intrn 4, Ro override).
-BRANCH: awesome-harness main @ c4e1ddd pushed (scrubbed: no project/person names in tracked files)
-DONE THIS SESSION: Render unblocked + build rules (memory render-build-minute-rules-1214); worker brief -> Ro answered (sub-agents ON via extension, Google before LinkedIn, 1GB box); contact cap 3/30d then permutation only; merges #805-#876 verified; ext 0.2.5 zip handed to Ro.
-NEXT: confirm intrn 3 replied on LOOP-E2E timing + SEND-ANYWAY L1 (only unconfirmed audit items; job tmp tasks-coverage.md); 5-min check (check5.md, fresh date -u); relay f2 REVOKED-SEND -> Bob Send ONLY after f2 verifies card on prod; relay intrn 3 trial result (N/failures/time) to Ro.
-OPEN DECISIONS (need me): upload ~/Desktop/intrn-extension-0.2.5.zip; call audio yes/no; Claude sign-up test w/ Ro account (default yes); Bob Send when ready; Google review submit; worker N after trial.
-DON'T REDO: Bob Edit/Save tries (review_evidence hold, only REVOKED-SEND fixes); no 0.3.0 zip until CALL-NO-AUDIO lands.
-POINTERS: memory launch-priorities-1214, render-build-minute-rules-1214; job tmp merge-queue.md, nudges.log, worker-brief.md
+NORTH STAR: Intrn flow manager: worker works for real (research, tailoring, applying via sub-agents in student Chrome), email second; no merge bottlenecks.
+NOW: Codex at 0% (REACHED); all chats paused until Ro presses reset in the Codex app. Codex-only rule (no Claude agents) stands.
+BRANCH: awesome-harness main | pushed after this commit
+DONE THIS SESSION: merged #953-#980 across lanes; R1 research.run live (#956,#968,#964,#975,#980; planner verified); tailor crash fixed #970; apply plan D1-D5 decided (Intrnv3/.planning/NORTH-STAR-APPLY-DRAFT.md); migration numbers assigned (0521-0528).
+NEXT: when `fmr status` shows codex headroom: re-dispatch LANDCHECK-EMAIL-FIND-HEALTH (head 897d06823) if stalled, merge #949 on green; then tell chats to run the post-reset queue in .planning/STATE.md ## Active Resume Point. Re-create crons (15m sweep, hourly night watch).
+OPEN DECISIONS (need me): none (Ro morning list on board: Codex reset, test Chrome for R1 live test, gmail_utx sign-in, drop scratch DB intrn_test_billing_audit_51580).
+DON'T REDO: EMAIL-FIND key release (rejected 2x, reverted by design); R1 clause-dropping (cause was frozen now() + fenced box); Trellis baseline now 53 (#974).
+POINTERS: .planning/STATE.md ## Active Resume Point · Intrnv3/.planning/RO-TRACKER.md · memory codex-only-night-1216, apply-plan-decided-1216
 ===
