@@ -2,7 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-Flow mgr for project chats (12-15 late). Ro FOCUS: worker + email sending only; other lanes parked. Codex builds, Claude cloud env runs gates (permanent; landing-rules.md). Next: relay lane ETAs; Ro approves Google video then Claude uploads + submits. Details: .planning/CONTINUE.md (local).
+- 12-16 ~01:20Z: flow mgr. Google gmail.send review SUBMITTED (under review; video unlisted). Ro signed in 4:57 PM PT; trial RUN 1-8 running (msgs in ~/.claude/jobs/842ec728/tmp/trial-msgs-1215.txt). i3 guard cancels worker auto-builds during runs; one worker batch after.
+- Rules learned: merge on green, no self-imposed windows; gates parallel w/ audits; agent fan-out lives in system prompt (memory agent-behavior-in-system-prompt-1215).
+- Board: Intrnv3/.planning/RO-TRACKER.md FLOW BOARD (15m cron sweep, session-only).
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
