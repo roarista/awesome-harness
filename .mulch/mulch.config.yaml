@@ -6,6 +6,7 @@ domains:
   - harness-coach-fixes
   - proj-flow
   - intrn-flow
+  - flow
 governance:
   max_entries: 100
   warn_entries: 150
