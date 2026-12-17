@@ -2,8 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-Flow mgr Intrn 12-17 ~03:30Z (Codex 23% used). Merged tonight: #949 #981-#995 (VITE-BUMP #992 = main supply gate now green; EMAIL-FIND-INDEX #993 0526 live; AP1L #995; CHAT-HOME #994; AP2A #991, ext 0.4.0 needs a Store upload). Lanes: f2 apply (TTL/FACTS/AP1D landcheck+audit; chain AP1D->AP1P->AP2B serial; f2 itself lagged ~1h twice); i2 joining apply (unstarted AP groups, coordinate with f2); i3 worker (PACKET-REBUILD-LOOP, PLAN-LIMIT-RECHECK, RESUME-FINGERPRINT-STABLE landchecks); i4 APPS-GRID, BILLING-STATUS-V2; meeting idle (real call test = Ro). Ro list on Intrnv3/.planning/RO-TRACKER.md: apps_50 after-expiry policy, ext 0.4.0 Store upload, real call test, R1 live test needs a fresh student.
-Next: Ro wants Codex-subagent flow checks: every 15m `dispatch-cloud.sh --status` + flag READY units with no landcheck >20m (lane lag) + merge green; one ping per stuck lane.
+Flow mgr 12-17 08:30Z: my lane clear; merged #996 #997 #1005-#1007 #1009-#1015 #1019 #1024 (MAIN-FIX-0527) #1012. Main unbroken (dup 0527 allowlisted). intrn 2 owns EXT-JSON-READ-SW, CALLTAP-NO-REAPER, TYPST-IN-GATE, SEC-SUITE-LAST. Ro 12-17: Codex work cloud-only (fix checks = AUDIT-* cloud units). Open: SIDEBAR-GAP READY no landcheck (owner); EMAIL-FIND-INDEX no-op -> abandon. Board: Intrnv3/.planning/RO-TRACKER.md.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
