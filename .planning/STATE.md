@@ -2,7 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-Flow mgr 12-17 08:30Z: my lane clear; merged #996 #997 #1005-#1007 #1009-#1015 #1019 #1024 (MAIN-FIX-0527) #1012. Main unbroken (dup 0527 allowlisted). intrn 2 owns EXT-JSON-READ-SW, CALLTAP-NO-REAPER, TYPST-IN-GATE, SEC-SUITE-LAST. Ro 12-17: Codex work cloud-only (fix checks = AUDIT-* cloud units). Open: SIDEBAR-GAP READY no landcheck (owner); EMAIL-FIND-INDEX no-op -> abandon. Board: Intrnv3/.planning/RO-TRACKER.md.
+12-17 21:15Z flow mgr Intrn. intrn 3 owns+lands research lane: #1033 RESEARCH-RUN-ON, #1034 RESEARCH-FANOUT-8 merged; prod research.run on 7/7 paid, 1 Chrome-linked. #1030 DISCOVER-DAILY-RUN merged; #1028 reverted (#1032, my audit-skip). #1031 EXT-LINK-NO-DROP cloud audit PASS.
+Browser-via-subagents scope: .planning/intrn-browser-via-subagents-scope.md (33 paths; 6 lanes B1-B6). NEXT: write B1 WORKER-RULE spec -> intrn 3. Open Ro: SerpApi Google Jobs + ATS polling stay server?; ext 0.4.1 Store upload; ~200 Intrnv3 worktrees cleanup.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
