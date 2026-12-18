@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
-NORTH STAR: Intrn worker works for real (research, tailor, apply) with ALL browser work as sub-agents in student Chrome (except meeting helper); merges never bottleneck.
-NOW: flow mgr; research lane live (#1033 RUN-ON, #1034 FANOUT-8), owned+landed by intrn 3.
-BRANCH: awesome-harness main | pushed after this commit
-DONE THIS SESSION: merged #1028(reverted #1032 - skipped audit),#1030,#1031; cloud audits replace local; browser path map (33 paths) + 6-lane scope.
-NEXT: write B1 WORKER-RULE spec (worker system prompt: every browser need -> ext sub-agent order via research.run path) from .planning/intrn-browser-via-subagents-scope.md; hand to intrn 3 via SendMessage. Recreate 15m sweep + hourly fmr crons.
-OPEN DECISIONS (need me): SerpApi Google Jobs + ATS polling stay server?; ext 0.4.1 Store upload; get students to link Chrome; apps_50 after expiry; real call test; R1 test student; bulk-remove ~200 Intrnv3 worktrees.
-DON'T REDO: merging on landcheck alone; local codex-audit on this Mac; landing intrn 3's research units.
-POINTERS: .planning/STATE.md ## Active Resume Point · memory landcheck-green-is-not-audit-pass-1217 · ml flow · Intrnv3/.artifacts/agent-reports/intrn3-browser-paths-map-audit.md
+NORTH STAR: Intrn paid students: ALL browsing via sub-agents in student Chrome (no SerpApi/server fetch/Intrn Chrome); merges fast, no drift.
+NOW: flow mgr + auditor; plan Intrnv3 origin/plan/browser-1218 .planning/BROWSER-PLAN-1218.md (U1-U11, apply-agent rules, waterfalls).
+BRANCH: awesome-harness main | pushed
+DONE THIS SESSION: audit of drift (runner HEADLESS-ALL, SerpApi, server ATS fetch); plan + enforcement; dispatched BROWSER-EXT-ONLY (U1), EXT-LI-OPS (U2), APPLY-QUESTIONS-FROM-FORM (U3a) with answers; sweeps, #1038-#1045 landed by owners.
+NEXT: `cd ~/Downloads/Intrnv3 && ~/.claude/tools/dispatch-cloud.sh --status`; answer U1/U2/U3a stops (spec worktrees $CLAUDE_JOB_DIR of job be10d9dd: tmp/wt-ext-only, wt-li-ops, wt-apply-q; else new worktree off origin/unit/<ID>); then write specs U3b APPLY-AGENT-RULES, U3c APPLY-READBACK, U4, U5, U6, U7 citing the plan; SendMessage intrn 2 (idle) its lanes.
+OPEN DECISIONS (need me): SerpApi Google Jobs cron delete + keep ATS feeds (default yes); #1037 billing post-merge audit; Codex reset credit when limit hit (pre-approved).
+DON'T REDO: local codex-audit on this Mac; plan files in public awesome-harness; `timeout` cmd (not on Mac).
+POINTERS: .planning/STATE.md ## Active Resume Point · memory browser-plan-enforced-1218 · ml flow · Intrnv3/.planning/RO-TRACKER.md
 ===
