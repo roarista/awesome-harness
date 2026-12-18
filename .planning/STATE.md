@@ -2,9 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-12-18 ~02:00Z flow mgr Intrn. Browser plan (Ro 12-18) on Intrnv3 origin/plan/browser-1218 .planning/BROWSER-PLAN-1218.md. Building (codex cloud):
-BROWSER-EXT-ONLY (U1, ANSWER 4), EXT-LI-OPS (U2, ANSWER 3), APPLY-QUESTIONS-FROM-FORM (U3a, ANSWER 1). Next: specs U3b APPLY-AGENT-RULES, U3c
-APPLY-READBACK, U4 web.job_search, U5 people search, U6 company reads, U7 chat read; give intrn 2/3 lanes. Codex 99% (reset credit OK at limit), Claude 93%.
+12-18 ~03:15Z flow mgr Intrn. Plan: Intrnv3 origin/plan/browser-1218 .planning/BROWSER-PLAN-1218.md. Codex 100% (resets ~5d18h, no reset credit);
+Claude 94% (resets ~16h30m). Claude cloud: AUDIT-BROWSER-EXT-ONLY-1 + AUDIT-APPLY-QUESTIONS-FROM-FORM-1 running (both units READY); EXT-LI-OPS building
+(worker tests in). After audit PASS -> LANDCHECK (Claude) -> merge. Then specs U3b/U3c/U4-U7 (Claude, budget-limited).
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.

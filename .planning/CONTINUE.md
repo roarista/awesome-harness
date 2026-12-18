@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
 NORTH STAR: Intrn paid students: ALL browsing via sub-agents in student Chrome (no SerpApi/server fetch/Intrn Chrome); merges fast, no drift.
-NOW: flow mgr + auditor; plan Intrnv3 origin/plan/browser-1218 .planning/BROWSER-PLAN-1218.md (U1-U11, apply-agent rules, waterfalls).
+NOW: flow mgr + auditor of plan Intrnv3 origin/plan/browser-1218 .planning/BROWSER-PLAN-1218.md.
 BRANCH: awesome-harness main | pushed
-DONE THIS SESSION: audit of drift (runner HEADLESS-ALL, SerpApi, server ATS fetch); plan + enforcement; dispatched BROWSER-EXT-ONLY (U1), EXT-LI-OPS (U2), APPLY-QUESTIONS-FROM-FORM (U3a) with answers; sweeps, #1038-#1045 landed by owners.
-NEXT: `cd ~/Downloads/Intrnv3 && ~/.claude/tools/dispatch-cloud.sh --status`; answer U1/U2/U3a stops (spec worktrees $CLAUDE_JOB_DIR of job be10d9dd: tmp/wt-ext-only, wt-li-ops, wt-apply-q; else new worktree off origin/unit/<ID>); then write specs U3b APPLY-AGENT-RULES, U3c APPLY-READBACK, U4, U5, U6, U7 citing the plan; SendMessage intrn 2 (idle) its lanes.
-OPEN DECISIONS (need me): SerpApi Google Jobs cron delete + keep ATS feeds (default yes); #1037 billing post-merge audit; Codex reset credit when limit hit (pre-approved).
-DON'T REDO: local codex-audit on this Mac; plan files in public awesome-harness; `timeout` cmd (not on Mac).
+DONE THIS SESSION: U1 BROWSER-EXT-ONLY + U3a APPLY-QUESTIONS-FROM-FORM READY (answers 1-4 / 1); U2 EXT-LI-OPS building (answers 1-4: presend->persist->fence->click); Codex hit 100% -> all 3 moved to Claude cloud; cloud Claude audits dispatched.
+NEXT: `cd ~/Downloads/Intrnv3 && git fetch && git log -1 --format=%s origin/unit/AUDIT-BROWSER-EXT-ONLY-1 origin/unit/AUDIT-APPLY-QUESTIONS-FROM-FORM-1`; PASS -> LANDCHECK-<unit> spec (copy origin/unit/LANDCHECK-CLOUD-STUCK-AWAKE format, --claude) -> gh pr merge --match-head-commit on GREEN; REJECT -> fix answer + re-dispatch.
+OPEN DECISIONS (need me): SerpApi Google Jobs delete (default yes); #1037 billing post-merge audit; spend last Claude % on U3b-U7 vs wait reset.
+DON'T REDO: Codex dispatch (limit, no credit); local codex-audit; plan files in public repo; `timeout` cmd.
 POINTERS: .planning/STATE.md ## Active Resume Point · memory browser-plan-enforced-1218 · ml flow · Intrnv3/.planning/RO-TRACKER.md
 ===
