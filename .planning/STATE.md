@@ -2,9 +2,11 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-12-18 ~03:15Z flow mgr Intrn. Plan: Intrnv3 origin/plan/browser-1218 .planning/BROWSER-PLAN-1218.md. Codex 100% (resets ~5d18h, no reset credit);
-Claude 94% (resets ~16h30m). Claude cloud: AUDIT-BROWSER-EXT-ONLY-1 + AUDIT-APPLY-QUESTIONS-FROM-FORM-1 running (both units READY); EXT-LI-OPS building
-(worker tests in). After audit PASS -> LANDCHECK (Claude) -> merge. Then specs U3b/U3c/U4-U7 (Claude, budget-limited).
+12-18 ~21:30Z flow mgr Intrn. Plan: Intrnv3 origin/plan/browser-1218 (now incl. U12 email reading). Queued specs + lane prompts: origin/plan/lanes-1218.
+Merged: U1 #1048, U3a #1049, U3b #1057, U4 #1059, U6a #1055, U6b #1050, U7 #1047. In landcheck: U3c #1058 (LANDCHECK-APPLY-READBACK-2), U5 #1060 (-2), billing #1051 (Ro approved merge on green), SERPAPI-GJOBS-DELETE. Audit-2: U2 EXT-LI-OPS.
+Building (Claude cloud; Codex out to ~12-23): WORKER-WATERFALL-PROMPT/PLAN, RESEARCH-SUBAGENT-PACING, EXT-COPY-1/2, APPLY-SUBMIT-EXT-CLICK, APPLY-WALL-HANDOFF-EXT, E2E-STUDENT, CHAT-ASK-FACT/APPROVE-SUBMIT/NEEDS-YOU cards, U12 GMAIL units (agent dispatching).
+Queued: APPLY-SUBMIT-EXT-CONFIRM, APPLY-ATTACH-EXT (after U3c), LI-EXT-SWITCH U8 (after U2), HEADLESS-DELETE U10, FORM-ON-ALL (after U9+E2E, Ro yes).
+Session cron: 2-min flow sweep + bottleneck scan agent every 10 min (dies with session; recreate on resume).
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
