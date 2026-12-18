@@ -2,8 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-12-17 21:15Z flow mgr Intrn. intrn 3 owns+lands research lane: #1033 RESEARCH-RUN-ON, #1034 RESEARCH-FANOUT-8 merged; prod research.run on 7/7 paid, 1 Chrome-linked. #1030 DISCOVER-DAILY-RUN merged; #1028 reverted (#1032, my audit-skip). #1031 EXT-LINK-NO-DROP cloud audit PASS.
-Browser-via-subagents scope: .planning/intrn-browser-via-subagents-scope.md (33 paths; 6 lanes B1-B6). NEXT: write B1 WORKER-RULE spec -> intrn 3. Open Ro: SerpApi Google Jobs + ATS polling stay server?; ext 0.4.1 Store upload; ~200 Intrnv3 worktrees cleanup.
+12-18 ~02:00Z flow mgr Intrn. Browser plan (Ro 12-18) on Intrnv3 origin/plan/browser-1218 .planning/BROWSER-PLAN-1218.md. Building (codex cloud):
+BROWSER-EXT-ONLY (U1, ANSWER 4), EXT-LI-OPS (U2, ANSWER 3), APPLY-QUESTIONS-FROM-FORM (U3a, ANSWER 1). Next: specs U3b APPLY-AGENT-RULES, U3c
+APPLY-READBACK, U4 web.job_search, U5 people search, U6 company reads, U7 chat read; give intrn 2/3 lanes. Codex 99% (reset credit OK at limit), Claude 93%.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
