@@ -2,10 +2,10 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-12-19 ~08:25Z flow mgr Intrn. Plan origin/plan/browser-1218 (U1-U12 all merged or in flight). Specs: origin/plan/lanes-1218. Sweep: ~/.claude/tools/flow/flt.sh PLUS scan AUDIT-*/LANDCHECK-* tips for READY (flt misses them).
-Merged 12-19 (this chat): #1085 gmail AI-read deny, #1100 deny harden, #1093 U8 li ext, #1084 waterfall, #1096 mail poll allowlist, #1094+#1106 find person, #1105 chat fact card, #1095 U9c attach, #1107 U9b confirm, #1098 pacing (research.run v5). U9 complete.
-In flight: #1078 GMAIL-READ-EXT FIX 4 (5 rejects; same address AND same name) -> fix-check audit; FORM-ON-ALL building (file plan widened, FORM_ON default all) -> audit (also check form_not_enabled packets stuck 'building'); #1108 PEOPLE-XRAY-CLOUD landcheck; #1110 HEADLESS-DELETE-LI landcheck + M1 fix; AUDIT-GMAIL-SUBJECT-MASK-1; AUDIT-APPLY-ATTACH-LOWS-1.
-Queued: HEADLESS-DELETE apply half (BLOCKED on live callers until FORM-ON-ALL lands); CLOUD-GOOGLE-SEARCH after #1078 (ext-relay.ts); SERPAPI-JOBS-DELETE after #1108 (Ro open item, default delete SerpApi keep ATS).
+- 12-19 22:30Z flow mgr Intrn browser plan. Merged this chat: #1110 HEADLESS-DELETE-LI, #1108 PEOPLE-XRAY-CLOUD, #1078 GMAIL-READ-EXT (U12 email done).
+- In flight (Claude cloud; Codex at limit ~12-23): FORM-ON-ALL fix1 (M1 money, PR #1109), AUDIT-ALLOWLIST-APPLY-READERS-1 (#1115), LANDCHECK-OFFER-TEST-MAIN-RED (#1112), LANDCHECK-HEADLESS-DELETE (#1116). GMAIL-SUBJECT-MASK audit-2 PASS -> needs PR + LANDCHECK.
+- Mac git/gh to GitHub hangs intermittently (push send-pack, gh pr create); dispatch specs need "(branch: X)" in title line.
+- Ro decided 12-19: SerpApi kept for free run, deleted from paid job search; no mail purge. Pending Ro: old PRs #843-#965 plan (close 6 landcheck reports + #846; redo #847+#848; later #843/#924; park #850).
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
