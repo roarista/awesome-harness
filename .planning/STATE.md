@@ -2,11 +2,10 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-12-18 ~21:30Z flow mgr Intrn. Plan: Intrnv3 origin/plan/browser-1218 (now incl. U12 email reading). Queued specs + lane prompts: origin/plan/lanes-1218.
-Merged: U1 #1048, U3a #1049, U3b #1057, U4 #1059, U6a #1055, U6b #1050, U7 #1047. In landcheck: U3c #1058 (LANDCHECK-APPLY-READBACK-2), U5 #1060 (-2), billing #1051 (Ro approved merge on green), SERPAPI-GJOBS-DELETE. Audit-2: U2 EXT-LI-OPS.
-Building (Claude cloud; Codex out to ~12-23): WORKER-WATERFALL-PROMPT/PLAN, RESEARCH-SUBAGENT-PACING, EXT-COPY-1/2, APPLY-SUBMIT-EXT-CLICK, APPLY-WALL-HANDOFF-EXT, E2E-STUDENT, CHAT-ASK-FACT/APPROVE-SUBMIT/NEEDS-YOU cards, U12 GMAIL units (agent dispatching).
-Queued: APPLY-SUBMIT-EXT-CONFIRM, APPLY-ATTACH-EXT (after U3c), LI-EXT-SWITCH U8 (after U2), HEADLESS-DELETE U10, FORM-ON-ALL (after U9+E2E, Ro yes).
-Session cron: 2-min flow sweep + bottleneck scan agent every 10 min (dies with session; recreate on resume).
+12-19 ~03:30Z flow mgr Intrn. Plan origin/plan/browser-1218 (U1-U12). Queued specs + lane prompts: origin/plan/lanes-1218. Sweep tools: ~/.claude/tools/flow/ (flt.sh = report-once sweep, spec.sh = commit spec branch + dispatch, lanes.txt = tracked lanes).
+Merged 12-18/19: U1 #1048, U3a #1049, U3b #1057, U3c #1058, U4 #1059, U5 #1060, U6a #1055, U6b #1050, U7 #1047, U2 #1063, billing #1051, gjobs-delete #1062, copy #1074/#1075/#1076, cards #1077/#1082, worker plan #1071 + prompt #1083 + pacing #1090, chat targets #1091, wall #1092, submit click #1088, E2E #1087, gmail allowlist #1066 (no final audit pass, Ro told), mail events #1080.
+In flight: LANDCHECK-GMAIL-DENY-AI-READ (urgent prod privacy, merge on green), LANDCHECK-LI-EXT-SWITCH-2 (#1093), LANDCHECK-APPLY-ATTACH-EXT, LANDCHECK-MAIL-POLL-ALLOWLIST, GMAIL-READ-EXT FIX 2 -> narrow audit-3, AUDIT-CHAT-ASK-FACT-CARD-3, AUDIT-WATERFALL-THIN-ROLE-2, AUDIT-FIND-PERSON-NO-NATIVE-2, APPLY-SUBMIT-EXT-CONFIRM, PACING-FOLLOWUP.
+Queued: HEADLESS-DELETE (after U8 #1093 + U9 parts), FORM-ON-ALL (after U9 confirm+attach; E2E merged).
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
