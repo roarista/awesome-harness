@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
 NORTH STAR: Intrn paid-student browsing only via sub-agents in the student's Chrome (Intrn extension); ship the browser plan fast with audits.
-NOW: flow mgr; ~10 units in landcheck/audit/build; urgent Gmail AI-read deny fix in landcheck.
-BRANCH: awesome-harness main (pushed) | Intrnv3 plans: origin/plan/browser-1218, origin/plan/lanes-1218
-DONE THIS SESSION: ~25 PRs merged (U1-U8 core, U9 submit/wall/cards, U11 E2E, U12 allowlist+events, copy, billing, gjobs delete); sweep tooling in ~/.claude/tools/flow/.
-NEXT: bash ~/.claude/tools/flow/flt.sh (prints NEW READY/VERDICT/QUESTION once + quiet lanes); merge LANDCHECK-GMAIL-DENY-AI-READ PR on green first; then #1093, attach, mail-poll; CronCreate */2 sweep again.
-OPEN DECISIONS (need me): purge stored mail from unknown senders? (likely moot); prod hot-block Gmail before fix merges? (asked, no answer)
-DON'T REDO: delete unit/origin/main (Intrn 3 handoff commits only there); EXT-COPY-3 (folded); 3rd patch after 2 rejects (simplify instead).
-POINTERS: .planning/STATE.md ## Active Resume Point · memory intrn-email-read-allowlist-1218, intrn-ext-copy-and-fanout-1218 · ml flow
+NOW: flow mgr; U1-U12 merged or in flight; 6 lanes running.
+BRANCH: awesome-harness main (pushed) | Intrnv3 plans origin/plan/browser-1218, origin/plan/lanes-1218
+DONE THIS SESSION: merged #1085 #1100 #1093 #1084 #1096 #1094 #1106 #1105 #1095 #1107 #1098 (U9 complete); simplified rejected specs (chat fact card, U9b, gmail read x3); 5 audit follow-ups dispatched.
+NEXT: in ~/Downloads/Intrnv3: bash ~/.claude/tools/flow/flt.sh AND scan origin/unit AUDIT-*/LANDCHECK-* tips for READY; merge #1108 + #1110 on GREEN at PR head; audit FORM-ON-ALL when READY; then HEADLESS-DELETE (apply half), CLOUD-GOOGLE-SEARCH (after #1078); recreate */2 CronCreate sweep.
+OPEN DECISIONS (need me): SerpApi delete (default delete, keep ATS); close old PRs #843-#965; purge unknown-sender mail (likely moot).
+DON'T REDO: 3rd patch after 2 rejects (simplify); re-dispatch without checking -old- branches; HEADLESS-DELETE before FORM-ON-ALL (blocked).
+POINTERS: .planning/STATE.md ## Active Resume Point · ml flow · memory intrn-email-read-allowlist-1218
 ===
