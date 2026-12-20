@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
 NORTH STAR: Intrn paid-student browsing only via sub-agents in the student's Chrome (Intrn extension); ship the browser plan fast with audits.
-NOW: flow mgr; U1-U12 merged or in flight; 6 lanes running.
-BRANCH: awesome-harness main (pushed) | Intrnv3 plans origin/plan/browser-1218, origin/plan/lanes-1218
-DONE THIS SESSION: merged #1085 #1100 #1093 #1084 #1096 #1094 #1106 #1105 #1095 #1107 #1098 (U9 complete); simplified rejected specs (chat fact card, U9b, gmail read x3); 5 audit follow-ups dispatched.
-NEXT: in ~/Downloads/Intrnv3: bash ~/.claude/tools/flow/flt.sh AND scan origin/unit AUDIT-*/LANDCHECK-* tips for READY; merge #1108 + #1110 on GREEN at PR head; audit FORM-ON-ALL when READY; then HEADLESS-DELETE (apply half), CLOUD-GOOGLE-SEARCH (after #1078); recreate */2 CronCreate sweep.
-OPEN DECISIONS (need me): SerpApi delete (default delete, keep ATS); close old PRs #843-#965; purge unknown-sender mail (likely moot).
-DON'T REDO: 3rd patch after 2 rejects (simplify); re-dispatch without checking -old- branches; HEADLESS-DELETE before FORM-ON-ALL (blocked).
-POINTERS: .planning/STATE.md ## Active Resume Point · ml flow · memory intrn-email-read-allowlist-1218
+NOW: flow mgr idle-watch; all own lanes merged; other sessions own #1122-#1130.
+BRANCH: awesome-harness main (handoff commit below) | Intrnv3 main has #1132 at 01:55Z
+DONE THIS SESSION: merged #1116 #1112 #1115 #1109 #1117 #1132 (squash); COMPANY-RESEARCH-SPLIT fix1+audit2+landcheck; undid stray commit 9a4b7ca in shared Intrnv3 checkout (reset HEAD~1, others' dirty files kept).
+NEXT: cd ~/Downloads/Intrnv3 && git fetch; check origin/plan/lanes-1218 for new specs and own-lane READY; else idle.
+OPEN DECISIONS (need me): old PRs #843-#965 plan; squash vs merge-commit for PRs.
+DON'T REDO: codex-cloud dispatch (silent at limit); unbounded gh/push (use perl alarm); answering TAILOR-NUMBERS-KEEP (owned by .worktrees/tnk session); trusting merge-base for squash-merged branches.
+POINTERS: .planning/STATE.md ## Active Resume Point · ml flow · memory codex-cloud-silent-at-limit-1219
 ===

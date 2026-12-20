@@ -2,10 +2,10 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-19 22:30Z flow mgr Intrn browser plan. Merged this chat: #1110 HEADLESS-DELETE-LI, #1108 PEOPLE-XRAY-CLOUD, #1078 GMAIL-READ-EXT (U12 email done).
-- In flight (Claude cloud; Codex at limit ~12-23): FORM-ON-ALL fix1 (M1 money, PR #1109), AUDIT-ALLOWLIST-APPLY-READERS-1 (#1115), LANDCHECK-OFFER-TEST-MAIN-RED (#1112), LANDCHECK-HEADLESS-DELETE (#1116). GMAIL-SUBJECT-MASK audit-2 PASS -> needs PR + LANDCHECK.
-- Mac git/gh to GitHub hangs intermittently (push send-pack, gh pr create); dispatch specs need "(branch: X)" in title line.
-- Ro decided 12-19: SerpApi kept for free run, deleted from paid job search; no mail purge. Pending Ro: old PRs #843-#965 plan (close 6 landcheck reports + #846; redo #847+#848; later #843/#924; park #850).
+- 12-20 02:55Z flow mgr Intrn: all own lanes merged this chat (#1116 #1112 #1115 #1109 #1117 #1132, squash). All lanes-1218 specs started; open PRs #1122-#1130 owned by other sessions.
+- Next: sweep for new READY in own lanes / new specs on plan/lanes-1218; bottleneck scans every 10 min found nothing for 2h.
+- Open for Ro: old PRs #843-#965 plan; squash vs merge-commit preference.
+- Lesson: never chain `cd $W` without `|| exit` (stray commit in shared checkout, undone 00:33Z); ancestry checks misreport squash-merged branches as unmerged.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
