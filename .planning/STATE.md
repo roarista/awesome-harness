@@ -2,9 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-20 23:05Z flow mgr Intrn: merged #1139 #1140 #1138 (squash); #1123 #1141 landed by owners. STEER-DECLINED: audit3 REJECT money -> simplified FIX 7 -> audit4 PASS.
-- Running audits: AUDIT-SELF-HEAL-POLLER-1 (#1143), AUDIT-STEER-COMPANY-DECLINE-1 (#1142), AUDIT-AP2B-CLICK-1 (no PR). #1124 AP1P audit PASS WITH FIXES, owner landing.
-- Next: on audit PASS -> LANDCHECK (full CI=1 check_all) -> gh pr merge --squash --match-head-commit. Ro: old PRs #843-#965, squash pref, worker-shard unit.
+- 12-20 23:24Z flow mgr Intrn: main 8048001d9. This chat merged #1138 #1139 #1140; owners merged #1123 #1141 #1143. Owners now land their own lanes.
+- Running: AUDIT-STEER-COMPANY-DECLINE-1 (#1142; 390px overlap reproduced, likely REJECT), AUDIT-SELF-HEAL-POLLER-1 (post-merge check of #1143, DB role), AUDIT-AP2B-CLICK-1 (owner also running LANDCHECK-AP2B-CLICK). #1124 AP1P owner landing round.
+- Next: if #1142 REJECT and owner merges anyway -> fix unit on main; post-merge findings on #1143 -> fix unit. Ro: old PRs #843-#965, squash pref, worker-shard unit.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
