@@ -2,10 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-20 02:55Z flow mgr Intrn: all own lanes merged this chat (#1116 #1112 #1115 #1109 #1117 #1132, squash). All lanes-1218 specs started; open PRs #1122-#1130 owned by other sessions.
-- Next: sweep for new READY in own lanes / new specs on plan/lanes-1218; bottleneck scans every 10 min found nothing for 2h.
-- Open for Ro: old PRs #843-#965 plan; squash vs merge-commit preference.
-- Lesson: never chain `cd $W` without `|| exit` (stray commit in shared checkout, undone 00:33Z); ancestry checks misreport squash-merged branches as unmerged.
+- 12-20 23:05Z flow mgr Intrn: merged #1139 #1140 #1138 (squash); #1123 #1141 landed by owners. STEER-DECLINED: audit3 REJECT money -> simplified FIX 7 -> audit4 PASS.
+- Running audits: AUDIT-SELF-HEAL-POLLER-1 (#1143), AUDIT-STEER-COMPANY-DECLINE-1 (#1142), AUDIT-AP2B-CLICK-1 (no PR). #1124 AP1P audit PASS WITH FIXES, owner landing.
+- Next: on audit PASS -> LANDCHECK (full CI=1 check_all) -> gh pr merge --squash --match-head-commit. Ro: old PRs #843-#965, squash pref, worker-shard unit.
 
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
