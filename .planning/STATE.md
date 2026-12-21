@@ -2,10 +2,10 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-20 23:24Z flow mgr Intrn: main 8048001d9. This chat merged #1138 #1139 #1140; owners merged #1123 #1141 #1143. Owners now land their own lanes.
-- Running: AUDIT-STEER-COMPANY-DECLINE-1 (#1142; 390px overlap reproduced, likely REJECT), AUDIT-SELF-HEAL-POLLER-1 (post-merge check of #1143, DB role), AUDIT-AP2B-CLICK-1 (owner also running LANDCHECK-AP2B-CLICK). #1124 AP1P owner landing round.
-- Next: if #1142 REJECT and owner merges anyway -> fix unit on main; post-merge findings on #1143 -> fix unit. Ro: old PRs #843-#965, squash pref, worker-shard unit.
-
+- 12-21 02:40Z flow mgr Intrn: main b8ca41b1c. This chat merged #1147 (AP1R) #1146 (MAIN-REDS-2, leak-suite red fixed); owners merged #1124 #1142 #1145. Post-merge audits PASS: #1142 (audit2), #1143.
+- Waiting: LANDCHECK-TRELLIS-54-52 on #1148 head 28200663 (trellis 52.29 PASS; check_all running) -> squash --match-head-commit 28200663 if GREEN/RED-zero-new. AUDIT-AP1Q-JOB-ROUTES-1 on #1149 (money/consent; google_search consent rule superseded by POSTING-NO-CONSENT per Ro 12-20, not a REJECT reason). After AP1Q merges: dispatch AP1A-APPLICATION (deps AP2B-CLICK+AP1Q).
+- TAB-GROUP-CLEANUP (other chat, Codex) BLOCKED: needs background.test.ts + ext-fill.e2e.test.mjs (manifest 0.4.1 pin) outside FILE PLAN -> answer: allow those two fixtures. #1144 = audit report only, hold (no notes-only main).
+- Ro: old PRs #843-#965 all closed/merged (drop?); squash-for-all rule; worker-shard unit undefined.
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
 Next (Ro 2026-12-08): 1) verify every terminal builds in cloud (transcript census); 2) cloud nudge = warning + how-to, no block; 3) prune 31 SAFE paths (.artifacts/agent-reports/cleanup-verify-*.md); 4) IG saved 'coding' videos via Claude in Chrome -> subagent dissection -> plan /awesomeharness coding instructions (Trellis etc.).
