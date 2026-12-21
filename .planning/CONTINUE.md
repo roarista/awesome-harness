@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
 NORTH STAR: every task to best builder/auditor/model on subscriptions; Intrn flow mgr lands audited work fast.
-NOW: flow mgr Intrn: 3 audits running (#1142 likely REJECT 390px overlap; #1143 post-merge; AP2B-CLICK).
-BRANCH: awesome-harness main, pushed
-DONE THIS SESSION: merged #1139 #1140 #1138 squash (main 0e2dac64e); STEER-DECLINED simplified FIX 7 -> audit4 PASS (owner merged #1123); answered SELF-HEAL-POLLER timing BLOCK; audits for CHAT-HEADING-LAND (PASS, merged #1141) and AP1P (PASS WITH FIXES).
-NEXT: git fetch in ~/Downloads/Intrnv3; read tips of origin/unit/AUDIT-STEER-COMPANY-DECLINE-1, AUDIT-SELF-HEAL-POLLER-1, AUDIT-AP2B-CLICK-1; REJECT on a PR the owner already merged -> fix unit against origin/main; PASS on open PR -> LANDCHECK then squash merge --match-head-commit.
-OPEN DECISIONS (need me): old PRs #843-#965 plan; squash vs merge-commit; worker-shard unit.
-DON'T REDO: check_all.sh 4 runs only gate 4; old LANDCHECK-STEER-DECLINED branch exists (use -2+); wrap gh/fetch in perl alarm and run merges in background; verify on origin/main.
+NOW: flow mgr Intrn: #1148 LANDCHECK-TRELLIS-54-52 running (trellis 52.29 PASS on 28200663); AUDIT-AP1Q-JOB-ROUTES-1 running on #1149; TAB-GROUP-CLEANUP BLOCKED.
+BRANCH: awesome-harness main @ 0dcc535 | pushed. Intrnv3 main b8ca41b1c.
+DONE THIS SESSION: merged #1147 AP1R, #1146 MAIN-REDS-2 (leak-suite red gone); post-merge audits PASS #1142 #1143; dispatched TRELLIS-54-52 (index 54->52), AP1Q (ANSWER: SerpApi never paid, plan-order overlap), answered TAB-GROUP Q.
+NEXT: cd ~/Downloads/Intrnv3; git fetch; if origin/unit/LANDCHECK-TRELLIS-54-52 tip READY GREEN/RED-zero-new -> gh pr ready 1148 && gh pr merge 1148 --squash --match-head-commit <gated sha>. Read AUDIT-AP1Q-JOB-ROUTES-1 verdict (google_search consent gap = covered by POSTING-NO-CONSENT, not REJECT); PASS -> merge #1149, then dispatch .planning/units/AP1A-APPLICATION.md --claude. TAB-GROUP-CLEANUP: ANSWER allow background.test.ts + ext-fill.e2e.test.mjs, re-dispatch --force.
+OPEN DECISIONS (need me): old PRs #843-#965 all closed (drop item?); squash-for-all rule; worker-shard unit undefined.
+DON'T REDO: re-dispatch on SILENT <40m mid-gate (dup gate); cloud-wait needs -C ~/Downloads/Intrnv3; #1144 notes-only, hold.
 POINTERS: .planning/STATE.md ## Active Resume Point · ml domain flow
 ===
