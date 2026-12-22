@@ -2,9 +2,12 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-22 01:45Z flow mgr Intrn (hourly cron only; Codex cloud builders; Ro 12-20 stopped 2-min sweeps = ~75% of spend). Lanes: intrn 3 = onboarding O1/O2/O4/O5/O6 (o1-search-first fix, o4-fast-onboarding, O5 after O1); f2 = signup/pay (merged #1181 #1183 #1184 #1187; email-link->Stripe gap, then AP4C); me = CHAT-DUP-REPLY + AP1A + merges. Findings: Intrnv3 origin/plan/ro-test-1221:.planning/RO-TEST-1221.md.
-- Running: AUDIT-AP1A-APPLICATION-1, AUDIT-CHAT-DUP-REPLY-1, MAIN-GATE-1222 (post-merge gate of f2's 4 unlandchecked merges). PASS -> LANDCHECK (or merge if gate covered) with --match-head-commit, squash.
-- Ro 12-21 decided: old-PR item dropped; squash for all lanes; worker-shard dropped. Ro 12-22 yes to both: 22 euploading test accounts deleted via privacy.delete enqueue (verified 0 left, 5 fly apps gone, allowlist restored). Took over #1161 #1162 #1167: AUDIT-UI-FIX-{GMAIL-MODAL-PDF,CAL-DEVICES,CALLASK-404}-1 dispatched (Codex cloud); PASS -> landcheck/merge.
+- 12-22 20:05Z flow mgr Intrn, hourly cron only. Ro 12-22: Claude agents for everything (`dispatch-cloud.sh <spec> --claude`). Claude weekly 87%, resets in ~2d22h; asked Ro to move builds back to Codex (1% used at 12:40Z), no answer yet.
+- RO-TEST-1221: every fix merged, last one O5 in #1267 (18:14Z). Not checked live on intrn.dev.
+- Mine: #1280 POSTING-RELAY-CHECKS b9b26585d -> unit/AUDIT-POSTING-RELAY-CHECKS-2 running. #1285 POSTING-RESEARCH-EVIDENCE d4b1da806 (conflicts with main) -> unit/AUDIT-POSTING-RESEARCH-EVIDENCE-2 running; lands after #1280.
+- After #1280 lands: spec PERSON-RESEARCH-CHECKS = finding 2 of AUDIT-POSTING-RELAY-CHECKS-1 (LinkedIn consent revoked mid-read still sends the script; on main).
+- AP1A-APPLICATION: ANSWER 3 on its branch (timing proof), two dispatches never started. Inbox thread paging repeats a message when timestamps have microseconds (on main, no unit yet).
+- Other lanes: intrn 4 = WALK-*, intrn 3 = onboarding, cntrl db = central units. 22 test accounts deleted 12-22.
 - Prod DB (intrn-staging-db) has IP allowlist; temp entry removed after use.
 
 
