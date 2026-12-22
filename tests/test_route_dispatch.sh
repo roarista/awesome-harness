@@ -28,4 +28,16 @@ check "no origin + build -> local" "$(route "$tmp/none" "implement the login end
 check "audit task -> no DISPATCH" "$(route "$tmp/gh" "audit the router diff")" "!DISPATCH"
 check "do-not-launch -> no DISPATCH" "$(route "$tmp/gh" "fix a typo in README")" "!DISPATCH"
 
+# Claude only (Ro 12-22): neither a full Claude limit (fmr exit 3) nor a broken fmr may route to Codex.
+mkdir -p "$tmp/fmr/.venv/bin"
+for rc in 3 1; do
+  printf '#!/bin/sh\nexit %s\n' "$rc" > "$tmp/fmr/.venv/bin/python"; chmod +x "$tmp/fmr/.venv/bin/python"
+  want="NECESSITY: LAUNCH"; [[ "$rc" -eq 3 ]] && want="NECESSITY: DO-NOT-LAUNCH: no Claude model"
+  for t in "implement a csv export function" "audit the billing diff" "list the config files" "fix the payment webhook"; do
+    out="$(cd "$tmp/gh" && FMR_HOME="$tmp/fmr" FMR_CWD="$tmp/gh" bash "$ROUTER" "$t" 2>/dev/null)"
+    if [[ "$out" == "$want"* ]] && ! grep -qiE '^(AGENT|MODEL): .*(codex|gpt|gemini|fable)' <<<"$out"; then
+      echo "PASS fmr exit $rc: $t"; else echo "FAIL fmr exit $rc: $t"; printf '%s\n' "$out"; fail=1; fi
+  done
+done
+
 [[ "$fail" -eq 0 ]] && echo "OK: all route-dispatch tests passed" || { echo "FAILED"; exit 1; }
