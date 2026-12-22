@@ -3,7 +3,7 @@
 #
 # Usage:
 #   tools/dispatch-cloud.sh <spec.md> [--codex|--claude] [--dry-run] [--force]
-#   Default is Codex (Ro 12-15); Claude needs --claude or "CLAUDE-BUILD: <why>" in the spec.
+#   Default is Claude (Ro 12-22); Codex needs --codex, only when Ro asks for it.
 #   tools/dispatch-cloud.sh --status
 #
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
@@ -45,8 +45,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# Codex first (Ro 12-15): Codex unless --claude or the spec says CLAUDE-BUILD: <why>.
-if [[ "$STATUS" -eq 0 && "$CLAUDE" -eq 0 ]] && ! grep -q "CLAUDE-BUILD:" "$SPEC" 2>/dev/null; then CODEX=1; fi
+# Claude by default (Ro 12-22): Codex only with --codex.
 if [[ "$CLAUDE" -eq 1 ]]; then CODEX=0; fi
 
 if [[ "$CODEX" -eq 1 ]]; then
