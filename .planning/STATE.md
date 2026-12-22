@@ -4,7 +4,7 @@ Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then ST
 ## Active Resume Point
 - 12-22 01:45Z flow mgr Intrn (hourly cron only; Codex cloud builders; Ro 12-20 stopped 2-min sweeps = ~75% of spend). Lanes: intrn 3 = onboarding O1/O2/O4/O5/O6 (o1-search-first fix, o4-fast-onboarding, O5 after O1); f2 = signup/pay (merged #1181 #1183 #1184 #1187; email-link->Stripe gap, then AP4C); me = CHAT-DUP-REPLY + AP1A + merges. Findings: Intrnv3 origin/plan/ro-test-1221:.planning/RO-TEST-1221.md.
 - Running: AUDIT-AP1A-APPLICATION-1, AUDIT-CHAT-DUP-REPLY-1, MAIN-GATE-1222 (post-merge gate of f2's 4 unlandchecked merges). PASS -> LANDCHECK (or merge if gate covered) with --match-head-commit, squash.
-- Ro 12-21 decided: old-PR item dropped; squash for all lanes; worker-shard dropped. Open: take over #1161 #1162 #1167 (unaudited UI-FIX PRs)? delete 22 euploading test accounts?
+- Ro 12-21 decided: old-PR item dropped; squash for all lanes; worker-shard dropped. Ro 12-22 yes to both: 22 euploading test accounts deleted via privacy.delete enqueue (verified 0 left, 5 fly apps gone, allowlist restored). Took over #1161 #1162 #1167: AUDIT-UI-FIX-{GMAIL-MODAL-PDF,CAL-DEVICES,CALLASK-404}-1 dispatched (Codex cloud); PASS -> landcheck/merge.
 - Prod DB (intrn-staging-db) has IP allowlist; temp entry removed after use.
 
 
