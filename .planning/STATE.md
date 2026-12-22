@@ -2,10 +2,12 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-21 02:40Z flow mgr Intrn: main b8ca41b1c. This chat merged #1147 (AP1R) #1146 (MAIN-REDS-2, leak-suite red fixed); owners merged #1124 #1142 #1145. Post-merge audits PASS: #1142 (audit2), #1143.
-- Waiting: LANDCHECK-TRELLIS-54-52 on #1148 head 28200663 (trellis 52.29 PASS; check_all running) -> squash --match-head-commit 28200663 if GREEN/RED-zero-new. AUDIT-AP1Q-JOB-ROUTES-1 on #1149 (money/consent; google_search consent rule superseded by POSTING-NO-CONSENT per Ro 12-20, not a REJECT reason). After AP1Q merges: dispatch AP1A-APPLICATION (deps AP2B-CLICK+AP1Q).
-- TAB-GROUP-CLEANUP (other chat, Codex) BLOCKED: needs background.test.ts + ext-fill.e2e.test.mjs (manifest 0.4.1 pin) outside FILE PLAN -> answer: allow those two fixtures. #1144 = audit report only, hold (no notes-only main).
-- Ro: old PRs #843-#965 all closed/merged (drop?); squash-for-all rule; worker-shard unit undefined.
+- 12-22 01:45Z flow mgr Intrn (hourly cron only; Codex cloud builders; Ro 12-20 stopped 2-min sweeps = ~75% of spend). Lanes: intrn 3 = onboarding O1/O2/O4/O5/O6 (o1-search-first fix, o4-fast-onboarding, O5 after O1); f2 = signup/pay (merged #1181 #1183 #1184 #1187; email-link->Stripe gap, then AP4C); me = CHAT-DUP-REPLY + AP1A + merges. Findings: Intrnv3 origin/plan/ro-test-1221:.planning/RO-TEST-1221.md.
+- Running: AUDIT-AP1A-APPLICATION-1, AUDIT-CHAT-DUP-REPLY-1, MAIN-GATE-1222 (post-merge gate of f2's 4 unlandchecked merges). PASS -> LANDCHECK (or merge if gate covered) with --match-head-commit, squash.
+- Ro 12-21 decided: old-PR item dropped; squash for all lanes; worker-shard dropped. Open: take over #1161 #1162 #1167 (unaudited UI-FIX PRs)? delete 22 euploading test accounts?
+- Prod DB (intrn-staging-db) has IP allowlist; temp entry removed after use.
+
+
 ## Queued work from the prior resume point
 2026-12-08: U1-U11 merged (cloud-built, audited); router prints DISPATCH: cloud (live). U12 trim abandoned; awesomeharness got tool pointers instead.
 Next (Ro 2026-12-08): 1) verify every terminal builds in cloud (transcript census); 2) cloud nudge = warning + how-to, no block; 3) prune 31 SAFE paths (.artifacts/agent-reports/cleanup-verify-*.md); 4) IG saved 'coding' videos via Claude in Chrome -> subagent dissection -> plan /awesomeharness coding instructions (Trellis etc.).

@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
-NORTH STAR: every task to best builder/auditor/model on subscriptions; Intrn flow mgr lands audited work fast.
-NOW: flow mgr Intrn: #1148 LANDCHECK-TRELLIS-54-52 running (trellis 52.29 PASS on 28200663); AUDIT-AP1Q-JOB-ROUTES-1 running on #1149; TAB-GROUP-CLEANUP BLOCKED.
-BRANCH: awesome-harness main @ 0dcc535 | pushed. Intrnv3 main b8ca41b1c.
-DONE THIS SESSION: merged #1147 AP1R, #1146 MAIN-REDS-2 (leak-suite red gone); post-merge audits PASS #1142 #1143; dispatched TRELLIS-54-52 (index 54->52), AP1Q (ANSWER: SerpApi never paid, plan-order overlap), answered TAB-GROUP Q.
-NEXT: cd ~/Downloads/Intrnv3; git fetch; if origin/unit/LANDCHECK-TRELLIS-54-52 tip READY GREEN/RED-zero-new -> gh pr ready 1148 && gh pr merge 1148 --squash --match-head-commit <gated sha>. Read AUDIT-AP1Q-JOB-ROUTES-1 verdict (google_search consent gap = covered by POSTING-NO-CONSENT, not REJECT); PASS -> merge #1149, then dispatch .planning/units/AP1A-APPLICATION.md --claude. TAB-GROUP-CLEANUP: ANSWER allow background.test.ts + ext-fill.e2e.test.mjs, re-dispatch --force.
-OPEN DECISIONS (need me): old PRs #843-#965 all closed (drop item?); squash-for-all rule; worker-shard unit undefined.
-DON'T REDO: re-dispatch on SILENT <40m mid-gate (dup gate); cloud-wait needs -C ~/Downloads/Intrnv3; #1144 notes-only, hold.
-POINTERS: .planning/STATE.md ## Active Resume Point · ml domain flow
+NORTH STAR: every task to best builder/auditor on subscriptions; Intrn flow mgr lands audited work fast, cheaply.
+NOW: flow mgr Intrn, hourly check only (re-create CronCreate "17 * * * *" hourly flow check if gone). Codex cloud builders.
+BRANCH: awesome-harness main | pushed
+DONE THIS SESSION: found 3x2-min sweep crons = ~75% of Claude spend, killed; merged #1148 #1149 #1164; Ro tested prod -> findings origin/plan/ro-test-1221:.planning/RO-TEST-1221.md, split: intrn 3 onboarding O1/O2/O4/O5/O6, f2 signup/pay (merged), me CHAT-DUP-REPLY; deleted Ro icloud account (verified).
+NEXT: cd ~/Downloads/Intrnv3; git fetch; read tips unit/AUDIT-AP1A-APPLICATION-1, AUDIT-CHAT-DUP-REPLY-1, MAIN-GATE-1222; PASS -> LANDCHECK spec (pattern: worktree from origin/main, spec in .planning/units, push, dispatch-cloud.sh --codex --force) then squash merge --match-head-commit.
+OPEN DECISIONS (need me): take over unaudited PRs #1161 #1162 #1167?; delete 22 euploading test accounts?
+DON'T REDO: dispatch must run from a branch with upstream + pushed; codex-cloud gRPC start errors -> just retry; no `timeout` binary on mac.
+POINTERS: .planning/STATE.md ## Active Resume Point · memory flow-sweep-crons-burned-plan-1220
 ===
