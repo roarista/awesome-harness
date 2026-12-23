@@ -2,13 +2,16 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-22 20:05Z flow mgr Intrn, hourly cron only. Ro 12-22: Claude agents for everything (`dispatch-cloud.sh <spec> --claude`). Claude weekly 87%, resets in ~2d22h; Ro 12-22: stay on Claude, do not move to Codex.
-- RO-TEST-1221: every fix merged, last one O5 in #1267 (18:14Z). Not checked live on intrn.dev.
-- Mine: #1280 POSTING-RELAY-CHECKS b9b26585d -> unit/AUDIT-POSTING-RELAY-CHECKS-2 running. #1285 POSTING-RESEARCH-EVIDENCE d4b1da806 REJECTED twice (old extensions burn the cap, conflict) -> FIX 2 with cut scope dispatched 20:05Z; needs a fresh audit, lands after #1280. Its extension floor needs a store release before posting research runs for students.
-- After #1280 lands: spec PERSON-RESEARCH-CHECKS = finding 2 of AUDIT-POSTING-RELAY-CHECKS-1 (LinkedIn consent revoked mid-read still sends the script; on main).
-- AP1A-APPLICATION: ANSWER 3 on its branch (timing proof), two dispatches never started. Inbox thread paging repeats a message when timestamps have microseconds (on main, no unit yet).
-- Other lanes: intrn 4 = WALK-*, intrn 3 = onboarding, cntrl db = central units. 22 test accounts deleted 12-22.
-- Prod DB (intrn-staging-db) has IP allowlist; temp entry removed after use.
+- 12-23 18:30Z flow mgr Intrn, hourly cron only. Ro 12-22: Claude for everything, no Codex, don't re-ask. Claude weekly was 93% at 12:39Z 12-23, resets ~2d6h after that: finish open units only.
+- Merged: #1280 (posting relay checks), #1311 (person research consent checks). Deploys not checked live.
+- Extension 0.4.6 is one shared release with intrn 4. My half = #1331 unit/EXT-POSTING-LISTINGS: audit 1 PASS WITH FIXES on 753cc406a, FIX 1 (one line + 2 tests) building from c2f0ad9ec. Their half = WALK-APPLY-FILL (#1324, in audit). Whoever lands second merges main; both use 0.4.6.
+- No Web Store upload of any version from main until both halves are merged, Ro approves the wording, and the wording is live. Wording unit is mine after Ro's yes: apps/web/components/ext-install.tsx:27, apps/web/components/legal/privacy-collect.tsx:55, add "and the job details a page publishes for search engines". If Ro says no: scripts.ts visible header only.
+- #1285 (c8420caae, audited, held): after #1331 merges, FIX 4 = merge main + the 4 lines in 753cc406a's commit body, keep #1331's caught listings line. Merge only after 0.4.6 is published (its floor stops older extensions).
+- #1330 unit/PERSON-GOOGLE-STOP: prompt v13 approved, in check_all; READY -> audit.
+- Queued, no spec: research reads served only by the claiming device's own link (audit 3 of POSTING-RESEARCH-EVIDENCE, finding 2; extension-socket.ts:168 linkFor).
+- AP1A-APPLICATION: stalled since 12-22, not on main; intrn 4 was told which files it touches. Inbox thread paging repeats a message when timestamps have microseconds (no unit).
+- Before merging worker/contracts changes: ~/.claude/tools/intrn-runner-roll.sh --login-open prints clear, and message intrn 3.
+- Lanes: intrn 4 = WALK-*, intrn 3 = onboarding, cntrl db = central units.
 
 
 ## Queued work from the prior resume point
