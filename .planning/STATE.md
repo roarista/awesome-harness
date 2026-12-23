@@ -4,7 +4,7 @@ Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then ST
 ## Active Resume Point
 - 12-23 19:52Z flow mgr Intrn, hourly cron only. Claude for everything, no Codex (Ro 12-22, repeated 12-23). Ro reset the Claude weekly limit: fmr showed 0% used at 19:51Z.
 - Merged today: #1331 (0.4.6 listings), #1335 (consent + privacy wording, seen live on /privacy), #1330 (paused Google, aefbd39fa; deploy not confirmed at 19:51Z). Full gate not rerun after #1330's one-line fix.
-- unit/LANDING-PHONE-SCROLL: phone lag. Cause proven: swipes on comparison photos did not scroll. Photo and film changes written at d6094f44c, in screenshots + full gate. READY -> audit -> merge -> ask Ro to try it on the phone (Safari video smoothness cannot be proven here).
+- LANDING-PHONE-SCROLL #1340 merged fc16b825d and live, prod swipe check passed 22:53Z; Ro asked to try a real iPhone. Known and unfixed: mom-phone.mp4 can be skipped by WebKit for the 1.3 MB mom.mp4.
 - Extension with form filling ships as 0.4.7, NOT 0.4.6 (intrn 4, 12-23 audit: main's 0.4.6 cannot load Ashby forms and would burn students' one retry). Never upload 0.4.6.
 - Extension (was 0.4.6): Ro said YES 12-23 to the store upload once #1324 WALK-APPLY-FILL and WALK-FILL-SAVES are merged; intrn 4 will message. No second consent ask. Store still serves 0.4.3 (intrn 3, 19:20Z). Ro still owes intrn 4 the Ashby Submit-button answer.
 - #1285 (c8420caae, held): after 0.4.7 is published, FIX 4 = merge main + the 4 lines in 753cc406a's commit body, keep #1331's caught listings line.
