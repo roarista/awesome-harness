@@ -2,18 +2,15 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-23 19:00Z UPDATE (wins over the lines below): #1331 MERGED 8531cdb8b. Ro 12-23: wording YES, no second ask (no students yet), store upload of 0.4.6 YES once both halves are merged and the wording is live. Wording = #1335 unit/EXT-LISTINGS-WORDING (28/28 touched tests, full gate not run). Phone lag = unit/LANDING-PHONE-SCROLL, dispatched 18:55Z: swipes on the comparison photos never scroll (touch-action:none, landing.css:61). HOLD all Intrn merges until intrn 3 says Ro's test sign-in is done.
-- Ro wants one list of what each terminal does, and onboarding proven by ST1-ST8 (Intrnv3/.planning/RO-WALK-1222.md).
-- 12-23 18:30Z flow mgr Intrn, hourly cron only. Ro 12-22: Claude for everything, no Codex, don't re-ask. Claude weekly was 93% at 12:39Z 12-23, resets ~2d6h after that: finish open units only.
-- Merged: #1280 (posting relay checks), #1311 (person research consent checks). Deploys not checked live.
-- Extension 0.4.6 is one shared release with intrn 4. My half = #1331 unit/EXT-POSTING-LISTINGS: audit 1 PASS WITH FIXES on 753cc406a, FIX 1 (one line + 2 tests) building from c2f0ad9ec. Their half = WALK-APPLY-FILL (#1324, in audit). Whoever lands second merges main; both use 0.4.6.
-- No Web Store upload of any version from main until both halves are merged, Ro approves the wording, and the wording is live. Wording unit is mine after Ro's yes: apps/web/components/ext-install.tsx:27, apps/web/components/legal/privacy-collect.tsx:55, add "and the job details a page publishes for search engines". If Ro says no: scripts.ts visible header only.
-- #1285 (c8420caae, audited, held): after #1331 merges, FIX 4 = merge main + the 4 lines in 753cc406a's commit body, keep #1331's caught listings line. Merge only after 0.4.6 is published (its floor stops older extensions).
-- #1330 unit/PERSON-GOOGLE-STOP: prompt v13 approved, in check_all; READY -> audit.
-- Queued, no spec: research reads served only by the claiming device's own link (audit 3 of POSTING-RESEARCH-EVIDENCE, finding 2; extension-socket.ts:168 linkFor).
-- AP1A-APPLICATION: stalled since 12-22, not on main; intrn 4 was told which files it touches. Inbox thread paging repeats a message when timestamps have microseconds (no unit).
-- Before merging worker/contracts changes: ~/.claude/tools/intrn-runner-roll.sh --login-open prints clear, and message intrn 3.
-- Lanes: intrn 4 = WALK-*, intrn 3 = onboarding, cntrl db = central units.
+- 12-23 19:52Z flow mgr Intrn, hourly cron only. Claude for everything, no Codex (Ro 12-22, repeated 12-23). Ro reset the Claude weekly limit: fmr showed 0% used at 19:51Z.
+- Merged today: #1331 (0.4.6 listings), #1335 (consent + privacy wording, seen live on /privacy), #1330 (paused Google, aefbd39fa; deploy not confirmed at 19:51Z). Full gate not rerun after #1330's one-line fix.
+- unit/LANDING-PHONE-SCROLL: phone lag. Cause proven: swipes on comparison photos did not scroll. Photo and film changes written at d6094f44c, in screenshots + full gate. READY -> audit -> merge -> ask Ro to try it on the phone (Safari video smoothness cannot be proven here).
+- Extension 0.4.6: Ro said YES 12-23 to the store upload once #1324 WALK-APPLY-FILL and WALK-FILL-SAVES are merged; intrn 4 will message. No second consent ask. Store still serves 0.4.3 (intrn 3, 19:20Z). Ro still owes intrn 4 the Ashby Submit-button answer.
+- #1285 (c8420caae, held): after 0.4.6 is published, FIX 4 = merge main + the 4 lines in 753cc406a's commit body, keep #1331's caught listings line.
+- Queued, no spec: research reads served only by the claiming device's own link (extension-socket.ts:168 linkFor); flaky test people/research-people.test.ts "retries dead orders on a later day" (cause in PERSON-GOOGLE-STOP-audit1.md on unit/AUDIT-PERSON-GOOGLE-STOP-1); Inbox thread paging repeats a message when timestamps have microseconds.
+- Onboarding proof = ST1-ST8 in Intrnv3/.planning/RO-WALK-1222.md. intrn 3 finished its student tests today; results not read yet.
+- Before any Intrn merge: `~/.claude/tools/intrn-runner-roll.sh --login-open` prints clear, and message intrn 3 and intrn 4 (web merges restart the worker too).
+- Lanes: intrn 4 = WALK-*, intrn 3 = onboarding tests, intrn 2 = meeting helper + calendar, cntrl db = central units.
 
 
 ## Queued work from the prior resume point
