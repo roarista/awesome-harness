@@ -2,6 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-23 19:00Z UPDATE (wins over the lines below): #1331 MERGED 8531cdb8b. Ro 12-23: wording YES, no second ask (no students yet), store upload of 0.4.6 YES once both halves are merged and the wording is live. Wording = #1335 unit/EXT-LISTINGS-WORDING (28/28 touched tests, full gate not run). Phone lag = unit/LANDING-PHONE-SCROLL, dispatched 18:55Z: swipes on the comparison photos never scroll (touch-action:none, landing.css:61). HOLD all Intrn merges until intrn 3 says Ro's test sign-in is done.
+- Ro wants one list of what each terminal does, and onboarding proven by ST1-ST8 (Intrnv3/.planning/RO-WALK-1222.md).
 - 12-23 18:30Z flow mgr Intrn, hourly cron only. Ro 12-22: Claude for everything, no Codex, don't re-ask. Claude weekly was 93% at 12:39Z 12-23, resets ~2d6h after that: finish open units only.
 - Merged: #1280 (posting relay checks), #1311 (person research consent checks). Deploys not checked live.
 - Extension 0.4.6 is one shared release with intrn 4. My half = #1331 unit/EXT-POSTING-LISTINGS: audit 1 PASS WITH FIXES on 753cc406a, FIX 1 (one line + 2 tests) building from c2f0ad9ec. Their half = WALK-APPLY-FILL (#1324, in audit). Whoever lands second merges main; both use 0.4.6.
