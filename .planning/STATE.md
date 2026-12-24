@@ -2,9 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-24 05:45Z flow mgr Intrn, one hourly cron (:17). Claude for everything, no Codex. Nothing of mine is building.
+- 12-24 07:05Z flow mgr Intrn, one hourly cron (:17). Claude for everything, no Codex. Nothing of mine is building; merge hold is over.
 - #1340 phone scroll live (fc16b825d), prod swipe check passed at iPhone size. Ro asked to try a real iPhone, no answer yet. If the opening video stutters: WebKit can skip mom-phone.mp4 for the 1.3 MB mom.mp4 (known, unfixed).
-- Extension 0.4.7 (form filling #1324/#1345 + Google names #1370): zip built from 2f4253bce, 281 tests pass, in /Users/rodrigoarista/Downloads/intrn-store-0.4.7/ with STORE-TEXTS-0.4.7.md. RO uploads by hand (dashboard blocks automation). Worker and runner image are clear (intrn 4, 12-24 01:55Z). Never upload 0.4.6. Store served 0.4.3 at 05:40Z.
+- Extension 0.4.7 (form filling #1324/#1345, Google names #1370): the zip in /Users/rodrigoarista/Downloads/intrn-store-0.4.7/ is renamed OLD-do-not-upload-0.4.7.zip. When intrn 4 sends the live main sha: build in a detached worktree (full pnpm install, pnpm test, pnpm run package in apps/extension), save as intrn-extension-0.4.7.zip there, rewrite STORE-TEXTS-0.4.7.md from apps/extension/STORE-LISTING.md, send both, tell Ro to upload by hand. Never upload 0.4.6. Store serves 0.4.3.
 - Consent + privacy line: Ro said ok 12-24 06:08Z (intrn 4 chat), merged #1397 e4f18b8b1; STORE-LISTING.md fixed in the same PR.
 - 0.4.7 upload ON HOLD: write-guard.ts allowedSite() needs a toolbar click on /setup/cloud per Chrome session and version, and no page tells students. intrn 4 confirmed 12-24 (a dead fill hands the application to the student for good) and builds unit/WALK-FILL-AGREE, still 0.4.7; it sends the live main sha, then rebuild zip + texts. Ro already approved the upload.
 - Ashby Submit by Intrn comes with 0.4.8 (WALK-ASHBY-SEND, intrn 4); the scripting store text changes then.
