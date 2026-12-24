@@ -10,6 +10,8 @@ Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then ST
 - Ashby Submit by Intrn comes with 0.4.8 (WALK-ASHBY-SEND, intrn 4); the scripting store text changes then.
 - When the store serves 0.4.7: message intrn 4 (it checks one approved Ashby fill without Submit), then #1285 (c8420caae, held) FIX 4 = merge main + the 4 lines in 753cc406a's commit body, keep #1331's caught listings line.
 - If apps/extension or packages/page-scripts or packages/contracts changes on main before Ro uploads: rebuild the zip (detached worktree, full pnpm install, pnpm test, pnpm run package) and tell Ro.
+- 12-24 07:00Z TOP PRIORITY for Intrn: /Users/rodrigoarista/Downloads/Intrnv3/.planning/RO-WALK-1224.md (owner intrn 3, units WALK4-*). WALK4-OWN-TAB ships with 0.4.8, does not hold 0.4.7. Offered intrn 3 build capacity; take an item only when it says so.
+- Safe Browsing install warning: Google says new developers take "a few months" to be trusted, no way to apply (support.google.com/chrome_webstore/answer/2664769). Ro to check publisher identity verification.
 - Queued, no spec: research reads served only by the claiming device's own link (extension-socket.ts:168 linkFor); flaky test people/research-people.test.ts "retries dead orders on a later day" (cause in PERSON-GOOGLE-STOP-audit1.md on unit/AUDIT-PERSON-GOOGLE-STOP-1); Inbox thread paging repeats a message when timestamps have microseconds.
 - Onboarding round 1 results: Intrnv3/.artifacts/agent-reports/ST-ROUND-1.md; intrn 4 owns the fixes (WALK-*). Round 2 needs a signed-in Chrome for ST7.
 - Before any Intrn merge: `~/.claude/tools/intrn-runner-roll.sh --login-open` prints clear, and message intrn 3 and intrn 4 (web merges restart the worker too).
