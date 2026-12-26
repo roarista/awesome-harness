@@ -1,11 +1,11 @@
 === CONTINUE ===
-Keep going: resume from NEXT below.
-NORTH STAR: every task to best builder/auditor on subscriptions; Intrn flow mgr lands audited work fast, cheaply.
-NOW: first real application (41f1942b) on hold, nothing entered or sent; OWN-WORDS live, LAND-OPEN-APP not yet.
-BRANCH: awesome-harness main | local commits NOT pushed (public repo, notes name Ro's applications; Ro told)
-DONE THIS SESSION: final resume PDF made; graduation + GPA settled; Ro said I may send without another look; order agreed with intrn 2 + 4; rehearsal passed.
-NEXT: wait for intrn 2's GO, then the "STEP 5 STRICT" line at the end of ~/Downloads/jobs/profile/HUD-ANSWERS-1225.md: upload once, wait for the read, correct 2 details, tell intrn 4, answers (Deadlines empty), intrn 4's go, Approve, tell Ro + intrn 2 it is SENT. Ro's new faults: write a new walk list.
-OPEN DECISIONS (need me): should Intrn draft "Why us"; phone check; publisher identity.
-DON'T REDO: before the GO no upload, fact edit or answers; never "Prepare again" on it; old resume never goes out; no Pages export (hangs); no 0.4.8 Store upload before it went through.
-POINTERS: .planning/STATE.md ## Active Resume Point; hourly cron "17 * * * *" (CronList); ml intrn-flow
+Keep going: resume from NEXT below. Work all night; never stop to ask Ro except spend/prod/secrets.
+NORTH STAR: every screen Ro approved is coded, audited, merged and seen on prod; nothing of other sessions lost.
+NOW: orchestrating Intrn UI, sub-agents/cloud only; 4 builders out since 06:08Z.
+BRANCH: awesome-harness main | local commits NOT pushed (public repo)
+DONE THIS SESSION: Ro's 12-25 faults listed; five roughs approved; 4 specs dispatched; HUD handed to intrn 2.
+NEXT: cd ~/Downloads/Intrnv3; git fetch; tips of origin/unit/UI-{CHAT-ROLES,YOUR-DAY,ROLE-PAGE,RUNNING}; restart ~/.claude/tools/cloud-wait.sh <branch> <tip> in background if gone; READY -> auditor (route-model.sh). Then read .planning/UI-INVENTORY-1226.md (missing = re-run that agent) -> specs for the gaps, roughs for screens without design, Your day empty first.
+OPEN DECISIONS (need me): Your day empty B1/B2 (after rough); skill match on role page; Oracle 2027; HUD "go"; 0.4.8 test result.
+DON'T REDO: no merge before intrn 2 writes HUD SENT; nothing on HUD by me; Agent prompts need "SPEC: n/a, reason" + router ID; zsh: write "${c}:refs", not "$c:refs".
+POINTERS: .planning/STATE.md ## Active Resume Point (file owners); Intrnv3/.planning/RO-WALK-1225.md; ml intrn-flow
 ===
