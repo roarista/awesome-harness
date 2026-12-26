@@ -1,7 +1,7 @@
 === CONTINUE ===
 Keep going: resume from NEXT. Work ONLY through the track-keeper sub-agent; keep this context clean.
 NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
-NOW: next combined UI merge is in test.
+NOW: next combined UI merge 0dabdffe5 is in its full test run (ledger: HANDOVER section).
 BRANCH: awesome-harness main, NOT pushed (public repo)
 DONE: #1700 (26 UI units) and #1702 (skipped email can't be sent) live; live look + signup walk done up to AI sign-in.
 NEXT: SendMessage agent ad3436e88c6e3f09d "send the tested sha, file list, smoke result" (gone = new claude agent, opus, route-model ID, brief: ledger Intrnv3/.planning/UI-TRACK-1226.md + STATE; merges only on my GO). Then ask intrn 2 for OK, give GO, tell intrn 2 + intrn 3 when live. CronList: keep the :17 hourly check, re-create if gone.
