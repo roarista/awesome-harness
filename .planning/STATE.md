@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-26 06:15Z Ro: this chat orchestrates the UI work through sub-agents; HUD step 5 is now intrn 2's, I touch nothing on it. Roughs-1225 all approved. Mine: F9 F10 F11 F12 F15 + approved screens missing in code. intrn 3: F1-F3, F6, F13, F14. intrn 4: F4, F7+F8. No merges until HUD is SENT.
 - 12-26 06:00Z Ro's 12-25 fault list: /Users/rodrigoarista/Downloads/Intrnv3/.planning/RO-WALK-1225.md (F1-F15, owners inside). Visual items wait for Ro's pick on roughs-1225/index.html beside it. 0.4.8 for Ro's own test only: load unpacked /Users/rodrigoarista/Downloads/intrn-0.4.8-try (same files as the held zip plus the id key).
 - 12-26 05:20Z flow mgr Intrn, one hourly cron (:17, session only; re-create if gone). Claude for everything, no Codex. Nothing of mine is building.
 - EXTENSION 0.4.8 waits for ONE thing: the first real approved Ashby application (41f1942b). 13 cards open, nothing uploaded, entered or sent. Packet good until 12-31 07:00Z.
