@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-26 Merge order after the freeze (told intrn 3): combined merge or APPLY-STATE-TRUTH (22332c973, in audit 1), whichever is green first; the other rebuilds on it. Known gap: the Meshy pair (same job, two places) is protected from a second application only by the 30-day rule; intrn 2 + 3 fix it after HUD.
 - 12-26 18:12Z Ro: GPT cloud agents, low effort, for every new builder and auditor in every chat (Claude quota). `dispatch-cloud.sh` and the flow scripts default to Codex Sol 6.2; ui-audit.sh uses Astra 6.3. All 7 chats told. This beats every "Claude for everything" line below. The Claude track-keeper ad3436e88c6e3f09d is retired: this chat reads the ledger and git itself.
 - 12-26 18:10Z FREEZE by intrn 2 (HUD fix in final test on 3a7c4d0a6): no merge, no deploy until "HUD SENT" or "FREEZE over". Combined merge is now local 4ab08daa9 (tree 40620ba7f, on 3a7c4d0a6), Trellis 53 vs 52; unit/UI-TRAIN-4-SPLIT (Codex, sent 18:10Z) splits our six complex functions. Then read its diff, run `bash ~/.claude/tools/flow/tk/t5-run.sh <sha>`, push as unit/UI-TRAIN-4, ask intrn 2.
 - 12-26 HOLD (intrn 2, HUD's cut-down fix in audit): after intrn 3's #1703 (0fc0a39f6, chat email card) NO merge and NO deploy until intrn 2 writes "rejected" (then land the combined merge) or "HUD SENT" (then it plus the held units). Tell the track-keeper "hold over".
