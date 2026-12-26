@@ -3,7 +3,8 @@
 #
 # Usage:
 #   tools/dispatch-cloud.sh <spec.md> [--codex|--claude] [--dry-run] [--force]
-#   Default is Claude (Ro 12-22); Codex needs --codex, only when Ro asks for it.
+#   Default is Codex Cloud, gpt-6.2-sol, low effort (Ro 12-26, Claude quota is short); Claude needs --claude.
+#   Audits: DISPATCH_CODEX_MODEL=gpt-6.3-astra, so builder and auditor differ.
 #   tools/dispatch-cloud.sh --status
 #
 # Refuses (exit 2) a spec branch not under unit/, and (exit 4) re-dispatch when
@@ -23,7 +24,7 @@
 set -euo pipefail
 
 SPEC=""
-CODEX=0
+CODEX=1
 CLAUDE=0
 DRY=0
 FORCE=0
@@ -45,7 +46,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# Claude by default (Ro 12-22): Codex only with --codex.
+# Codex by default (Ro 12-26): Claude only with --claude.
 if [[ "$CLAUDE" -eq 1 ]]; then CODEX=0; fi
 
 if [[ "$CODEX" -eq 1 ]]; then
@@ -157,9 +158,10 @@ if codex:
 else:
   sys.stdout.write(output)'
 BIN="${DISPATCH_CLAUDE_BIN:-claude}"; EFFORT=(--effort "${DISPATCH_EFFORT-high}"); [[ -n "${DISPATCH_EFFORT-high}" ]] || EFFORT=()  # DISPATCH_EFFORT= : CLI default
-if [[ "$CODEX" -eq 1 ]]; then BIN="${DISPATCH_CODEX_BIN:-codex}"; EFFORT=(); fi
+# Ro 12-26: Codex = Sol 6.2 (override DISPATCH_CODEX_MODEL). Effort: --cloud refuses -c overrides, so low comes from ~/.codex/config.toml.
+if [[ "$CODEX" -eq 1 ]]; then BIN="${DISPATCH_CODEX_BIN:-codex}"; EFFORT=(-m "${DISPATCH_CODEX_MODEL:-gpt-6.2-sol}"); fi
 # CODEX_CLOUD_ENV=<env id>: pin the saved Codex Cloud environment (else Codex picks one from the repo remote).
-[[ "$CODEX" -eq 1 && -n "${CODEX_CLOUD_ENV:-}" ]] && EFFORT=(--env "$CODEX_CLOUD_ENV")
+[[ "$CODEX" -eq 1 && -n "${CODEX_CLOUD_ENV:-}" ]] && EFFORT+=(--env "$CODEX_CLOUD_ENV")
 CMD=(python3 -c "$PY" "$CODEX" "$BIN" ${EFFORT[@]+"${EFFORT[@]}"} --cloud "$PROMPT")
 
 if [[ "$DRY" -eq 1 ]]; then

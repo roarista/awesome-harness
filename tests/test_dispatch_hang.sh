@@ -8,6 +8,6 @@ git config user.email t@example.com; git config user.name t
 printf '# X (branch: unit/X)\n' > s.md; git add s.md; git commit -qm s; git remote add origin "$TMP/r.git"; git push -q -u origin HEAD
 mkdir "$TMP/py"; printf 'import os, time\nos.waitpid = lambda pid, opt: (0, 0) if opt else time.sleep(30) or (pid, 0)\n' > "$TMP/py/sitecustomize.py"
 printf '#!/bin/sh\necho "session_HANG1 ok"; sleep 60\n' > "$TMP/fake"; chmod +x "$TMP/fake"
-t0=$SECONDS; out="$(PYTHONPATH="$TMP/py" DISPATCH_CLAUDE_BIN="$TMP/fake" bash "$S" s.md 2>/dev/null)"; took=$((SECONDS - t0))
+t0=$SECONDS; out="$(PYTHONPATH="$TMP/py" DISPATCH_CLAUDE_BIN="$TMP/fake" bash "$S" s.md --claude 2>/dev/null)"; took=$((SECONDS - t0))
 if [[ "$out" == *"session_HANG1 s.md" && "$took" -lt 12 ]]; then echo "PASS: unreaped child, done in ${took}s"
 else echo "FAIL: ${took}s out=$out"; exit 1; fi
