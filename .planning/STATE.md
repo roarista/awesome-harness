@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-26 06:00Z Ro's 12-25 fault list: /Users/rodrigoarista/Downloads/Intrnv3/.planning/RO-WALK-1225.md (F1-F15, owners inside). Visual items wait for Ro's pick on roughs-1225/index.html beside it. 0.4.8 for Ro's own test only: load unpacked /Users/rodrigoarista/Downloads/intrn-0.4.8-try (same files as the held zip plus the id key).
 - 12-26 05:20Z flow mgr Intrn, one hourly cron (:17, session only; re-create if gone). Claude for everything, no Codex. Nothing of mine is building.
 - EXTENSION 0.4.8 waits for ONE thing: the first real approved Ashby application (41f1942b). 13 cards open, nothing uploaded, entered or sent. Packet good until 12-31 07:00Z.
 - Ro typed to me 12-25: I may send it and anything else from Ro's account without another look (read as: the prepared job applications). I press Approve, only after intrn 4's go on the exact card and file.
