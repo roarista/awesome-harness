@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-26 21:28Z (newer than the lines below): UI-LOOK-4 READY 523d50b0f and UI-LOOK-6 READY 62c3647c4, first audits sent (unit/AUDIT-UI-LOOK-4-1, unit/AUDIT-UI-LOOK-6-1). CHAT-NEW-ROLES sent on top of UI-LOOK-4. Still building: UI-A-APPLICATION, UI-A-APPROVALS. Call flow/ui-audit.sh by FULL path, a relative path fails.
 - 12-26 21:22Z ROLE: this chat runs the Intrn UI work and the merge order. Every item of Ro's lists: /Users/rodrigoarista/Downloads/Intrnv3/.planning/RO-LIST-STATUS-1226.md (update on change). Unit detail: UI-TRACK-1226.md section 0 there.
 - LIVE: #1713 (26b7baac8), #1706 (5459682fd = main, web + worker, boxes need no roll), extension 0.4.8 in the Chrome store (Google serves it, checked 21:10Z).
 - DEPLOY HOLD since 21:11Z, set by me, told intrn 2, 3, 4: Ro signs up with a NEW ACCOUNT on prod (first real payment since #1706; told: do not pay twice, send time + screenshot to us, intrn 3 looks at once). Lift it when Ro says setup is finished: write intrn 3 "merge #1711 at 1f2db0c25" (tested: web 888, guards 248, browser 23 of 23), and tell intrn 2 + 4.
