@@ -3,8 +3,8 @@ Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then ST
 
 ## Active Resume Point
 - 12-26 22:37Z (newest; wins over the lines below): DEPLOY HOLD LIFTED (Ro 22:31Z in intrn 4: "you can keep merging and run the full tests either way"). Told intrn 2, 3, 4. Order: #1711 at 1f2db0c25 (intrn 3) > #1650 at 9a18462cd (intrn 4) > LAND-RESUME-6 at 2b2c7ba41 (intrn 2) > HOME-ONCE (intrn 4) > READY-OPENS > PLACE-FOLLOW-3 > our UI group.
-  CLEARED: UI-A-APPLICATION c44df6cbf, UI-A-APPROVALS 873e96cfa (read by hand), UI-LOOK-4 523d50b0f (audit 1 PASS WITH FIXES, fix = CHAT-WORKPLACE). Browser specs + screenshots run at landing.
-  IN THE CLOUD: UI-LOOK-6 (audit 1 REJECT: only a stale logo test; fix sent), UI-A-CONVERSATION refresh on 873e96cfa (needs an audit), CHAT-NEW-ROLES 92c631f90 (audit 1 sent), CHAT-NEW-ROLES-2 (worker part, lands a day after part 1), CHAT-WORKPLACE (on CHAT-NEW-ROLES).
+  CLEARED: UI-A-APPLICATION c44df6cbf, UI-A-APPROVALS 873e96cfa (read by hand), UI-LOOK-4 523d50b0f (audit 1 PASS WITH FIXES, fix = CHAT-WORKPLACE), UI-LOOK-6 848664fa7 (fix after audit 1 read: test only). Browser specs + screenshots run at landing.
+  IN THE CLOUD: UI-A-CONVERSATION refresh on 873e96cfa (needs an audit), CHAT-NEW-ROLES (audit 1 REJECT: a model-made cards fence with a nonbreaking space survived; fix sent 22:45Z, then a fix check; CHAT-NEW-ROLES-2 and CHAT-WORKPLACE take it in after), CHAT-NEW-ROLES-2 (worker part, lands a day after part 1), CHAT-WORKPLACE (on CHAT-NEW-ROLES).
   LANDING NOTE: UI-LOOK-6 conflicts with main's squash of #1713 in first-run/page.tsx, blocked.test.tsx, company-logo.tsx, company-logo-look.test.tsx: take the unit's side, main had not changed them (audit 1 proof, main 5459682fd).
   SPEC TO WRITE: 150-character draft name is cut on the first results page (first-results-view.tsx:40,47, older than us).
 - 12-26 21:22Z ROLE: this chat runs the Intrn UI work and the merge order. Every item of Ro's lists: /Users/rodrigoarista/Downloads/Intrnv3/.planning/RO-LIST-STATUS-1226.md (update on change). Unit detail: UI-TRACK-1226.md section 0 there.
