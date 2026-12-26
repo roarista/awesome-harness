@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-26 HOLD (intrn 2, HUD's cut-down fix in audit): after intrn 3's #1703 (0fc0a39f6, chat email card) NO merge and NO deploy until intrn 2 writes "rejected" (then land the combined merge) or "HUD SENT" (then it plus the held units). Tell the track-keeper "hold over".
 - 12-26 17:55Z ROLE: this chat only keeps the Intrn UI work on track. One track-keeper sub-agent holds the detail (hourly :17 cron); its ledger /Users/rodrigoarista/Downloads/Intrnv3/.planning/UI-TRACK-1226.md is the truth for units, tips, audits. It merges only on a GO from this chat.
 - LIVE: #1700 = 25590caff (26 UI units, 16:13Z), #1702 = 31abd6db3 (skipped email draft can no longer be sent, 17:27Z). Signed-in live look by f2: nothing badly broken; list and pictures in the ledger.
 - NEXT MERGE (in test, local commit 0dabdffe5, tree d055e9428, full run going, all five units READY): UI-LOOK-3 (logos, bullet lists, dates), UI-LOOK-5 (setup, plans, call helper), FIX-RESULT-WORDS (honest free-run text), FIX-NEW-STUDENT (step count, signup faults), skipped-draft display line. Keeper sends sha + file list + smoke -> send to intrn 2 for OK -> GO -> write intrn 2, intrn 3 when live.
