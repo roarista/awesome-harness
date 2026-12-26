@@ -24,10 +24,15 @@ git remote add origin "$TMP/remote.git"
 git push -q -u origin HEAD 2>/dev/null
 SHA="$(sha256sum "$SPEC" | awk '{print $1}')"
 
+unset CODEX_CLOUD_ENV DISPATCH_CODEX_MODEL DISPATCH_EFFORT
+out="$(CODEX_CLOUD_ENV=env_123 bash "$SCRIPT" "$SPEC" --dry-run)"
+[[ "$out" == *codex\ -m\ gpt-6.2-sol\ --env\ env_123\ --cloud* ]] && ok "pinned env keeps the model" || bad "pinned env drops the model"
 # 1. dry-run (claude path) prints the launch command with sha + branch
 out="$(bash "$SCRIPT" "$SPEC" --dry-run)"
+[[ "$out" == *codex\ -m\ gpt-6.2-sol\ --cloud* ]] && ok "default is codex sol" || bad "default is not codex sol"
+out="$(bash "$SCRIPT" "$SPEC" --claude --dry-run)"
 [[ "$out" == python3\ -c\ * && "$out" == *claude\ --effort\ high\ --cloud* ]] && ok "dry-run pty launcher command, effort high" || bad "dry-run claude command: $out"
-out="$(DISPATCH_EFFORT= bash "$SCRIPT" "$SPEC" --dry-run)"
+out="$(DISPATCH_EFFORT= bash "$SCRIPT" "$SPEC" --claude --dry-run)"
 [[ "$out" == *claude\ --cloud* ]] && ok "DISPATCH_EFFORT= drops --effort" || bad "empty effort: $out"
 out="$(bash "$SCRIPT" "$SPEC" --dry-run --codex)"
 [[ "$out" != *--effort* ]] && ok "codex gets no --effort" || bad "codex effort: $out"
@@ -40,7 +45,7 @@ p="${out//\\/}"; [[ "$p" == *"git push -u origin unit/UX-demo"* && "$p" == *BLOC
 
 # 2. dry-run (codex path)
 out="$(bash "$SCRIPT" "$SPEC" --codex --dry-run)"
-[[ "$out" == python3\ -c\ * && "$out" == *codex\ --cloud* ]] && ok "dry-run codex command" || bad "dry-run codex command: $out"
+[[ "$out" == python3\ -c\ * && "$out" == *codex\ -m\ gpt-6.2-sol\ --cloud* ]] && ok "dry-run codex command" || bad "dry-run codex command: $out"
 set +e; err="$(bash "$SCRIPT" "$SPEC" --codex env_123 --dry-run 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 2 && "$err" == *"--codex takes no argument"* ]] && ok "old --codex ENV_ID form rejected" || bad "old codex form: rc=$rc out=$err"
 
@@ -74,24 +79,24 @@ mkdir -p "$TMP/bin"
 printf '#!/bin/sh\necho "launched session_TEST123 ok"\nsleep 60\n' > "$TMP/bin/fake-ok"
 printf '#!/bin/sh\nexit 0\n' > "$TMP/bin/fake-none"
 chmod +x "$TMP/bin/fake-ok" "$TMP/bin/fake-none"
-set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-ok" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
+set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-ok" bash "$SCRIPT" "$SPEC" --claude </dev/null 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 0 && "$out" == *"session_TEST123 $SPEC"* ]] && ok "no-tty launch logs session id" || bad "no-tty launch: rc=$rc out=$out"
 grep -q session_TEST123 .artifacts/cloud-dispatch.log && ok "log file has session id" || bad "log file missing id"
 
 # 6b. child that ignores SIGTERM must not hang dispatch
 printf '#!/bin/sh\ntrap "" TERM\necho "launched session_TERM1 ok"\nwhile :; do sleep 1; done\n' > "$TMP/bin/fake-stubborn"; chmod +x "$TMP/bin/fake-stubborn"
-t0=$(date +%s); set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-stubborn" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
+t0=$(date +%s); set +e; out="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-stubborn" bash "$SCRIPT" "$SPEC" --claude </dev/null 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 0 && "$out" == *session_TERM1* && $(( $(date +%s) - t0 )) -lt 20 ]] && ok "TERM-ignoring child is killed, no hang" || bad "stubborn child: rc=$rc out=$out"
 
 # 7. fake claude that prints nothing -> exit 1
-set +e; err="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-none" bash "$SCRIPT" "$SPEC" </dev/null 2>&1)"; rc=$?; set -e
+set +e; err="$(DISPATCH_CLAUDE_BIN="$TMP/bin/fake-none" bash "$SCRIPT" "$SPEC" --claude </dev/null 2>&1)"; rc=$?; set -e
 [[ "$rc" -eq 1 ]] && ok "no session id -> exit 1" || bad "no id: rc=$rc out=$err"
 
 # Codex launches in a PTY and logs a marker in place of a session id.
 cat > "$TMP/bin/fake-codex-ok" <<'SH'
 #!/bin/sh
-if [ ! -t 0 ] || [ "$#" -ne 2 ] || [ "$1" != --cloud ]; then
-  echo "Error: expected --cloud and a prompt in a PTY"
+if [ ! -t 0 ] || [ "$#" -ne 4 ] || [ "$1" != -m ] || [ "$3" != --cloud ]; then
+  echo "Error: expected -m MODEL --cloud and a prompt in a PTY"
   exit 1
 fi
 echo "☁️ Codex Cloud"
