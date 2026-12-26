@@ -1,12 +1,11 @@
 === CONTINUE ===
-Keep going: resume from NEXT. New builders/auditors: GPT cloud only (Ro 12-26), no Claude subagents.
-NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
-NOW: #1713 with main c5325bcfa in = local 723668fc3 (branch tk-landing-1226, tree dc5885f15), t5-run.sh on it since 20:20Z.
+Keep going: resume from NEXT. GPT cloud builders/auditors only, up to 10 at once; no Claude subagents.
+NORTH STAR: everything on Ro's lists coded, audited, live and seen on prod; nothing lost.
+NOW: HUD GOES: no merge/deploy until intrn 2 writes "HUD SENT". #1713 (723668fc3) in its browser + security rerun.
 BRANCH: awesome-harness main, NOT pushed (public repo)
-DONE: #1700 (26 UI units) and #1702 (skipped email can't be sent) live; live look + signup walk done up to AI sign-in.
-HOLD: loosened 20:15Z by intrn 2, one merge at a time: #1713 (ours), #1706, #1711. "HUD GOES" = nobody merges until "HUD SENT". Still held until HUD SENT: worker/src/apply, facts, resume, approvals, packages/runner, contracts, prompts, page-scripts, scripts/u0-fly, pnpm-lock.yaml.
-NEXT: green -> push to unit/UI-TRAIN-4 -> main still c5325bcfa and no "HUD GOES" -> write intrn 2 the head -> squash with --match-head-commit -> watchlive.sh, look live -> tell intrn 2 + 3 the sha when web AND worker are live. Then: FIX-FIRST-CARDS a894ec4ed (READY, diff read, pictures fine). FIX-GPA-DEFAULT 45d8ae070 audit 8 PASS, held until HUD SENT. FIX-OUTAGE-NOT-COUNTED fix 1 READY 81295f45a, audit 2 (Astra) sent 20:10Z; still to do there: come-back time in local time, not UTC; browser specs run here on the Mac; rejected twice = simplify. Hourly cron at :17. Use shas from ls-remote or origin/<branch>, FETCH_HEAD is shared.
-OPEN DECISIONS (Ro): refill SerpApi (free runs find no people)? 0.4.8 window test; major field.
-DON'T REDO: held units before HUD SENT; third patches; student 69665b4d; prod data; any merge during FREEZE.
-POINTERS: .planning/STATE.md ## Active Resume Point; ml intrn-flow
+DONE: GPT switch in all chats; #1713 built, Trellis 52; 6 units sent in parallel; page of screens for Ro.
+NEXT: read /tmp/t4-e1.log, t4-e2.log, t4-s.log (else `bash ~/.claude/tools/flow/tk/t5-browser-security.sh tk-landing-1226`); check the 6 units in STATE for READY; after HUD SENT merge in STATE's order. Re-create the hourly :17 cron if gone.
+OPEN DECISIONS (Ro): major field (low). Ro tests 0.4.8 only after HUD SENT: tell Ro then.
+DON'T REDO: FIX-OUTAGE-NOT-COUNTED (parked), free-search tests, held units before HUD SENT, student 69665b4d, prod data. FETCH_HEAD is shared: use origin/<branch>.
+POINTERS: .planning/STATE.md Active Resume Point; Intrnv3/.planning/RO-LIST-STATUS-1226.md, UI-TRACK-1226.md, ui-review-1226/index.html; ml intrn-flow
 ===
