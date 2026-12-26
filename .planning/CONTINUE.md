@@ -9,3 +9,5 @@ OPEN DECISIONS (need me): none block. Asked: 0.4.8 test, Oracle 2027.
 DON'T REDO: never wait for UI picks (build recommended, show pictures); HUD: never touch; no merge in the hold; Agent prompts need "SPEC: n/a, reason" + router ID.
 POINTERS: Intrnv3/.planning/RO-WALK-1225.md (THE list); .planning/STATE.md ## Active Resume Point (file owners); ml intrn-flow
 ===
+
+TRACK-KEEPER BRIEF (re-create if gone; claude agent, opus, router ID): read STATE Active Resume Point, RO-WALK-1225.md, ledger UI-TRACK-1226.md. (1) earlier approved plans beat 1226 specs, fix specs; (2) colour + real logos in every UI spec; (3) compare each branch with its spec, correct drift, answer QUESTIONs; (4) ui-go.sh fills slots (max 10), ui-audit.sh for READY units. No merges, deploys, HUD, prod data, other chats' files, or subagents. Return <=10 lines.

@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-26 Ro after /clear: EARLIER APPROVED PLANS WIN over roughs-1226a/b/c (Your day and most screens); the new set fills gaps only, otherwise approved. Add more colour + real company logos to every UI unit. Main only keeps track: one track-keeper sub-agent does conflicts, drift, queue and audits hourly (:17 cron); ledger /Users/rodrigoarista/Downloads/Intrnv3/.planning/UI-TRACK-1226.md. Main merges only after HUD SENT.
 - 12-26 (night) Ro: THIS chat orchestrates the Intrn UI work all night, everything through sub-agents and cloud builders, clean context, until coded, pushed, merged; other sessions' code must not be lost. Claude for everything. One hourly cron (:17; re-create if gone).
 - List with owners and Ro's words: /Users/rodrigoarista/Downloads/Intrnv3/.planning/RO-WALK-1225.md (F1-F16). All five roughs in .planning/roughs-1225/index.html approved 12-26; new screens follow that style.
 - MINE, building since 06:08Z (sessions in the dispatch log): unit/UI-CHAT-ROLES, unit/UI-YOUR-DAY (part A), unit/UI-ROLE-PAGE, unit/UI-RUNNING. Specs are on the branches. The last two start at unit/STARTED-SHOWN and merge after it; UI-CHAT-ROLES merges after it too. Per READY: one auditor on another Claude model, one fix round, squash merge, look on prod.
