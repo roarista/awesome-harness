@@ -3,7 +3,7 @@ Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then ST
 
 ## Active Resume Point
 - 12-26 22:37Z (newest; wins over the lines below): DEPLOY HOLD LIFTED (Ro 22:31Z in intrn 4: "you can keep merging and run the full tests either way"). Told intrn 2, 3, 4. Order: #1711 at 1f2db0c25 (intrn 3) > #1650 at 9a18462cd (intrn 4) > LAND-RESUME-6 at 2b2c7ba41 (intrn 2) > HOME-ONCE (intrn 4) > READY-OPENS > PLACE-FOLLOW-3 > our UI group.
-  23:27Z: #1711 MERGED d96f04f17 (23:19Z), worker live 23:25Z, web deploying.
+  23:27Z: #1711 MERGED d96f04f17 (23:19Z), worker and web live 23:27Z; not looked at on prod by us.
   CLEARED: UI-A-APPLICATION c44df6cbf, UI-A-APPROVALS 873e96cfa (read by hand), UI-LOOK-4 523d50b0f (audit 1 PASS WITH FIXES, fix = CHAT-WORKPLACE), UI-LOOK-6 848664fa7 (fix after audit 1 read: test only). Browser specs + screenshots run at landing.
   IN THE CLOUD: UI-A-CONVERSATION 3e14b2684 READY (refresh on 873e96cfa), audit 3 sent (unit/AUDIT-UI-A-CONVERSATION-3), CHAT-NEW-ROLES 5f05f38c0 CLEARED (fix after audit 1 read; merges clean into CHAT-WORKPLACE), CHAT-NEW-ROLES-2 6bf1fc7fe READY (worker part, holds the fence fix; audit 1 sent 23:27Z; lands a day after part 1 is live). CHAT-WORKPLACE 434b8da0f CLEARED (code read; its BLOCKED was 3 route-guard timeouts in the cloud, no import changed: run route-guard at landing); lands with CHAT-NEW-ROLES.
   LANDING NOTE: UI-LOOK-6 conflicts with main's squash of #1713 in first-run/page.tsx, blocked.test.tsx, company-logo.tsx, company-logo-look.test.tsx: take the unit's side, main had not changed them (audit 1 proof, main 5459682fd).
