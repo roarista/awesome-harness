@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT below.
 NORTH STAR: every task to best builder/auditor on subscriptions; Intrn flow mgr lands audited work fast, cheaply.
-NOW: flow mgr Intrn, hourly check (CronList; re-create "17 * * * *" if gone). 0.4.8 waits for the HUD application; HUD on hold, 13 cards open, nothing entered or sent.
-BRANCH: awesome-harness main | handoff committed, not pushed
-DONE THIS SESSION: 0.4.8 connected; HUD form read; answers written, Ro said yes; Ro's walk list rechecked; resume draft made.
-NEXT: follow .now.md NEXT (three "go" steps with intrn 4; stop rules in the private answers file). Ro also sends new faults: write a new walk list.
-OPEN DECISIONS (need me): OK on the PDF; should Intrn draft "Why us"; phone check; publisher identity.
-DON'T REDO: no upload, fact edit or "Prepare again" before OPEN-APP-KEEPS-FILE is live; no Pages export by osascript (hangs); no 0.4.8 Store upload before HUD went through.
-POINTERS: ~/Downloads/jobs/profile/HUD-ANSWERS-1225.md (private); .planning/STATE.md ## Active Resume Point; ml intrn-flow
+NOW: first real application (41f1942b) on hold, nothing entered or sent; OWN-WORDS live, LAND-OPEN-APP not yet.
+BRANCH: awesome-harness main | local commits NOT pushed (public repo, notes name Ro's applications; Ro told)
+DONE THIS SESSION: final resume PDF made; graduation + GPA settled; Ro said I may send without another look; order agreed with intrn 2 + 4; rehearsal passed.
+NEXT: wait for intrn 2's GO, then the "STEP 5 STRICT" line at the end of ~/Downloads/jobs/profile/HUD-ANSWERS-1225.md: upload once, wait for the read, correct 2 details, tell intrn 4, answers (Deadlines empty), intrn 4's go, Approve, tell Ro + intrn 2 it is SENT. Ro's new faults: write a new walk list.
+OPEN DECISIONS (need me): should Intrn draft "Why us"; phone check; publisher identity.
+DON'T REDO: before the GO no upload, fact edit or answers; never "Prepare again" on it; old resume never goes out; no Pages export (hangs); no 0.4.8 Store upload before it went through.
+POINTERS: .planning/STATE.md ## Active Resume Point; hourly cron "17 * * * *" (CronList); ml intrn-flow
 ===

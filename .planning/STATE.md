@@ -2,11 +2,12 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
-- 12-26 03:20Z flow mgr Intrn, one hourly cron (:17, session only; re-create if gone). Claude for everything, no Codex. Nothing of mine is building.
-- EXTENSION 0.4.8 waits for ONE thing: the real approved Ashby application (HUD, 41f1942b). Done: Store version off, 0.4.8 on and connected (device row 0.4.8, intrn 4), form read, 13 question cards open. Nothing entered, nothing sent.
-- 12-25 evening: resume questions settled, final PDF made (path in the private answers file), waits for Ro's OK. Ro tests the product now and sends a new list of faults: write it to a new walk list, then loop.
-- HUD is on HOLD until all four: (a) Ro approves the corrected resume PDF; (b) unit/OWN-WORDS live; (c) unit/OPEN-APP-KEEPS-FILE live (intrn 4 writes for both); (d) resume uploaded ONCE in Settings, then intrn 4 confirms the 13 cards are still there. Then enter the answers, 5 optional first, then 8 required. intrn 4 checks the card, Ro sees all of it, only Ro approves. Answers, resume facts and open questions: /Users/rodrigoarista/Downloads/jobs/profile/HUD-ANSWERS-1225.md (private, never copy into this public repo).
-- Until (c): no resume upload, no fact edits in Intrn, no "Prepare again" anywhere.
+- 12-26 05:20Z flow mgr Intrn, one hourly cron (:17, session only; re-create if gone). Claude for everything, no Codex. Nothing of mine is building.
+- EXTENSION 0.4.8 waits for ONE thing: the first real approved Ashby application (41f1942b). 13 cards open, nothing uploaded, entered or sent. Packet good until 12-31 07:00Z.
+- Ro typed to me 12-25: I may send it and anything else from Ro's account without another look (read as: the prepared job applications). I press Approve, only after intrn 4's go on the exact card and file.
+- Order: OWN-WORDS live (done, #1638, 5d0fbd1f4, 05:13Z) -> LAND-OPEN-APP live (#1626, branch unit/LAND-OPEN-APP) -> intrn 2's check on a prod test student -> intrn 2's GO -> strict steps at the end of /Users/rodrigoarista/Downloads/jobs/profile/HUD-ANSWERS-1225.md (private: answers, stop rules, resume path; never copy into this public repo).
+- Until that GO: no resume upload, no fact edit, no answers, never "Prepare again" on it. Both units live is not the GO.
+- Ro tests intrn.dev with another account and sends a new fault list: write it to a new walk list in Intrnv3/.planning, split it over the chats, loop again.
 - Ro's other 8 applications (Trajectory 90903b9f, Happyrobot f283ef8d + cc0645c2, then formic 022dde47 + d98158c9, then the 3 visible Nvidia cards "Not prepared"): press only "Prepare again", after HUD is sent, the new resume is in, and intrn 2 says unit/RESUME-REWRITE-FREE is live and one real tailored PDF was opened. Tell intrn 3 when each group is pressed. Pareto Labs is closed.
 - After HUD went through (intrn 4 says so): (1) last "done" line in ~/.intrn-roll/roll.log says fail=0 and no box or FLY_IMAGE is older than main 8fe3331d8; (2) rename /Users/rodrigoarista/Downloads/intrn-store-0.4.8-NOT-YET to intrn-store-0.4.8; (3) tell Ro to upload the zip (main f36eb1d51, sha256 6376146b...) and paste the 3 texts in STORE-TEXTS-0.4.8.md. Rebuild only if a check finds a fault, and tell intrn 4 first.
 - PROPOSAL waiting for Ro: Intrn drafts "Why us" answers from resume + posting, the student edits or approves. Not sent to a builder.
