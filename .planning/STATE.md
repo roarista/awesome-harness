@@ -2,6 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 07:36Z TEAM-EXTENSION-0410 READY 14a60c7468 (tip 8ab05188ad), AUDIT-TEAM-EXTENSION-0410-1 sent; on the Mac its 19 extension browser tests and 1,490 gateway+submit tests pass. PROVEN there: a cloud lead has gh and `git push --dry-run origin HEAD:main` exit 0, so leads can merge themselves (in ASK-ONCE-1227 the pre-push hook refused it: CI lookup 403).
+- POOL-FIRST audit 1 REJECT (4 HIGH) and LAND-WORD-ONLY-2 audit 1 REJECT (file left after account deletion). ASK-ONCE-1227 answered 07:31Z. QUEUE now: 1-READY-OPENS, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train).
 - 12-27 07:28Z UI-TRAIN-5 audit 2 REJECT (190dcd37e): (A) a second Send press at the same spot can queue the NEXT draft after a refresh; (B) application page says "Preparing to submit" with failed materials. FIX ROUND 3 sent 07:24Z (tip ebeb7977fe). PR #1721 stays draft. At READY: read the diff, one fix check (audit 3, only A and B), Mac: approvals, skipped-draft, application-detail specs + web suite, then merge.
 - READY-OPENS audit 3 REJECT: Stop can lose to a start; one event opens all older Applies. ASK-ONCE-1227 BLOCKED on one more file, answered. QUEUE, in order: tk/queue/0-ASK-ONCE-1227.txt, 1-READY-OPENS.txt, then 4-LAND-WORD-ONLY-2.txt (after the train). Send: ~/.claude/tools/flow/ui-answer.sh <UNIT> "<words>" < file.
 - LAND ORDER: UI-TRAIN-5, FORM-WAKE-LITE (passed), then whatever passes first. FORM-WAKE-LITE could only go first if its Trellis share fell below main's edge; not worth it.
