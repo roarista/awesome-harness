@@ -4,7 +4,7 @@ NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothi
 NOW: only manager of Intrn; main 77c1d1dccb live; nothing waits to merge; Codex out until 01-02 22:29Z. No deploy hold.
 BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes on private branch notes/ui-1226
 DONE THIS SESSION: landed #1721-#1724, #1726, #1727, #1728; #1729 by cntrl db.
-NEXT: SMALL-FIXES-1227 READY 153e9f13b7, in AUDIT-SMALL-FIXES-1227-1 (its 5b answer = fix first, card and plan differ on visa). LAND-WORD-ONLY-2 READY 25a6ef4c82, in AUDIT-LAND-WORD-ONLY-2-3; on PASS make a new Mac test folder, full gate, merge alone. Watch ASK-IN-CHAT, MAIL-CONNECT-WHY, SMALL-FIXES-1227; stop at 60% of Claude week. Lost items are in MASTER-LIST 3b as four projects: one TEAM LEAD each (docs/team-leads.md) when quota allows.
+NEXT: SMALL-FIXES-1227 READY 153e9f13b7, in AUDIT-SMALL-FIXES-1227-1 (its 5b answer = fix first, card and plan differ on visa). LAND-WORD-ONLY-2 in fix after audit 3 (one bullet), then a short fix check; on PASS make a new Mac test folder, full gate, merge alone. Watch ASK-IN-CHAT, MAIL-CONNECT-WHY, SMALL-FIXES-1227; stop at 60% of Claude week. Lost items are in MASTER-LIST 3b as four projects: one TEAM LEAD each (docs/team-leads.md) when quota allows.
 OPEN DECISIONS (Ro): none; Google sign-in for the video is Ro's to do.
 DON'T REDO: bigger boxes; PLACE-FOLLOW-3/-4; free-search tests; no push to a branch with a running builder.
 POINTERS: .planning/STATE.md Active Resume Point; Intrnv3/.planning/MASTER-LIST.md section 0; ml intrn-flow
