@@ -2,6 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 06:50Z TEAM-PEOPLE-EMAIL READY 05859d6527 (diff partly read, no fault seen; lands after POOL-FIRST and EMAIL-FIND-CALM), AUDIT-TEAM-PEOPLE-EMAIL-1 sent. ASK-IN-CHAT READY 7386432f43, AUDIT-ASK-IN-CHAT-1 sent. MY FINDING for its fix round, whatever the audit says: question-cards.ts openFormQuestions groups by wording only, so one answer goes to every company for "Why do you want to work here?" and "How did you hear about us?" (settled: asked per application), and to two same-worded fields on ONE form (two references). Fix: never join two targets of one application; join across companies only when the question is certainly about the student (same rule as ASK-ONCE fix 1).
+- Train: security 817 passed + the 2 port-clash tests pass on free ports (/tmp/l2-s2.log); part 2: 32 passed; part 5: 20 passed, 1 skipped. Left: parts 3, 4, audit 2.
 - 12-27 06:46Z NOW: UI-TRAIN-5 browser run in two lanes: tk/train5-run.log (part 1: 44 passed; parts 2, 3) and tk/lane2.log (/tmp/tk-landing2, pg 55440, ports 3297/3298: security, then parts 5 and 4 from tk/lane2.parts; logs /tmp/l2-*.log). When part 3 is done and lane 2 has 4 and 5, stop the first run. Trellis on 190dcd37e: 52, exit 0. No PR open yet. AUDIT-UI-TRAIN-5-2 says it reproduced "Send after revision change": wait for its verdict before the PR.
 - NEEDS-LOUD READY b1be022a54, diff read; AUDIT-NEEDS-LOUD-1 sent 06:39Z. BEFORE ITS DEPLOY: the web service on Render needs the worker's VAPID_PUBLIC_KEY (public half only), else no "Turn on alerts".
 - READY-OPENS diff read by me, no fault seen; waits for AUDIT-READY-OPENS-3.
