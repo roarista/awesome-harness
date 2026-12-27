@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 08:36Z ANSWER-POLISH audit 1 REJECT (could draft national origin / H-1B; stale question). Fix queued: tk/queue/2-ANSWER-POLISH.txt (allow list of question types, my decision). QUEUE: 1-POOL-FIRST, 2-ANSWER-POLISH, 3-GUARD-SENT-ONCE (after the train is on main).
 - 12-27 08:33Z POOL-FIRST audit 2 REJECT (its 4 old findings closed; planner misses new people after an empty search, sixth company starves). Simpler fix queued: tk/queue/1-POOL-FIRST.txt, next free slot. TEAM-PEOPLE-EMAIL already merged 30b9c77451 and must merge the new tip again.
 - 12-27 08:28Z LAND-WORD-ONLY-2 fix 5 sent, on the tip of UI-TRAIN-5. Queue left: 3-GUARD-SENT-ONCE (after the train is on main).
 - 12-27 08:43Z TEAM-PEOPLE-EMAIL asked for a migration for the 402 lease; answered: none, wait out the lease uncharged.
