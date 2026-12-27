@@ -1,11 +1,11 @@
 === CONTINUE ===
 Keep going: resume from NEXT. GPT cloud builders/auditors only, up to 10; no Claude subagents.
 NORTH STAR: everything on Ro's lists coded, audited, live and seen on prod; nothing lost.
-NOW: Ro signs up with a NEW ACCOUNT on prod (0.4.8 from the store, first real payment since #1706). DEPLOY HOLD for all chats.
+NOW: unit/UI-TRAIN-5 (Intrnv3, eleven UI units in one branch) is in its fix round in the cloud. No deploy hold (Ro lifted it 12-26 22:31Z).
 BRANCH: awesome-harness main, NOT pushed (public repo)
-DONE: #1713 and #1706 live (main 5459682fd); 0.4.8 live in the store; Resume page and small fixes cleared.
-NEXT: 1) Ro says setup is finished -> write intrn 3 "merge #1711 at 1f2db0c25", tell intrn 2 + 4 the hold is over; a fault in Ro's test comes first. 2) Meanwhile collect READY of UI-LOOK-4 (then `~/.claude/tools/flow/ui-go.sh CHAT-NEW-ROLES origin/unit/UI-LOOK-4`), UI-LOOK-6, UI-A-APPLICATION, UI-A-APPROVALS: `~/.claude/tools/cloud-wait.sh -C ~/Downloads/Intrnv3 unit/<U>`, check each fix.
-OPEN DECISIONS (Ro): "Why us" drafts; major field (low).
-DON'T REDO: free-search tests, FIX-OUTAGE-NOT-COUNTED (parked), live-hint cursor in SMALL-TRUTHS (dropped), student 69665b4d, prod data. FETCH_HEAD is shared: use origin/<branch>.
-POINTERS: .planning/STATE.md Active Resume Point; Intrnv3/.planning/RO-LIST-STATUS-1226.md; ml intrn-flow
+DONE: #1711, #1650, #1717, #1719, #1720 live; #1642 merged; UI-TRAIN-5-B c5ad3da42 and CHAT-NEW-ROLES-2 4b1529f28 cleared.
+NEXT: `~/.claude/tools/cloud-wait.sh -C ~/Downloads/Intrnv3 unit/UI-TRAIN-5 41dd05a4a` in background (READY may be there already: git fetch, read the tip). At READY do "AT READY" steps 1-7 in .planning/STATE.md, Active Resume Point: read the diff, join -B and main, fix check, full browser run on the Mac, PR, merge, look on prod.
+OPEN DECISIONS (Ro): did payment go straight to the AI sign-in; may we list ~/.claude/jobs (63 GB) for deletion; "Why us" drafts.
+DON'T REDO: PLACE-FOLLOW-3/-4 (rejected), free-search tests, FIX-OUTAGE-NOT-COUNTED (parked), prod data. No spec push to a branch with a running builder.
+POINTERS: .planning/STATE.md; Intrnv3/.planning/RO-LIST-STATUS-1226.md; ml intrn-flow
 ===
