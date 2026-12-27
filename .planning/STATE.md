@@ -2,6 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 12:05Z GROUP to land = /tmp/tk-landing2 00c64e9263: main + LIVE-LOOK-1227 + TEAM-EXTENSION-0410 + READY-OPENS; tests /tmp/o1*.log there, the release's own and the Chrome walks in /tmp/tk-landing (/tmp/x1*.log, /tmp/x-*.log). Waits for AUDIT-LIVE-LOOK-1227-1 too.
+- MAIL-CONNECT-WHY is OUT of the group: audit 3 REJECT (over the limit no advice works) and next build FAILS (import './mail-return.js' in apps/web): fix 3 sent on my joined head 5c8eaaf07b. LESSON: run `next build` (any e2e spec does) for every unit that adds an import in apps/web; the cloud checks do not. GUARD-SENT-ONCE fix READY adcd4086ca, AUDIT-GUARD-SENT-ONCE-7 sent. ASK-IN-CHAT sent again 11:57Z with rounds 4+5. LAND-WORD-ONLY-2 READY 5eabc04f66, AUDIT-LAND-WORD-ONLY-2-2 sent. Mac disk 3.7 GB free.
 - 12-27 12:00Z READY-OPENS d893654298 audit 4 PASS: next into a Mac folder (join with main after the extension release; keep both hooks in mcp/tools-order.ts). LAND IN ONE GROUP if all green: LIVE-LOOK-1227, TEAM-EXTENSION-0410, READY-OPENS, MAIL-CONNECT-WHY (one deploy each costs build minutes).
 - NEEDS-LOUD-2 fix 1 READY cbb0163443, AUDIT-NEEDS-LOUD-2-2 sent. ONBOARD-ASKS audit 2 REJECT (trailing space releases a private full name), fix 2 sent. ASK-IN-CHAT fix 4 sent 11:39Z shows no STATUS yet: if still only the spec at 12:00Z, send again ONCE together with tk/queue/1-ASK-IN-CHAT.txt.
 - 12-27 11:56Z LIVE-LOOK-1227 joined = c9acac07c2 (pushed to its branch), Mac green (18 browser, 815 web, types, lint, scans); waits only for AUDIT-LIVE-LOOK-1227-1.
