@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 11:42Z ASK-ONCE-1227 asked for a reader change: ANSWER 3 sent (one form-level flag other_person; missing or true = the new matcher adds nothing; labels as on main). Mac disk 5.1 GB free.
 - 12-27 11:40Z ANSWER-POLISH MERGED #1724, main 706ccbf382, deploy watched. Then look on prod: an application question about motivation shows Draft / Polish (do not press Save).
 - GUARD-SENT-ONCE READY 2b362ce7de, AUDIT-GUARD-SENT-ONCE-6 sent (landing check); joined with main in /tmp/tk-landing = 3b40fed18f, tests /tmp/g1*.log; PR 1716 exists (draft). NEEDS-LOUD-2 audit 1 REJECT, fix 1 sent (one list of needs).  ONBOARD-ASKS fix 1 READY 179a73a45d, AUDIT-ONBOARD-ASKS-2 sent.
 - 12-27 11:32Z TRELLIS-ROOM live on worker 11:27Z and boxes 11:29Z (main-3c64ebb98), web 11:30Z; seen on prod: inbox, companies, one company, no errors. TEAM-PEOPLE-EMAIL READY 6332735ec4 (joined with POOL-FIRST and main), part 2 (declined companies and jobs) sent; at READY: AUDIT-TEAM-PEOPLE-EMAIL-5 on the join and both decline fixes, then Mac tests, merge (migration 0572).
