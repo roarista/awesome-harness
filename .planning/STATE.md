@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 07:41Z GUARD-SENT-ONCE audit 4: guard accepted everywhere; REJECT only for the panel after a failed read (employer link stays). Small fix 4 queued FIRST: tk/queue/0-GUARD-SENT-ONCE.txt. After it I read the diff myself and run its web tests on the Mac; one short check of only that panel, then land. QUEUE: 0-GUARD-SENT-ONCE, 1-READY-OPENS, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train).
 - 12-27 07:36Z TEAM-EXTENSION-0410 READY 14a60c7468 (tip 8ab05188ad), AUDIT-TEAM-EXTENSION-0410-1 sent; on the Mac its 19 extension browser tests and 1,490 gateway+submit tests pass. PROVEN there: a cloud lead has gh and `git push --dry-run origin HEAD:main` exit 0, so leads can merge themselves (in ASK-ONCE-1227 the pre-push hook refused it: CI lookup 403).
 - POOL-FIRST audit 1 REJECT (4 HIGH) and LAND-WORD-ONLY-2 audit 1 REJECT (file left after account deletion). ASK-ONCE-1227 answered 07:31Z. QUEUE now: 1-READY-OPENS, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train).
 - 12-27 07:28Z UI-TRAIN-5 audit 2 REJECT (190dcd37e): (A) a second Send press at the same spot can queue the NEXT draft after a refresh; (B) application page says "Preparing to submit" with failed materials. FIX ROUND 3 sent 07:24Z (tip ebeb7977fe). PR #1721 stays draft. At READY: read the diff, one fix check (audit 3, only A and B), Mac: approvals, skipped-draft, application-detail specs + web suite, then merge.
