@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 09:33Z ANSWER-POLISH fix 1 READY 7328cbeaa2 (allow list read by me), AUDIT-ANSWER-POLISH-2 sent. TRELLIS-ROOM started 09:23Z. 10 of 10 run. Queue empty but 3-GUARD-SENT-ONCE (after the train).
 - 12-27 09:30Z TRELLIS ROOM: train 0.2323, limit about 0.2337; ASK-IN-CHAT 0.2352 and TEAM-EXTENSION-0410 0.2354 are over. New unit TRELLIS-ROOM (spec in Intrnv3/.planning/units) starts at the next free slot on the train's tip; it lands right after the train, before those two.
 - ASK-IN-CHAT fix 2 READY adad75e9b7, AUDIT-ASK-IN-CHAT-3 sent. TEAM-EXTENSION-0410 fix 3 READY 69b932b5a6, diff read, Mac: 1,495 tests + 2 real-Chrome sends pass, AUDIT-TEAM-EXTENSION-0410-3 sent. TEAM-PEOPLE-EMAIL fix 3 and POOL-FIRST fix 3 sent.
 - AFTER UI-TRAIN-5 round 5: add one line above the role insert in apps/web/server/actions/chat-card-workplace.test.tsx (nosemgrep, take it from unit/LAND-WORD-ONLY-2), else the repo-wide Semgrep gate is red.
