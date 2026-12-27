@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 10:06Z MAIL-CONNECT-WHY audit 2 REJECT: callback accepted, Settings counts slots unlike the limit (runner addresses). Fix 2 = one server count, three states, SENT. At landing the Mac reruns route-guard and SEARCH-SHAPE. 10 of 10 run.
 - 12-27 10:03Z TEAM-SPEED fix 1 READY 1df57de815 (claim loop diff read, no fault seen; batch off by default), AUDIT-TEAM-SPEED-2 sent with the claim loop as its main point. 9 of 10 run, queue only 3-GUARD-SENT-ONCE (after the train).
 - 12-27 09:55Z POOL-FIRST fix 3 READY bb184c2336 (one shared count, diff read), AUDIT-POOL-FIRST-4 sent. After PASS: TEAM-PEOPLE-EMAIL's lead merges it (conflicts: people/source-need.ts, source-people.test.ts). ANSWER-POLISH fix 2 SENT 09:52Z. Queue left: 3-GUARD-SENT-ONCE (after the train). 10 of 10 run.
 - 12-27 09:52Z UI-TRAIN-5 fix round 6 SENT 09:46Z (tip 5c43e9f33a). MAIL-CONNECT-WHY 585610639b built (its BLOCKED is only the cloud's SEARCH-SHAPE timing; rerun that test on the Mac at landing); diff read, no fault seen; AUDIT-MAIL-CONNECT-WHY-2 sent.
