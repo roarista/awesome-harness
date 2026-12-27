@@ -1,12 +1,11 @@
 === CONTINUE ===
-Keep going: resume from NEXT. Codex cloud only; no Claude or Opus agents.
+Keep going: resume from NEXT below. Hourly check prompt runs; GPT cloud only unless Ro says yes to Claude.
 NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
-NOW: only manager of Intrn; main 77c1d1dccb live (#1729 by cntrl db included); nothing waits to merge; Codex out until 01-02. No deploy hold.
-RO: one lead per project owns it until live; main stays free (Intrnv3/.planning/units/LEAD-RULES.md).
-BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes pushed on notes/ui-1226
-DONE: Ro's answers settled; first lead sent; ASK-ONCE, MAIL-CONNECT-WHY, picture study built; two rejected units back in fixing.
-NEXT: 0) Codex weekly limit REACHED until 01-02 ~22:29Z: send no cloud units; Ro was asked twice (12-27) whether Claude cloud agents may finish the seven stopped units (STATE 12:52Z); do not start them without Ro's yes. 1) #1728 live and seen on prod. 2) TEAM-PEOPLE-EMAIL lands only together with DECLINED-NOWHERE (search speed, STATE 14:25Z), after an audit. 3) TEAM-SPEED waits for its builder (runner tests fail on the Mac, STATE 13:28Z and 13:40Z). 5) After the limit: resend the stopped units, audits for each READY.
-OPEN DECISIONS (Ro): none blocking; the resume look and the Google sign-in for the video wait for Ro.
-DON'T REDO: bigger boxes; PLACE-FOLLOW-3/-4; free-search tests; questions settled in STATE.md. No push to a branch with a running builder.
-POINTERS: .planning/STATE.md; Intrnv3/.planning/MASTER-LIST.md; ml intrn-flow
+NOW: only manager of Intrn; main 77c1d1dccb live; nothing waits to merge; Codex out until 01-02 22:29Z. No deploy hold.
+BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes on private branch notes/ui-1226
+DONE THIS SESSION: landed #1721-#1724, #1726, #1727, #1728; #1729 by cntrl db.
+NEXT: `cd ~/Downloads/free-model-router && .venv/bin/python -m fmr status`. If codex is under 100% or Ro said yes to Claude cloud agents: resend the stopped units in STATE order (LAND-WORD-ONLY-2, ASK-IN-CHAT, MAIL-CONNECT-WHY, SMALL-FIXES-1227, DECLINED-NOWHERE, TEAM-SPEED; audits ASK-ONCE-1227-3, TEAM-PEOPLE-EMAIL-6), then run tk/watch-units.sh in background. Otherwise only answer cntrl db.
+OPEN DECISIONS (Ro): Claude cloud agents; delete /tmp/tk-*; which old chats are finished; intrn 3 hold.
+DON'T REDO: bigger boxes; PLACE-FOLLOW-3/-4; free-search tests; no push to a branch with a running builder.
+POINTERS: .planning/STATE.md Active Resume Point; Intrnv3/.planning/MASTER-LIST.md section 0; ml intrn-flow
 ===
