@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 10:38Z ANSWER-POLISH audit 3 REJECT on one thing (spelling guess: trail->trial); fix 3 sent: fixed list of misspellings, all else accepted. 10 of 10 run.
 - 12-27 10:35Z Chat cntrl db is ACTIVE and owns the company twins (COMPANY-TWIN-TOOL, -PEOPLE), KEPT-ROLE-PEOPLE (seed-targets.ts, no overlap with ours) and EMAIL-FIND-YIELD (two parts, after TEAM-PEOPLE-EMAIL). It merges only after UI-TRAIN-5, FORM-WAKE-LITE and TRELLIS-ROOM, and asks me for a place. It asked whether intrn 3 still holds worker restarts and image rolls: unknown here, for intrn 3 or Ro.
 - 12-27 10:30Z UI-TRAIN-5 builder DONE, tip 2158eb915b; its open browser cases are the cloud's sign-in, all pass on the Mac. TEAM-SPEED audit 2 REJECT (endless memory refund, also with the trial off): fix 2 sent, memory check only for groups, singles run as on main. 9 of 10 run.
 - 12-27 10:26Z UI-TRAIN-5 round 6 code = a67ea86efc (tip 07eaee76ad has the SAME tree; its builder still sweeps, never push). Diff read, good. Mac green on it: 34 press specs, 822 web tests, 819 security, types, lint, line cap, eroded share 0.232228. AUDIT-UI-TRAIN-5-6 (one file) sent 10:22Z = the last thing before the merge. On PASS: if the tip's tree is still equal, gh pr ready 1721, tk/merge-pr.sh 1721 unit/UI-TRAIN-5 <tip> "UI-TRAIN-5: eleven screen updates", tk/watchlive.sh, look on prod, then queue/3-GUARD-SENT-ONCE and FORM-WAKE-LITE.
