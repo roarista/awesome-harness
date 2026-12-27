@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 08:33Z POOL-FIRST audit 2 REJECT (its 4 old findings closed; planner misses new people after an empty search, sixth company starves). Simpler fix queued: tk/queue/1-POOL-FIRST.txt, next free slot. TEAM-PEOPLE-EMAIL already merged 30b9c77451 and must merge the new tip again.
 - 12-27 08:28Z LAND-WORD-ONLY-2 fix 5 sent, on the tip of UI-TRAIN-5. Queue left: 3-GUARD-SENT-ONCE (after the train is on main).
 - 12-27 08:43Z TEAM-PEOPLE-EMAIL asked for a migration for the 402 lease; answered: none, wait out the lease uncharged.
 - 12-27 08:40Z UI-TRAIN-5 audit 3: approvals page and application page accepted; REJECT only for chat's "Needs your OK" panel (same double press). FIX ROUND 4 sent. At READY: read the diff, one check of only the chat panel, on the Mac send-same-spot.spec.ts + chat approvals specs (needs a little disk), then merge #1721 with the new head.
