@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 08:50Z ASK-IN-CHAT audit 2 REJECT, one HIGH that is ON MAIN TODAY: a saved answer is carried to a renewed field with the same ID and another question (phone into postal code), unforeseen.ts:20-77. Fix 2 queued FIRST: tk/queue/1-ASK-IN-CHAT.txt. QUEUE: 1-ASK-IN-CHAT, 2-ANSWER-POLISH, 3-GUARD-SENT-ONCE (after the train).
 - 12-27 08:43Z TEAM-SPEED answered (migration 0571 for the backstop; batch of 3 people searches in one AI process behind a setting, off by default; measured on the Mac: about 80 MB per extra Codex sub-agent). TEAM-PEOPLE-EMAIL answered (migration 0572: refunded 402 does not count). POOL-FIRST fix 2 sent 08:33Z. TEAM-EXTENSION-0410 fix READY e3a5c84a5a, AUDIT-TEAM-EXTENSION-0410-2 sent; first real-Chrome sends PASS on the Mac, full walks run one by one: tk/walks.sh, /tmp/x-lever.log, /tmp/x-greenhouse.log. MIGRATION NUMBERS TAKEN: 0565 FORM-WAKE-LITE, 0571 TEAM-SPEED, 0572 TEAM-PEOPLE-EMAIL.
 - DISK: the space sits in ~/.claude/jobs (66 GB, tmp folders of other chats: MKT Engineering 25, MKT intrn 9, intrn 4 8.3, intrn 2 7.3, cntrl db 5.8) and Intrnv3/.worktrees (42 GB; spec1221 is in use with uncommitted work). Not mine: Ro decides. No `timeout` command on this Mac.
 - QUEUE: 2-ANSWER-POLISH, 3-GUARD-SENT-ONCE (after the train).
