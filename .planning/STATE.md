@@ -2,6 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 08:03Z GUARD-SENT-ONCE fix 4 READY 3f142429d8 (diff read, plan message still right), AUDIT-GUARD-SENT-ONCE-5 = panel only, sent. Lands THIRD: one conflict with the train in chat/role-card.tsx, none with FORM-WAKE-LITE. POOL-FIRST fix 1 sent 07:59Z. 10 of 10 run. QUEUE: 1-TEAM-EXTENSION-0410 (add the outcome of the Mac browser walks first), 4-LAND-WORD-ONLY-2 (after the train).
+- OPEN: Mac walks of the extension branch /tmp/x-lg.log: 104 passed, 5 failed so far (lever-send-walk and greenhouse-send-walk "sends again and again", 106 to 112 s; Greenhouse "try the check again"). Cause not known: read the errors at the end, rerun those two files alone with one worker, then on unit/SUBMIT-GREENHOUSE.
 - 12-27 07:53Z READY-OPENS fix and ASK-IN-CHAT answer sent 07:50Z. TEAM-PEOPLE-EMAIL fix 1 READY eea05615ba, AUDIT-TEAM-PEOPLE-EMAIL-2 sent. EMAIL-FIND-CALM READY 55a3c52999 (diff read, no fault seen; it adds one line to .now.md, drop at landing), AUDIT-EMAIL-FIND-CALM-1 sent. TEAM-EXTENSION-0410 audit 1 REJECT on one thing (at ten tabs a failed replacement loses the old tab), fix queued. The Mac runs its Lever and Greenhouse browser walks: /tmp/x-lg.log (91 passed so far at 07:49Z; pg on 55440, stop it after).
 - QUEUE: 1-TEAM-EXTENSION-0410, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train). 10 of 10 run.
 - 12-27 07:43Z GUARD-SENT-ONCE fix 4 sent. ASK-IN-CHAT BLOCKED 5d325e6dc5, answer queued (map result never overwrites a student's answer). QUEUE: 0-ASK-IN-CHAT, 1-READY-OPENS, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train).
