@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 10:30Z UI-TRAIN-5 builder DONE, tip 2158eb915b; its open browser cases are the cloud's sign-in, all pass on the Mac. TEAM-SPEED audit 2 REJECT (endless memory refund, also with the trial off): fix 2 sent, memory check only for groups, singles run as on main. 9 of 10 run.
 - 12-27 10:26Z UI-TRAIN-5 round 6 code = a67ea86efc (tip 07eaee76ad has the SAME tree; its builder still sweeps, never push). Diff read, good. Mac green on it: 34 press specs, 822 web tests, 819 security, types, lint, line cap, eroded share 0.232228. AUDIT-UI-TRAIN-5-6 (one file) sent 10:22Z = the last thing before the merge. On PASS: if the tip's tree is still equal, gh pr ready 1721, tk/merge-pr.sh 1721 unit/UI-TRAIN-5 <tip> "UI-TRAIN-5: eleven screen updates", tk/watchlive.sh, look on prod, then queue/3-GUARD-SENT-ONCE and FORM-WAKE-LITE.
 - 12-27 10:24Z ANSWER-POLISH fix 2 READY 816ed2d429, AUDIT-ANSWER-POLISH-3 sent. AUDIT-POOL-FIRST-4 was silent 23 min, sent again once 10:21Z. AUDIT-TEAM-SPEED-2 already reports a low-memory refund loop: expect a fix 2.
 - 12-27 10:06Z MAIL-CONNECT-WHY audit 2 REJECT: callback accepted, Settings counts slots unlike the limit (runner addresses). Fix 2 = one server count, three states, SENT. At landing the Mac reruns route-guard and SEARCH-SHAPE. 10 of 10 run.
