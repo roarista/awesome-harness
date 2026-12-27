@@ -1,7 +1,7 @@
 === CONTINUE ===
 Keep going: resume from NEXT. Codex cloud only; no Claude or Opus agents.
 NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
-NOW: this session alone manages Intrn (Ro deletes the other chats). 16 units in the cloud (TEAM-PEOPLE-EMAIL is the first team lead); GUARD-SENT-ONCE is READY and in its audit.
+NOW: this session alone manages Intrn (Ro deletes the other chats). 16 units in the cloud (TEAM-PEOPLE-EMAIL is the first team lead); GUARD-SENT-ONCE was rejected and is in fix 3.
 BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes pushed on notes/ui-1226
 DONE: causes of Ro's 12-27 walk read on prod; ten units sent; other chats' handoffs saved; one list written; team plan written.
 NEXT: `bash ~/.claude/tools/flow/tk/watch-units.sh` in background. At READY: read diff, ui-audit.sh, join, browser run on the Mac, merge. UI-TRAIN-5 first ("AT READY" in STATE.md); ASK-IN-CHAT, NEEDS-LOUD, ANSWER-POLISH land after it. MORE-AT-ONCE: strip the bigger-box setting.
