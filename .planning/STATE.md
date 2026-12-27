@@ -2,6 +2,8 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 07:53Z READY-OPENS fix and ASK-IN-CHAT answer sent 07:50Z. TEAM-PEOPLE-EMAIL fix 1 READY eea05615ba, AUDIT-TEAM-PEOPLE-EMAIL-2 sent. EMAIL-FIND-CALM READY 55a3c52999 (diff read, no fault seen; it adds one line to .now.md, drop at landing), AUDIT-EMAIL-FIND-CALM-1 sent. TEAM-EXTENSION-0410 audit 1 REJECT on one thing (at ten tabs a failed replacement loses the old tab), fix queued. The Mac runs its Lever and Greenhouse browser walks: /tmp/x-lg.log (91 passed so far at 07:49Z; pg on 55440, stop it after).
+- QUEUE: 1-TEAM-EXTENSION-0410, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train). 10 of 10 run.
 - 12-27 07:43Z GUARD-SENT-ONCE fix 4 sent. ASK-IN-CHAT BLOCKED 5d325e6dc5, answer queued (map result never overwrites a student's answer). QUEUE: 0-ASK-IN-CHAT, 1-READY-OPENS, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train).
 - 12-27 07:41Z GUARD-SENT-ONCE audit 4: guard accepted everywhere; REJECT only for the panel after a failed read (employer link stays). Small fix 4 queued FIRST: tk/queue/0-GUARD-SENT-ONCE.txt. After it I read the diff myself and run its web tests on the Mac; one short check of only that panel, then land. QUEUE: 0-GUARD-SENT-ONCE, 1-READY-OPENS, 2-POOL-FIRST, 4-LAND-WORD-ONLY-2 (after the train).
 - 12-27 07:36Z TEAM-EXTENSION-0410 READY 14a60c7468 (tip 8ab05188ad), AUDIT-TEAM-EXTENSION-0410-1 sent; on the Mac its 19 extension browser tests and 1,490 gateway+submit tests pass. PROVEN there: a cloud lead has gh and `git push --dry-run origin HEAD:main` exit 0, so leads can merge themselves (in ASK-ONCE-1227 the pre-push hook refused it: CI lookup 403).
