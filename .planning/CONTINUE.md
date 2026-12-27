@@ -1,11 +1,12 @@
 === CONTINUE ===
 Keep going: resume from NEXT. Codex cloud only; no Claude or Opus agents.
 NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
-NOW: this session alone manages Intrn (Ro deletes the other chats). 16 units in the cloud (TEAM-PEOPLE-EMAIL is the first team lead); GUARD-SENT-ONCE was rejected and is in fix 3.
+NOW: 16 Intrn units in the cloud; UI-TRAIN-5 (190dcd37e) in its browser run and audit 2. Main a41496d00, nothing new live.
+RO: one lead per project owns it until live; main stays free (Intrnv3/.planning/units/LEAD-RULES.md).
 BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes pushed on notes/ui-1226
-DONE: causes of Ro's 12-27 walk read on prod; ten units sent; other chats' handoffs saved; one list written; team plan written.
-NEXT: `bash ~/.claude/tools/flow/tk/watch-units.sh` in background. At READY: read diff, ui-audit.sh, join, browser run on the Mac, merge. UI-TRAIN-5 first ("AT READY" in STATE.md); ASK-IN-CHAT, NEEDS-LOUD, ANSWER-POLISH land after it. MORE-AT-ONCE: strip the bigger-box setting.
-OPEN DECISIONS (Ro): none blocking. Settled 12-27: see STATE.md top.
-DON'T REDO: bigger boxes (refused); PLACE-FOLLOW-3/-4; free-search tests; prod data. No push to a branch with a running builder. Specs need a FILE PLAN.
-POINTERS: Intrnv3/.planning/MASTER-LIST.md, RO-WALK-1227.md, handoff-1227/; .planning/STATE.md; ml intrn-flow
+DONE: Ro's answers settled; first lead sent; ASK-ONCE, MAIL-CONNECT-WHY, picture study built; two rejected units back in fixing.
+NEXT: 1) `bash ~/.claude/tools/flow/tk/watch-units.sh` in background. 2) read ~/.claude/tools/flow/tk/train5-run.log and AUDIT-UI-TRAIN-5-2, then land UI-TRAIN-5 (STATE.md). 3) write the lead specs for the 5 projects in STATE.md, send each when its builders are READY.
+OPEN DECISIONS (Ro): none blocking; resume look and the Google sign-in for the video are his.
+DON'T REDO: bigger boxes; PLACE-FOLLOW-3/-4; free-search tests; questions settled in STATE.md. No push to a branch with a running builder.
+POINTERS: .planning/STATE.md; Intrnv3/.planning/MASTER-LIST.md; ml intrn-flow
 ===
