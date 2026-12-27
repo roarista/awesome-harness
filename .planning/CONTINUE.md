@@ -1,12 +1,11 @@
 === CONTINUE ===
-Keep going: resume from NEXT. GPT cloud builders/auditors only, up to 10; no Claude subagents.
-NORTH STAR: everything on Ro's lists coded, audited, live and seen on prod; nothing lost.
-NOW: unit/UI-TRAIN-5 (Intrnv3, eleven UI units in one branch) is in its fix round in the cloud. No deploy hold (Ro lifted it 12-26 22:31Z).
-BRANCH: awesome-harness main, NOT pushed (public repo)
-DONE: #1711, #1650, #1717, #1719, #1720 live; #1642 merged; UI-TRAIN-5-B c5ad3da42 and CHAT-NEW-ROLES-2 4b1529f28 cleared.
-ALSO: ten units of Ro's 12-27 walk in the cloud, see the first lines of STATE.md, Active Resume Point.
-NEXT: `~/.claude/tools/cloud-wait.sh -C ~/Downloads/Intrnv3 unit/UI-TRAIN-5 41dd05a4a` in background (READY may be there already: git fetch, read the tip). At READY do "AT READY" steps 1-7 in .planning/STATE.md, Active Resume Point: read the diff, join -B and main, fix check, full browser run on the Mac, PR, merge, look on prod.
-OPEN DECISIONS (Ro): did payment go straight to the AI sign-in; may we list ~/.claude/jobs (63 GB) for deletion; bigger cloud box; MillionVerifier top-up. ("Why us" drafts: Ro said yes.)
-DON'T REDO: PLACE-FOLLOW-3/-4 (rejected), free-search tests, FIX-OUTAGE-NOT-COUNTED (parked), prod data. No spec push to a branch with a running builder.
-POINTERS: .planning/STATE.md; Intrnv3/.planning/RO-LIST-STATUS-1226.md; ml intrn-flow
+Keep going: resume from NEXT. Codex cloud only; no Claude or Opus agents.
+NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
+NOW: this session alone manages Intrn (Ro deletes the other chats). 14 units build in the cloud, none READY yet.
+BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes pushed on notes/ui-1226
+DONE: causes of Ro's 12-27 walk read on prod; ten units sent; other chats' handoffs saved; one list written; team plan written.
+NEXT: `bash ~/.claude/tools/flow/tk/watch-units.sh` in background. At READY: read diff, ui-audit.sh, join, browser run on the Mac, merge. UI-TRAIN-5 first ("AT READY" in STATE.md); ASK-IN-CHAT, NEEDS-LOUD, ANSWER-POLISH land after it. MORE-AT-ONCE: strip the bigger-box setting.
+OPEN DECISIONS (Ro): start team setup (plan in ~/.claude/plans/6f94e6bf-7c88-414c-9a14-87035f7aab14-drafts/plan-for-review.md); people per job 3/5/7/12; emails per day 10/20/30/40; FORM-WAKE-LITE finish or drop; database allow list.
+DON'T REDO: bigger boxes (refused); PLACE-FOLLOW-3/-4; free-search tests; prod data. No push to a branch with a running builder. Specs need a FILE PLAN.
+POINTERS: Intrnv3/.planning/MASTER-LIST.md, RO-WALK-1227.md, handoff-1227/; .planning/STATE.md; ml intrn-flow
 ===
