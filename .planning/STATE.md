@@ -2,6 +2,10 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 11:20Z FORM-WAKE-LITE IS LIVE (worker 11:07Z, web 11:10Z, boxes unchanged on 1417c67da). Prod read: the new wake function is active; Ro's box sleeps because no form is due. A real wake was NOT seen yet: tk/prod-read.sh tk/zz-wake.mjs /tmp/wake.txt shows box and form orders.
+- LAND-TRELLIS-ROOM 3b7b9ffad4 (in /tmp/tk-landing2): types, lint, web 5,492, security 819, rules 3,806, runner 2,491, page-scripts 203, 29 browser specs green; worker src/apply, render, results still run (/tmp/r2w.log). Green -> push as unit/LAND-TRELLIS-ROOM, PR, merge.
+- POOL-FIRST 9baccf3eb4 ACCEPTED: audit 5 found no fault, its REJECT is a cloud timeout; route-guard on the Mac 200 of 200. Lands inside TEAM-PEOPLE-EMAIL (that builder may go on to READY).
+- TEAM-EXTENSION-0410: with FORM-WAKE-LITE it merges as text but does not compile (ext-relay.ts noteFull): landing round queued (tk/queue/1-). TEAM-SPEED audit 3: only the claim.ts conflict left, landing round queued (tk/queue/3-). ASK-ONCE-1227 audit 2 REJECT (own link in a reference's field; skip per wording), fix 2 sent. READY-OPENS READY d893654298, AUDIT-READY-OPENS-4 sent.
 - 12-27 11:08Z ANSWER-POLISH audit 4 REJECT (a capitalised first word can be a company name); fix 4 sent (capitals never corrected). Next check = that one point only; I may settle it by reading the diff if it is only this rule.
 - 12-27 11:05Z FORM-WAKE-LITE MERGED #1722, main 51d9f59627, deploy watched (tk/watchlive.sh). Then look: a due form wakes a sleeping box (read-only: cloud_runner power/wake fields and form orders).
 - TRELLIS-ROOM audit 1 PASS; joined with main as commit 3b7b9ffad4 in /tmp/tk-landing and -landing2 (local, not pushed): index 51, share 0.217911. Mac tests run: /tmp/r1web.log, r1sec.log (landing), r2*.log (landing2). Green -> push as unit/LAND-TRELLIS-ROOM, PR, merge.
