@@ -1,7 +1,7 @@
 === CONTINUE ===
 Keep going: resume from NEXT. Codex cloud only; no Claude or Opus agents.
 NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
-NOW: UI-TRAIN-5, FORM-WAKE-LITE live; TRELLIS-ROOM merged (main 3c64ebb98a), deploying. ANSWER-POLISH and ASK-IN-CHAT joined with main, in Mac tests and their last checks. No deploy hold. Mac disk 5.8 GB free, Ro asked to allow deleting my leftovers.
+NOW: UI-TRAIN-5, FORM-WAKE-LITE live; TRELLIS-ROOM live (main 3c64ebb98a). ANSWER-POLISH and ASK-IN-CHAT joined with main, in Mac tests and their last checks. No deploy hold. Mac disk 5.8 GB free, Ro asked to allow deleting my leftovers.
 RO: one lead per project owns it until live; main stays free (Intrnv3/.planning/units/LEAD-RULES.md).
 BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes pushed on notes/ui-1226
 DONE: Ro's answers settled; first lead sent; ASK-ONCE, MAIL-CONNECT-WHY, picture study built; two rejected units back in fixing.
