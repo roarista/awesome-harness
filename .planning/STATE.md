@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 08:43Z TEAM-PEOPLE-EMAIL asked for a migration for the 402 lease; answered: none, wait out the lease uncharged.
 - 12-27 08:40Z UI-TRAIN-5 audit 3: approvals page and application page accepted; REJECT only for chat's "Needs your OK" panel (same double press). FIX ROUND 4 sent. At READY: read the diff, one check of only the chat panel, on the Mac send-same-spot.spec.ts + chat approvals specs (needs a little disk), then merge #1721 with the new head.
 - ASKED RO: yes to delete my test leftovers (/tmp/tk-pgs, /tmp/tk-pgs2, /tmp/tk-landing2, browser temp folders in $TMPDIR), and about 15 GB more space.
 - 12-27 08:32Z TEAM-SPEED sent (lead of project 4; takes the useful half of MORE-AT-ONCE c15ee5e843, which is closed: without bigger boxes it changed nothing). ASK-IN-CHAT fix READY 48ea256c44 and POOL-FIRST fix READY 30b9c77451: AUDIT-ASK-IN-CHAT-2, AUDIT-POOL-FIRST-2 sent. GUARD-SENT-ONCE audit 5: accepted by me (cloud time only); its landing round waits for the train: tk/queue/3-GUARD-SENT-ONCE.txt. All five projects have a lead or an owner now; NEEDS-LOUD leads itself.
