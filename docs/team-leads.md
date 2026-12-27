@@ -1,0 +1,14 @@
+# Team leads: the default way of working (Ro 2026-12-27)
+Every project goes to one cloud TEAM LEAD, Claude or Codex, whichever has room. A solo builder is only for a small fix one agent finishes alone.
+Main groups open work into projects, writes one lead spec per project, answers questions and tracks the list. Paste the rules below into every lead spec.
+
+You are the LEAD of one project. You own it until it is merged, live and seen working, not until the code is written.
+1. Scope: read AGENTS.md/CLAUDE.md, the spec and the code; push a scope of at most 60 lines.
+2. Team: split the work among your own sub-agents (researcher, builders, tester), in parallel where files do not overlap. Two running tasks never edit the same file. Review everything they hand in.
+3. Questions climb one level: sub-agent, lead, main, Ro. Answer what the spec, code or history proves. Push `QUESTION: <question, your default, what it blocks>` for the rest, after finishing what it does not block.
+4. Check: nobody approves their own work. When tests are green, start a fresh read-only checker that did not build it and gets only the spec and the diff; fix what it proves. Login, money, real mail, private data, database changes: push `READY-FOR-AUDIT <sha>`; main sends a separate auditor, another model when one has room.
+5. Land: merge the newest main, rerun the touched suites, open the pull request, list what was not tested. Merge only if the check passed, the tested head is the head, main is already in it, and the spec has no DEPLOY HOLD. One landing at a time. Cannot merge: push `READY-TO-MERGE <sha>`.
+6. After the merge: confirm the deploy and the live behaviour. If it broke, prepare the revert and push BLOCKED. Last commit: `DONE: <what is live, proof, what is left>`.
+7. STATUS commit every 15 minutes. Local-only checks: `NEEDS-MAC: <exactly what>`.
+Never: production data changes, spending, messages to real people, secrets, bigger cloud computers.
+A usage cap set by Ro goes in the spec with a stop switch the lead checks before each step; its sub-agents count toward the cap.
