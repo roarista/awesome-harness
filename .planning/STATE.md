@@ -2,6 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 11:56Z LIVE-LOOK-1227 joined = c9acac07c2 (pushed to its branch), Mac green (18 browser, 815 web, types, lint, scans); waits only for AUDIT-LIVE-LOOK-1227-1.
+- TEAM-EXTENSION-0410 READY 680539ea43 (compiles with main now); joined WITH LIVE-LOOK in /tmp/tk-landing (tip = 'Keep main's note file'), all tests and the real-Chrome walks run: /tmp/x1*.log, /tmp/x-lever.log, /tmp/x-greenhouse.log. Merge LIVE-LOOK first, then this. The store zip and upload stay with Ro.
+- MAIL-CONNECT-WHY fix 2 READY a29f25e6d5 (diff read, one count), AUDIT-MAIL-CONNECT-WHY-3 sent; joined with main in /tmp/tk-landing2 = 9bb2da344b (approvals/page.tsx conflict resolved by me), tests /tmp/m2*.log.
 - 12-27 11:50Z ANSWER-POLISH IS LIVE (worker 11:39Z, boxes 11:43Z, web 11:44Z, main 706ccbf382). Seen on prod: formic application, ten factual or sensitive questions, no Draft button, right. A question that HAS the button was not seen yet (none open on Ro's account).
 - GUARD-SENT-ONCE audit 6 REJECT (failed after sending can open again; a newer preparation hides the send): landing fix 1 sent 11:44Z on my joined head 3b40fed18f. ASK-IN-CHAT: 15 worker tests of main fail on it: tk/queue/1-ASK-IN-CHAT.txt, send with flow/ui-answer.sh when its fix 4 is READY, before the audit. LIVE-LOOK-1227 READY 8906dbd3f4 (diff read, good), AUDIT-LIVE-LOOK-1227-1 sent, joined in /tmp/tk-landing, browser tests /tmp/v1e.log.
 - 12-27 11:45Z ASK-IN-CHAT audit 4 REJECT: a copy of the saved answer in the packet skips the comparison (on main today too). Fix 4 sent on top of my joined head 374e2fc11b: the copy is no source for form fields. GUARD-SENT-ONCE Mac: web, security, types, structure green; browser and worker tests run.
