@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 09:18Z TEAM-PEOPLE-EMAIL audit 3 REJECT on one case (small top-up smaller than the waiting checks closes orders unanswered); fix 3 queued: tk/queue/1-TEAM-PEOPLE-EMAIL.txt. tk/when-free.sh waits for a slot and sends UI-TRAIN-5 round 5 first; send the next ones after it. QUEUE: 0-UI-TRAIN-5, 1-TEAM-PEOPLE-EMAIL, 3-GUARD-SENT-ONCE (after the train).
 - 12-27 09:14Z UI-TRAIN-5 audit 4: panel accepted; REJECT for two Emails results open in one chat (also on main today). Fix round 5 = one page-wide guard in still-press.ts, FIRST in the queue: tk/queue/0-UI-TRAIN-5.txt (10 of 10 run). After it: read the diff, one short check of still-press.ts only, Mac press specs, merge. QUEUE: 0-UI-TRAIN-5, then 3-GUARD-SENT-ONCE after the train.
 - 12-27 09:07Z EXTENSION real-Chrome walks at 49b3c13f8a: Lever 11 of 11, Greenhouse 16 of 16. After fix 3 run only the two "sends again and again" cases plus the gateway suites again.
 - 12-27 09:05Z UI-TRAIN-5 round 4 READY for landing: code bfad386220, tip 51900b4fe0 (its BLOCKED is only the cloud's slow sign-in). Mac green: 28 press specs with the chat case, 1,188 web tests, types, lint, Trellis 52. WAITS ONLY for AUDIT-UI-TRAIN-5-4 (chat panel). On PASS: gh pr ready 1721; tk/merge-pr.sh 1721 unit/UI-TRAIN-5 <tip> "UI-TRAIN-5: eleven screen updates"; tk/watchlive.sh; signed-in look; then FORM-WAKE-LITE, then queue 3-GUARD-SENT-ONCE.
