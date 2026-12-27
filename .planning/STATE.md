@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 09:07Z EXTENSION real-Chrome walks at 49b3c13f8a: Lever 11 of 11, Greenhouse 16 of 16. After fix 3 run only the two "sends again and again" cases plus the gateway suites again.
 - 12-27 09:05Z UI-TRAIN-5 round 4 READY for landing: code bfad386220, tip 51900b4fe0 (its BLOCKED is only the cloud's slow sign-in). Mac green: 28 press specs with the chat case, 1,188 web tests, types, lint, Trellis 52. WAITS ONLY for AUDIT-UI-TRAIN-5-4 (chat panel). On PASS: gh pr ready 1721; tk/merge-pr.sh 1721 unit/UI-TRAIN-5 <tip> "UI-TRAIN-5: eleven screen updates"; tk/watchlive.sh; signed-in look; then FORM-WAKE-LITE, then queue 3-GUARD-SENT-ONCE.
 - Sent 08:52 to 09:05Z: ASK-IN-CHAT fix 2, TEAM-EXTENSION-0410 fix 3, ANSWER-POLISH fix 1; AUDIT-TEAM-PEOPLE-EMAIL-3, AUDIT-POOL-FIRST-3 (its DEFAULT accepted: no migration, a queued order keeps its size). Lever walks 11 of 11 pass.
 - 12-27 08:55Z TEAM-EXTENSION-0410 audit 2 REJECT on one line (a reconnect is not the newest link when a student has two extensions); fix 3 queued. UI-TRAIN-5 round 4: 812 tests and its Chromium case pass in the cloud, last main controls run. QUEUE in order: 1-ASK-IN-CHAT, 2-TEAM-EXTENSION-0410, 4-ANSWER-POLISH; 3-GUARD-SENT-ONCE only after the train is on main.
