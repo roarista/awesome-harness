@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 11:25Z NEEDS-LOUD READY; its old branch conflicts with main, so its own changes sit on main as unit/NEEDS-LOUD-2 b8df14ddd1; AUDIT-NEEDS-LOUD-2-1 sent. cntrl db found a second decline path (offer/server-stages.ts, catalog.ts companies): tk/queue/4-TEAM-PEOPLE-EMAIL.txt, send with flow/ui-answer.sh once that unit is READY, before its audit. cntrl db also edits crm-page.ts (free). TEAM-EXTENSION-0410 landing round sent 11:17Z; 3-TEAM-SPEED waits for a slot.
 - 12-27 11:20Z FORM-WAKE-LITE IS LIVE (worker 11:07Z, web 11:10Z, boxes unchanged on 1417c67da). Prod read: the new wake function is active; Ro's box sleeps because no form is due. A real wake was NOT seen yet: tk/prod-read.sh tk/zz-wake.mjs /tmp/wake.txt shows box and form orders.
 - LAND-TRELLIS-ROOM 3b7b9ffad4 (in /tmp/tk-landing2): types, lint, web 5,492, security 819, rules 3,806, runner 2,491, page-scripts 203, 29 browser specs green; worker src/apply, render, results still run (/tmp/r2w.log). Green -> push as unit/LAND-TRELLIS-ROOM, PR, merge.
 - POOL-FIRST 9baccf3eb4 ACCEPTED: audit 5 found no fault, its REJECT is a cloud timeout; route-guard on the Mac 200 of 200. Lands inside TEAM-PEOPLE-EMAIL (that builder may go on to READY).
