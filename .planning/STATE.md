@@ -2,6 +2,10 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 08:26Z UI-TRAIN-5 HEAD TO MERGE f7be7df8cb = 5fef92d6bf + two test-only commits by me (same-spot sheet, unread-cases file). Mac green: same-spot 4, press specs 22, application/thread/inbox/chat-home 11, security 819, Trellis 52, lint, typecheck; web 5465 on 94a32cfa7a + the 13 unread-cases after their fixture fix. Prod: 33 of 33 ready packets hold a file. WAITS ONLY for AUDIT-UI-TRAIN-5-3, then gh pr ready 1721 and merge-pr.sh 1721 unit/UI-TRAIN-5 f7be7df8cb.
+- MAC DISK FULL (0.7 GB free of 460, swap 6 GB, mostly not my files). No local suites until space is back. The two test Postgres (/tmp/tk-pgs, /tmp/tk-pgs2) and temp folders are mine; the guard asks Ro before any bulk delete: ASKED. The later web shards failed only for "No space left on device".
+- TEAM-EXTENSION-0410: 0.4.10 could send NOTHING (extension-socket.ts:184 drops ext_version, proven on the Mac with the real extension). Fix 1 + 2 sent 08:12Z. After READY rerun tk/walks.sh on the new head (needs disk; 1 worker each).
+- ANSWER-POLISH READY 521a6efd11, AUDIT-ANSWER-POLISH-1 sent.
 - 12-27 08:07Z UI-TRAIN-5 fix round 3 READY 5fef92d6bf (diff read, good). AUDIT-UI-TRAIN-5-3 = only the two points, sent 08:01Z. Mac: tk/train6.sh runs the press and application specs, log tk/train6.log, /tmp/t6-*.log. Then the rest: apps/web suite and Trellis on the new head (tk/trellis-raw.sh), PR #1721 ready, merge-pr.sh with 5fef92d6bf, watchlive, look on prod.
 - TEAM-PEOPLE-EMAIL fix 2 sent: it now OWNS EMAIL-FIND-CALM (rejected, 4 HIGH) and lands both from its branch. DECIDED by me: a slot removed in the milliseconds before a $0.00178 check is accepted, no lock.
 - 12-27 08:03Z GUARD-SENT-ONCE fix 4 READY 3f142429d8 (diff read, plan message still right), AUDIT-GUARD-SENT-ONCE-5 = panel only, sent. Lands THIRD: one conflict with the train in chat/role-card.tsx, none with FORM-WAKE-LITE. POOL-FIRST fix 1 sent 07:59Z. 10 of 10 run. QUEUE: 1-TEAM-EXTENSION-0410 (add the outcome of the Mac browser walks first), 4-LAND-WORD-ONLY-2 (after the train).
