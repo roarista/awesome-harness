@@ -2,6 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 08:43Z TEAM-SPEED answered (migration 0571 for the backstop; batch of 3 people searches in one AI process behind a setting, off by default; measured on the Mac: about 80 MB per extra Codex sub-agent). TEAM-PEOPLE-EMAIL answered (migration 0572: refunded 402 does not count). POOL-FIRST fix 2 sent 08:33Z. TEAM-EXTENSION-0410 fix READY e3a5c84a5a, AUDIT-TEAM-EXTENSION-0410-2 sent; first real-Chrome sends PASS on the Mac, full walks run one by one: tk/walks.sh, /tmp/x-lever.log, /tmp/x-greenhouse.log. MIGRATION NUMBERS TAKEN: 0565 FORM-WAKE-LITE, 0571 TEAM-SPEED, 0572 TEAM-PEOPLE-EMAIL.
+- DISK: the space sits in ~/.claude/jobs (66 GB, tmp folders of other chats: MKT Engineering 25, MKT intrn 9, intrn 4 8.3, intrn 2 7.3, cntrl db 5.8) and Intrnv3/.worktrees (42 GB; spec1221 is in use with uncommitted work). Not mine: Ro decides. No `timeout` command on this Mac.
+- QUEUE: 2-ANSWER-POLISH, 3-GUARD-SENT-ONCE (after the train).
 - 12-27 08:36Z ANSWER-POLISH audit 1 REJECT (could draft national origin / H-1B; stale question). Fix queued: tk/queue/2-ANSWER-POLISH.txt (allow list of question types, my decision). QUEUE: 1-POOL-FIRST, 2-ANSWER-POLISH, 3-GUARD-SENT-ONCE (after the train is on main).
 - 12-27 08:33Z POOL-FIRST audit 2 REJECT (its 4 old findings closed; planner misses new people after an empty search, sixth company starves). Simpler fix queued: tk/queue/1-POOL-FIRST.txt, next free slot. TEAM-PEOPLE-EMAIL already merged 30b9c77451 and must merge the new tip again.
 - 12-27 08:28Z LAND-WORD-ONLY-2 fix 5 sent, on the tip of UI-TRAIN-5. Queue left: 3-GUARD-SENT-ONCE (after the train is on main).
