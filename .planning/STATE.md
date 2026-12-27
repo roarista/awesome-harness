@@ -2,6 +2,9 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 11:05Z FORM-WAKE-LITE MERGED #1722, main 51d9f59627, deploy watched (tk/watchlive.sh). Then look: a due form wakes a sleeping box (read-only: cloud_runner power/wake fields and form orders).
+- TRELLIS-ROOM audit 1 PASS; joined with main as commit 3b7b9ffad4 in /tmp/tk-landing and -landing2 (local, not pushed): index 51, share 0.217911. Mac tests run: /tmp/r1web.log, r1sec.log (landing), r2*.log (landing2). Green -> push as unit/LAND-TRELLIS-ROOM, PR, merge.
+- ONBOARD-ASKS audit 1 REJECT, two CRITICAL (middle name and private preferred name lost on Save), one HIGH; fix 1 sent. Mac disk 5.8 GB free.
 - 12-27 10:59Z POOL-FIRST fix 4 READY 9baccf3eb4, AUDIT-POOL-FIRST-5 sent. TEAM-PEOPLE-EMAIL landing round (joins POOL-FIRST, declined-person fix) sent early, it stops at READY until POOL-FIRST passes. 8 of 10 run, queue empty.
 - 12-27 10:56Z UI-TRAIN-5 IS LIVE: main 1417c67da5 (#1721), worker 10:41Z, web 10:44Z, boxes 10:46Z. Signed-in look on prod: chat, approvals, applications, one application, your day, inbox, meetings: no console errors. Two small faults -> LIVE-LOOK-1227 (sent; the UI-LOOK-n names are older units). To check when ASK-IN-CHAT lands: a 'mark all that apply' question on an application page is an empty text box. CHAT-NEW-ROLES-2 from 12-28 10:44Z. TEAM-SPEED fix 2 READY 0223c343d3, AUDIT-TEAM-SPEED-3 sent.
 - FORM-WAKE-LITE joined with main in /tmp/tk-landing2 = d375103c81 (local, not pushed): typecheck, scan, Trellis 52 (0.23247) green; worker tests run in the background since 10:38Z (/tmp/f1w.log), then web activity (/tmp/f1x.log). Green -> push to unit/FORM-WAKE-LITE, PR, merge (migration 0565).
