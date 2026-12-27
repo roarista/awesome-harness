@@ -1,7 +1,7 @@
 === CONTINUE ===
 Keep going: resume from NEXT. Codex cloud only; no Claude or Opus agents.
 NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothing lost.
-NOW: only manager of Intrn; main 77c1d1dccb (#1729 by cntrl db) deploying, all else live; nothing waits to merge; Codex out until 01-02. No deploy hold.
+NOW: only manager of Intrn; main 77c1d1dccb live (#1729 by cntrl db included); nothing waits to merge; Codex out until 01-02. No deploy hold.
 RO: one lead per project owns it until live; main stays free (Intrnv3/.planning/units/LEAD-RULES.md).
 BRANCH: awesome-harness main, NOT pushed (public repo); Intrn notes pushed on notes/ui-1226
 DONE: Ro's answers settled; first lead sent; ASK-ONCE, MAIL-CONNECT-WHY, picture study built; two rejected units back in fixing.
