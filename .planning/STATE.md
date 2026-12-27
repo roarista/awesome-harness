@@ -2,6 +2,7 @@
 Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then STATE-ARCHIVE-2026-10-21.md.
 
 ## Active Resume Point
+- 12-27 11:08Z ANSWER-POLISH audit 4 REJECT (a capitalised first word can be a company name); fix 4 sent (capitals never corrected). Next check = that one point only; I may settle it by reading the diff if it is only this rule.
 - 12-27 11:05Z FORM-WAKE-LITE MERGED #1722, main 51d9f59627, deploy watched (tk/watchlive.sh). Then look: a due form wakes a sleeping box (read-only: cloud_runner power/wake fields and form orders).
 - TRELLIS-ROOM audit 1 PASS; joined with main as commit 3b7b9ffad4 in /tmp/tk-landing and -landing2 (local, not pushed): index 51, share 0.217911. Mac tests run: /tmp/r1web.log, r1sec.log (landing), r2*.log (landing2). Green -> push as unit/LAND-TRELLIS-ROOM, PR, merge.
 - ONBOARD-ASKS audit 1 REJECT, two CRITICAL (middle name and private preferred name lost on Save), one HIGH; fix 1 sent. Mac disk 5.8 GB free.
