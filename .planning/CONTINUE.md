@@ -43,3 +43,4 @@ TEAM-APPLICATIONS: after fix 3 is READY append tmp/apf4.txt (route guard, fact a
 - 12-28 16:36Z #1739 MERGED 2b696f8492 (declines after merge). Watching live. Next: NOT-SENT; why Inbox lists HUD 'Queued' three times; next projects list in the summary (3b people items, CHAT-NEW-ROLES-2).
 - 12-28 16:45Z sent: TEAM-PEOPLE-WORDS (same chat, short last names, Likely, jobs in English/US), TEAM-SMALL-SCREENS (old decisions, true chat words, skipped drafts, no 'cloud computer', proof link, phone). Running with NOT-SENT.
 - 12-28 16:42Z #1739 LIVE worker+web.
+- 12-28 16:58Z sent TEAM-PEOPLE-YIELD: 30 people asked, 1 found (startups asked for roles they do not have), reason not stored, research-due stuck on 50 rows, Nvidia twice (levels.fyi). Joining the two Nvidias on prod needs Ro's yes.
