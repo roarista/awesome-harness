@@ -22,9 +22,12 @@ git commit -qm 'READY: review complete' --allow-empty
 git switch -qc unit/lead-worker main
 git commit -qm 'BLOCKED: fixture' --allow-empty
 git commit -qm 'STATUS: retrying' --allow-empty
+git switch -qc unit/done main
+git commit -qm DONE --allow-empty
 git switch -q main
 output="$(bash "$board")"
-[[ "$(printf '%s\n' "$output" | wc -l | tr -d ' ')" == 2 ]]
+[[ "$(printf '%s\n' "$output" | wc -l | tr -d ' ')" == 3 ]]
 [[ "$output" == *'READY unit/lead '*'m READY: review complete'* ]]
 [[ "$output" == *'PUSHED unit/lead-worker '*'m BLOCKED: fixture'* ]]
+[[ "$output" == *'DONE unit/done '*'m DONE'* ]]
 echo 'team-board selftest passed'
