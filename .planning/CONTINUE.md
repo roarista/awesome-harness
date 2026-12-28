@@ -29,3 +29,4 @@ TEAM-APPLICATIONS: after fix 3 is READY append tmp/apf4.txt (route guard, fact a
 - AUDIT-TEAM-ANSWERS-3 re-dispatched 12:10Z.
 - 12-28 12:16Z DECLINE-AFTER-MERGE 9286bc47fe (main in it) in the full Mac gate, PR open.
 - 12-28 12:33Z TEAM-ANSWERS audit 3 REJECT (third): suggestions removed by FIX 4, only About me stays; then one small audit. Todo: person-panel.test.tsx is red on every busy Mac gate, make it stable.
+- 12-28 12:52Z DECLINE-AFTER-MERGE gate: real red voice-operations (closed Keep blocks role_closed note); FIX 2 sent. Everything else green (worker 14432, db 6215, e2e 26, Trellis 52). After READY: read diff, tiny check, land-part of outreach/outbox/schedule + db.
