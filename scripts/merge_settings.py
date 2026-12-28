@@ -27,8 +27,9 @@ HOOKS = {  # == registered set after 2026-10-03 hook-circumvention + U10 hook-im
                          ("", f'python3 "{HOOK}/northstar-inject.py"'),
                          # /clear handoff: inject .planning/CONTINUE.md written by compact-prep
                          ("clear", f'python3 "{HOOK}/clear-resume.py"')],
-    "UserPromptSubmit": [# per prompt: the NOW line only (<=300 B)
-                         ("", f'python3 "{HOOK}/northstar-inject.py"')],
+    "UserPromptSubmit": [# per prompt: the NOW line and high-confidence skill suggestions
+                         ("", f'python3 "{HOOK}/northstar-inject.py"'),
+                         ("", f'python3 "{HOOK}/skill-suggest.py"')],
     "PreToolUse":       [("Agent|Task", f'python3 "{HOOK}/agent-gate.py"'),
                          ("Skill", f'python3 "{HOOK}/skill-reinject-guard.py"'),
                          # anti-drift: the north star is read-only to the agent
