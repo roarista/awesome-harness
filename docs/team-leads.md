@@ -12,3 +12,11 @@ You are the LEAD of one project. You own it until it is merged, live and seen wo
 7. STATUS commit every 15 minutes. Local-only checks: `NEEDS-MAC: <exactly what>`.
 Never: production data changes, spending, messages to real people, secrets, bigger cloud computers.
 A usage cap set by Ro goes in the spec with a stop switch the lead checks before each step; its sub-agents count toward the cap.
+
+## Cloud fan-out and board
+On Codex Cloud use `spawn_agent` for each named assignment. Give each worker its files, checks, and expected handoff. Use `list_agents` or completion events for progress and `send_message` for clarifications. A lead spawned independent workers and received their test results in this cloud session.
+On Claude Cloud, use the in-session Agent tool with those same assignments. Use Agent Teams where enabled if teammates need a shared task list.
+The installed Codex CLI rejects the dispatcher's legacy `--cloud` flag. Use native workers inside this session and keep `dispatch-cloud.sh` for compatible launchers.
+Worker state and questions go to the lead in-session. For durable tracking, push distinct `unit/<lead>-<worker>` branches with the same commit markers, or summarize in the lead branch for workers who share its checkout.
+From a checkout, run `bash tools/team-board.sh` (or `~/.claude/tools/team-board.sh`). It shows unmerged remote `unit/*` branches and recent pending dispatches, with state, age in minutes, and the latest marker on each branch.
+Age is time since the last commit on a pushed branch or the last dispatch for a pending one. Inspect native workers without branches in the lead's session.

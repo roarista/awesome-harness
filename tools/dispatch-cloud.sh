@@ -41,6 +41,7 @@ while [[ $# -gt 0 ]]; do
     --dry-run) DRY=1; shift ;;
     --force) FORCE=1; shift ;;
     --status) STATUS=1; shift ;;
+    --status-board) STATUS=2; shift ;;
     -*) echo "unknown flag: $1" >&2; exit 2 ;;
     *) SPEC="$1"; shift ;;
   esac
@@ -62,7 +63,9 @@ spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^),;[:space:]]*\).*/\1/
 age_s() { python3 -c 'import sys,time,calendar as c; print(int(time.time())-c.timegm(time.strptime(sys.argv[1],"%Y-%m-%dT%H:%M:%SZ")))' "$1" 2>/dev/null; }
 
 # --- status mode: dispatched builder outcomes and pending work -------------
-[[ "$STATUS" -eq 1 ]] && exec bash "$(dirname "$0")/dispatch-status.sh"
+if [[ "$STATUS" -ne 0 ]]; then
+  exec bash "$(dirname "$0")/dispatch-status.sh" "$STATUS"
+fi
 
 if [[ -z "$SPEC" || ! -f "$SPEC" ]]; then
   echo "usage: dispatch-cloud.sh <spec.md> [--codex] [--dry-run] [--force] | --status" >&2
