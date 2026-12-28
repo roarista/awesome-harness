@@ -46,3 +46,4 @@ TEAM-APPLICATIONS: after fix 3 is READY append tmp/apf4.txt (route guard, fact a
 - 12-28 16:58Z sent TEAM-PEOPLE-YIELD: 30 people asked, 1 found (startups asked for roles they do not have), reason not stored, research-due stuck on 50 rows, Nvidia twice (levels.fyi). Joining the two Nvidias on prod needs Ro's yes.
 - 12-28 17:22Z NOT-SENT b3dfa4c783 in full Mac gate, AUDIT-NOT-SENT-1 running.
 - 12-28 17:42Z TEAM-SMALL-SCREENS FIX 1: chat filter deleted any sentence with a number: rejected by main, narrow rule sent. AUDIT-TEAM-PEOPLE-WORDS-1 running. NOT-SENT FIX 1 (scheduler) running, Mac gate of b3dfa4c783 running.
+- 12-28 17:46Z: SMALL-SCREENS READY; land unit/LAND-SMALL-SCREENS 80b7c0655d (live chat instructions kept, no prompt change) after the NOT-SENT gate frees the Mac. PEOPLE-WORDS audit 1 REJECT, FIX 1 bb457b5bc4 sent. NEXT: units NOT-SENT (FIX 1, PR #1744), LAND-SMALL-SCREENS, TEAM-PEOPLE-WORDS, TEAM-PEOPLE-YIELD.
