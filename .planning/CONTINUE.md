@@ -42,3 +42,4 @@ TEAM-APPLICATIONS: after fix 3 is READY append tmp/apf4.txt (route guard, fact a
 - DECLINE gate of 08f624a496 running: web, security, db green so far.
 - 12-28 16:36Z #1739 MERGED 2b696f8492 (declines after merge). Watching live. Next: NOT-SENT; why Inbox lists HUD 'Queued' three times; next projects list in the summary (3b people items, CHAT-NEW-ROLES-2).
 - 12-28 16:45Z sent: TEAM-PEOPLE-WORDS (same chat, short last names, Likely, jobs in English/US), TEAM-SMALL-SCREENS (old decisions, true chat words, skipped drafts, no 'cloud computer', proof link, phone). Running with NOT-SENT.
+- 12-28 16:42Z #1739 LIVE worker+web.
