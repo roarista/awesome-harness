@@ -8,6 +8,7 @@
 # A branch already merged into origin/main is not listed. Run from any checkout of the repo.
 set -euo pipefail
 board=0
+marker_pattern="^(READY(-TO-MERGE)?|QUESTION|BLOCKED|DONE)([[:space:]:]|$)"
 [[ "${1:-1}" == 2 ]] && board=1
 spec_branch() { head -n 1 "$1" | sed -n 's/.*(branch: \([^),;[:space:]]*\).*/\1/p'; }  # first token only
 age_s() { python3 -c 'import sys,time,calendar as c; print(int(time.time())-c.timegm(time.strptime(sys.argv[1],"%Y-%m-%dT%H:%M:%SZ")))' "$1" 2>/dev/null; }
@@ -30,14 +31,16 @@ while IFS=$'\t' read -r wt entry seed; do
   marker="-"
   if [[ -n "$seed" ]]; then
     br="$seed"
-    min=$((now / 60))
+    min=0
+    shown_age=-
   else
-  read -r _ ts _id spec _rest <<< "$entry"
-  age="$(age_s "$ts")" || continue
-  [[ "$spec" == /* ]] || spec="$wt/$spec"
-  [[ -n "$age" && "$age" -le 172800 && -f "$spec" ]] || continue
-  br="$(spec_branch "$spec")"; [[ -n "$br" ]] || continue
-  min=$((age / 60))
+    read -r _ ts _id spec _rest <<< "$entry"
+    age="$(age_s "$ts")" || continue
+    [[ "$spec" == /* ]] || spec="$wt/$spec"
+    [[ -n "$age" && "$age" -le 172800 && -f "$spec" ]] || continue
+    br="$(spec_branch "$spec")"; [[ -n "$br" ]] || continue
+    min=$((age / 60))
+    shown_age="${min}m"
   fi
   rsha="$(printf '%s\n' "$remote" | awk -v r="refs/heads/$br" '$2==r {print $1}')"
   if [[ -n "$rsha" ]]; then
@@ -47,11 +50,12 @@ while IFS=$'\t' read -r wt entry seed; do
       message="$(git log -1 --format=%B "$rsha" 2>/dev/null || true)"
       quiet=$(( (now - $(git log -1 --format=%ct "$rsha" 2>/dev/null || echo "$now")) / 60 ))
       if [[ "$board" -eq 1 ]]; then
-        min="$quiet"
-        marker="$(git log --first-parent -1 --format=%B \
-          --grep='^READY' --grep='^QUESTION:' --grep='^BLOCKED:' --grep='^DONE:' \
-          "$rsha" --not origin/main 2>/dev/null |
-          awk '/^(READY|QUESTION:|BLOCKED:|DONE:)/ {print; exit}' || true)"
+        ((quiet < 0)) && quiet=0
+        if [[ -n "$seed" ]]; then min="$quiet"; fi
+        shown_age="${quiet}m"
+        marker="$(git log --first-parent -1 --format=%B --extended-regexp \
+          --grep="$marker_pattern" "$rsha" --not origin/main 2>/dev/null |
+          awk -v pattern="$marker_pattern" '$0 ~ pattern {print; exit}' || true)"
         [[ -n "$marker" ]] || marker="-"
       fi
       [[ "$quiet" -gt "$min" ]] && quiet="$min"  # an old sha from before this dispatch counts from the dispatch
@@ -65,7 +69,7 @@ while IFS=$'\t' read -r wt entry seed; do
           else if (!found && !blocked) print "PUSHED", br, sha
         }')"
       if [[ "$board" -eq 1 ]]; then
-        current="$(printf '%s\n' "$message" | awk '/^(READY|QUESTION:|BLOCKED:|DONE:)/ {print; exit}')"
+        current="$(printf '%s\n' "$message" | awk -v pattern="$marker_pattern" '$0 ~ pattern {print; exit}')"
         if [[ -n "$current" ]]; then
           state="${current%%[ :]*} $br"
         fi
@@ -81,7 +85,7 @@ while IFS=$'\t' read -r wt entry seed; do
   elif [[ "$min" -gt 30 ]]; then state="STALLED $br $min"
   else state="WAITING $br $min"; fi
   if [[ "$board" -eq 1 ]]; then
-    printf '%s %s %sm %s\n' "${state%% *}" "$br" "$min" "$marker"
+    printf '%s %s %s %s\n' "${state%% *}" "$br" "$shown_age" "$marker"
   else
     printf '%s\n' "$state"
   fi
