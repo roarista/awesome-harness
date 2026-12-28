@@ -12,3 +12,13 @@ BOARD 12-28 08:47Z
 - NEXT PROJECTS: 3b people items (SHORT-LAST-NAME, FOLLOWUP-SAME-CHAT, LIKELY-LABEL, GOOGLE-JOBS-US), extension 0.4.10 with TABS-10, CHAT-NEW-ROLES-2 (from 10:44Z), batching on one test box.
 - TRELLIS limit doubled in ~/tools/trellis (not committed); repo baseline.json to renew; read "trellis index" (limit 52).
 Tools: ~/.claude/jobs/be10d9dd/tmp/{unit.sh,mm.sh,watch-codex.sh,lggate.sh}
+08:50Z: #1736 build ran out of memory on Render; #1737 (c0b893d6db, compiler 4 GB) merged, deploy watched. JOB-IDENTITY 368f7161bd in audit 2.
+08:55Z: #1736 + #1737 LIVE (c0b893d6db; worker, boxes, web). Starting counts: ~/.claude/jobs/be10d9dd/tmp/live1736-start.txt (rerun tmp/live1736.mjs with tk/prod-read.sh in the morning and compare).
+09:11Z: TEAM-APPLICATIONS (tmp/ap.sha) in full Mac gate + AUDIT-5. Both green: PR, merge, watchlive, then Prepare again on Ro's 8. JOB-IDENTITY fix 2 and DECLINE-AFTER-MERGE finishing.
+09:20Z: Mac gate of ee1f9e0ad8 found 15 web reds in Prepare again (router, words); fix 3 (web only) sent. Its worker part keeps running; after fix 3 rerun web + e2e only if nothing else changed.
+TEAM-APPLICATIONS: after fix 3 is READY append tmp/apf4.txt (route guard, fact allowlist) if still red.
+09:32Z: DECLINE-AFTER-MERGE cf56fc534e in audit 1; measure test:perf on the Mac against main (cloud: 2072 ms vs 1140 ms). JOB-IDENTITY audit 3: one HIGH so far (kept copy hidden behind a refused one). Third reject = land only the START guard part (commit 1), leave the Roles list as on main.
+09:35Z: JOB-IDENTITY third REJECT: reduced to the START guard + build reuse (fix 3). SAME-JOB-TWICE on the Roles list stays open in MASTER-LIST.
+09:47Z: JOB-IDENTITY a02941ce21 READY (START guard + build reuse only), goes into the next group with TEAM-APPLICATIONS or DECLINE-AFTER-MERGE. DECLINE-AFTER-MERGE audit 1 so far: lost timeline of a kept copy, slow decline lookup with 500 rules (9.7 s vs 2 s).
+09:52Z: tmp/apf5.txt = next fix for TEAM-APPLICATIONS (final-click reason, card key, Trellis 53): append when fix 4 is READY. ask-less.spec.ts and catalog-fix3 are red on main too (ask-less: outdated since #1727, fix the test with 3b screens).
+- 12-28 10:25Z NEXT: gate /tmp/tk-land-logs + audit unit/AUDIT-LAND-APPS-1228-1 on unit/LAND-APPS-1228 ede19d9c4e; both green = PR, merge-pr.sh, watchlive.sh, then "Prepare again" for the 8 (never send). DECLINE-AFTER-MERGE fix 1 still running; when READY small fix check, gate, land. TEAM-ANSWERS waits for LAND-APPS live.
