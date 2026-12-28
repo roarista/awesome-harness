@@ -140,7 +140,7 @@ fi
 
 # 4. .now.md travels with source changes (strict only): it must be in the index
 # after this commit AND be part of the staged changes (a chat with a lane stages .now-<lane>.md)
-if [ $STRICT -eq 1 ] && [ -n "$SRC" ]; then
+if [ $STRICT -eq 1 ] && [ -n "$SRC" ] && ! git check-ignore -q .now.md; then  # an ignored .now.md is a private note (public repo)
   git cat-file -e :.now.md 2>/dev/null || gate "strict repo needs a tracked .now.md"
   printf '%s\n' "$STAGED" | grep -qxE '\.now(-[A-Za-z0-9-]+)?\.md' \
     || gate "update .now.md (NOW/LAST_VERIFIED/NEXT) and stage it"

@@ -43,3 +43,11 @@ docs/audits/
 docs/plans/2026-10-03-context-diet.md
 .planning/archive/
 .planning/STATE-ARCHIVE*.md
+
+# session notes: private, never published (Ro 12-28)
+.now*.md
+.planning/STATE.md
+.planning/CONTINUE.md
+.planning/ASK-LEDGER.md
+.planning/*-scope.md
+.mulch/expertise/
