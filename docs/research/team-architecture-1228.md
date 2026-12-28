@@ -9,6 +9,14 @@ Dates are UTC committer dates for default-branch heads. Fit assumes an existing 
 - [steveyegge/gastown](https://github.com/steveyegge/gastown) · [2026-12-18](https://github.com/steveyegge/gastown/commit/c781c1204077a55db0f0a5413293d518ca69ee43). The Mayor coordinates rigs, and the Witness team-lead design maps work to polecat spawns and worktrees. Beads and convoys track work. Mail and `gt escalate` route blockers up. Adopt one view of age and escalations. NON-FIT for the full runtime with a Dolt server and long-lived processes. [Witness design](https://github.com/steveyegge/gastown/blob/c781c1204077a55db0f0a5413293d518ca69ee43/docs/design/witness-at-team-lead.md)
 - [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) · [2026-12-28](https://github.com/Yeachan-Heo/oh-my-claudecode/commit/64b4d84ff4f62b68307b01fa052d7dee4002e7d5). Autopilot hands execution to Team, whose lead starts named Agent teammates or authenticated CLI workers. Tasks and phases track progress. Worker messages and blocker notes reach the lead. Adopt a terminal handoff with test evidence. The native route uses the subscription. [Team skill](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/64b4d84ff4f62b68307b01fa052d7dee4002e7d5/skills/team/SKILL.md)
 
+## Cross-session chatter
+
+- No Claude or Codex transcript JSONL files were available in the standard session directories.
+- The tracked hooks and tools contain no `cc-socks` sender, including their reachable history.
+- The session checkpoint writes a local handoff, and the subagent hook supplies rules at launch.
+- Neither hook sends cross-session socket messages, so this checkout offers no measurable socket turns to batch.
+- Skip a digest until a transcript sample or the socket hook shows repeated turns that batching would remove.
+
 ## Ranked ideas to adopt
 
 1. Use named in-session workers with disjoint ownership and send evidence or questions to the lead.
