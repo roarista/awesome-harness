@@ -3,8 +3,8 @@ Canonical policy: .northstar.md. History (local only): STATE-ARCHIVE.md, then ST
 
 ## Active Resume Point
 - 12-28 03:30Z. Codex is back (99% of its week left). Ro: Codex cloud sub-agents, gpt-6.2-sol, low, for everything. No new Claude agents.
-- #1733 RESUME-FULL-PAGE merged (Intrn main 1a18104fa5), deploy being watched (tk/watchlive.sh). Revert ready: 57925197a4.
-- WHEN LIVE: Ro's 8 applications, press only "Prepare again": Trajectory 90903b9f, Happyrobot f283ef8d + cc0645c2, formic 022dde47 + d98158c9, then 3 visible Nvidia cards "Not prepared". First check no standing Apply opens; open one real tailored PDF before the rest. Pareto Labs is closed. Never approve or send.
+- #1733 live on worker and web 03:28Z. Revert ready: 57925197a4.
+- Ro's 8 applications CANNOT be prepared again: no such button while an unsent application exists (checked on prod 03:45Z; no standing Apply on 88ede9c0). Needs PREPARE-AGAIN-OPEN (MASTER-LIST 1a), then press them.
 - ASK-ONCE-1227: fix 4 finishing on Claude cloud (tk/watch-cap.sh running, stop at 59%). READY: audit 5 on Codex Sol, then merge main, tk/land.sh, merge.
 - CODEX TEAMS sent 03:13Z, all pushing (specs in ~/.claude/jobs/be10d9dd/tmp/units1228/<UNIT>): DECLINED-NOWHERE (carries TEAM-PEOPLE-EMAIL, 0572+0573), TEAM-SPEED (0571), TEAM-ROLES-JOBS, TEAM-CHAT-SCREENS, LIST-PROOF (result: .planning/list-proof/RESULT-SUMMARY.md on its branch). Each READY: separate Codex audit, one Mac gate at a time, merge, live look.
 - THEN: applications team (UNSEEN-ANSWER first, plan-card.ts), 3b people items, extension 0.4.10 with TABS-10.
