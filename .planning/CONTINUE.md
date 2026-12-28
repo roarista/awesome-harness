@@ -3,11 +3,11 @@ NORTH STAR: everything on Ro's list coded, audited, live and seen on prod; nothi
 NEXT: units DECLINED-NOWHERE, TEAM-SPEED (Mac gate), TEAM-ROLES-JOBS (fix 1), AUDIT-TEAM-CHAT-SCREENS-1, TEAM-APPLICATIONS, TEAM-ANSWERS. READY: separate Codex audit (unit.sh), Mac gate one at a time, merge, live look. After TEAM-APPLICATIONS is live: "Prepare again" on Ro's 8 applications.
 OPEN DECISIONS (Ro): "major" on free search; 12-12 ideas (columns, one approval at a time, bubbles); slow payment line; almost empty resume; Google sign-in; extension upload later
 POINTERS: Intrnv3/.planning/MASTER-LIST.md sections 1a, 3c; ml intrn-flow
-BOARD 12-28 06:20Z. #1734 speed live and seen (offline planning works; timeouts for 1f96a16a stopped 05:13Z).
-- SEND-GATE-DECLINE (LIVE FAULT, first): d196428c33 green on the Mac; audit 2 REJECT with two rarer paths main has too; fix 1 sent 06:08Z. Then audit 3, tk/land-part.sh src/outbox src/outreach src/people src/mail src/schedule + db src/people, merge.
-- TEAM-CHAT-SCREENS: Mac gate found 3 real reds (prompt 7 tokens over, call-walk hint, two status lines); fix 3 + correction sent 06:09Z. Then rerun tmp/gate2.sh chat part and land.
-- TEAM-APPLICATIONS ff9ab4b617 in audit 2 (its BLOCKED was the Trellis limit, solved). After it is live: Prepare again on Ro's 8.
-- DECLINED-NOWHERE fix 2 and TEAM-ANSWERS fix 2 (both by removal) running; ANSWERS lands after APPLICATIONS (4 conflicts).
-- ROLES-FILTERS, JOB-IDENTITY: last cloud suites.
-- TRELLIS: Intrn passed the tool limit of 2M tokens, which gave index 73. Limit doubled in ~/tools/trellis (src/metrics/duplication.ts, duplication-work.ts, not committed); main and APPLICATIONS both 52. One tool test (bounded duplication candidate) now needs more than its 5 s.
+BOARD 12-28 07:42Z
+- LIVE: #1733 full-page resume, #1734 speed. MERGED #1735 (130ee38984): Roles filters + chat, call, plan fixes; deploy watched; revert ready 66158579c0. Then look at Roles, chat and Settings on prod, signed in.
+- SEND-GATE-DECLINE (LIVE FAULT): fix 2 running (deadlock between a No and an opening application). DECLINED-NOWHERE: fix 3 running (approved send must verify the address; import cycle). Both READY + AUDIT-SEND-GATE-DECLINE-3: join again (as unit/LAND-PEOPLE-1228-2, no force push), full tk/land.sh, ONE PR.
+- TEAM-APPLICATIONS ff9ab4b617 in audit 2 (resent 07:22Z). After it is live: Prepare again on Ro's 8, never approve or send.
+- TEAM-ANSWERS a2c99ce275 READY, waits for APPLICATIONS to land, then merge main (4 conflicts) and audit 3.
+- JOB-IDENTITY: long cloud worker suite; when READY audit it.
+- TRELLIS limit doubled in ~/tools/trellis (not committed); the repo baseline.json must be renewed with it, gate prints exit 2 until then: read "trellis index" (limit 52) and import-cycle.
 Tools: ~/.claude/jobs/be10d9dd/tmp/{unit.sh,mm.sh,watch-codex.sh,gate2.sh}
